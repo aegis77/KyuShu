@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="큐슈캠핑카" />
+  <meta name="theme-color" content="#1b365d" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231b365d'/><text y='.9em' x='50%' text-anchor='middle' font-size='68'>🚐</text></svg>" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231b365d'/><text y='.9em' x='50%' text-anchor='middle' font-size='68'>🚐</text></svg>" />
+  <title>큐슈 캠핑카 14일 · 2027</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; background-color: #f1f5f9; color: #0f172a; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .tab-btn { background-color: rgba(255,255,255,0.12); color: #e2e8f0; border-color: rgba(255,255,255,0.2); }
+    .tab-btn.active { background-color: #ffffff; color: #1b365d; border-color: #ffffff; font-weight: 800; box-shadow: 0 1px 4px rgba(0,0,0,0.18); }
+    .day-chip.active { background-color: #2c6e7a; color: #ffffff; border-color: #2c6e7a; }
+    .leaflet-container { font-family: inherit; z-index: 10; }
+    * { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    html, body { overscroll-behavior-y: contain; }
+    .m3-tap { transition: transform 0.12s ease, background-color 0.15s ease; }
+    .m3-tap:active { transform: scale(0.985); }
+    .bottom-nav-btn.active { color: #1b365d; font-weight: 800; }
+    .bottom-nav-btn.active .nav-pill { background-color: #dbeafe; color: #1b365d; }
+    @supports (padding: env(safe-area-inset-bottom)) {
+      .safe-bottom { padding-bottom: calc(0.5rem + env(safe-area-inset-bottom)); }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24 bg-[#f3f5f9]">
+
+  <!-- Android Material Top App Bar -->
+  <header class="sticky top-0 z-30 bg-[#1b365d] text-white shadow-md">
+    <div class="max-w-3xl mx-auto px-3.5 pt-3 pb-2">
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-white/15 text-sm">🚐</span>
+            <h1 class="text-base sm:text-lg font-extrabold text-white leading-tight truncate">큐슈 캠핑카 14일</h1>
+            <span id="netStatusBadge" class="px-1.5 py-0.5 rounded-full bg-teal-400/20 border border-teal-300/30 text-[10px] font-bold text-teal-100 shrink-0">ONLINE</span>
+          </div>
+          <p class="text-[11px] text-slate-200 truncate mt-0.5">5/1~5/14 · 아산↔부산↔시모노세키 · 14시 맛집 · 18시 거점 미치노에키</p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <a href="https://www.google.com/maps/d/" target="_blank" rel="noopener noreferrer"
+             class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 transition">내 지도</a>
+          <a href="https://calendar.google.com/" target="_blank" rel="noopener noreferrer"
+             class="px-2.5 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 transition">캘린더</a>
+        </div>
+      </div>
+
+      <!-- 11 Tabs -->
+      <nav id="tabBar" class="flex gap-1.5 overflow-x-auto no-scrollbar pt-2.5 pb-1 mt-1 border-t border-white/15" aria-label="여행 정보 탭">
+        <button data-tab="days" class="tab-btn active shrink-0 px-3 py-1.5 rounded-full text-xs border border-slate-300 bg-slate-50 text-slate-700 transition">1. 일차별 일정</button>
+        <button data-tab="summary" class="tab-btn shrink-0 px-3 py-1.5 rounded-full text-xs border border-slate-300 bg-slate-50 text-slate-700 transition">2. 요약 대시보드</button>
+        <button data-tab="car" class="tab-btn shrink-0 px-3 py-1.5 rounded-full text-xs border border-slate-300 bg-slate-50 text-slate-700 transition">3. 차량·예산</button>
+        <button data-tab="rules" class="tab-btn shrink-0 px-3 py-1.5 rounded-full text-xs border border-slate-300 bg-slate-50 text-slate-700 transition">4. 운전·캠핑카</button>
+        <button data-tab="jp" class="tab-btn shrink-0 px-3 py-1.5 rounded-full text-xs border border-slate-300 bg-slate-50 text-slate-700 transition">5. 일본어 회화</button>
+        <button data-tab="history" class="tab-btn shrink-0 px-3 py-1.5 rounded-full text-xs border border-slate-300 bg-slate-50 text-slate-700 transition">6. 역사·배경</button>
+        <button data-tab="weather" class="tab-btn shrink-0 px-3 py-1.5 rounded-full text-xs border border-slate-300 bg-slate-50 text-slate-700 transition">7. 5월 날씨</button>
+        <button data-tab="docs" class="tab-btn shrink-0 px-3 py-1.5 rounded-full text-xs border border-slate-300 bg-slate-50 text-slate-700 transition">8. 출입국 서류</button>
+        <button data-tab="banned" class="tab-btn shrink-0 px-3 py-1.5 rounded-full text-xs border border-slate-300 bg-slate-50 text-slate-700 transition">9. 반입금지</button>
+        <button data-tab="sos" class="tab-btn shrink-0 px-3 py-1.5 rounded-full text-xs border border-slate-300 bg-slate-50 text-slate-700 transition">10. 비상·영사관</button>
+        <button data-tab="hosp" class="tab-btn shrink-0 px-3 py-1.5 rounded-full text-xs border border-slate-300 bg-slate-50 text-slate-700 transition">11. 병원·응급실</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="appMain" class="max-w-3xl mx-auto px-3 pt-3 space-y-4">
+
+    <!-- TAB 1: 일차별 일정 -->
+    <section id="panel-days" class="tab-panel space-y-3">
+      <!-- Interactive Route Map Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-3.5 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-[#1b365d]">🗺️ 큐슈 무료국도 · 거점 미치노에키(온천·식당·맥주) 지도</h2>
+            <p class="text-[11px] text-slate-500">구글 평점 4.0★ 이상 검증된 미치노에키 · 이부스키 · 사쿠라지마 페리 선적 반영</p>
+          </div>
+          <button id="toggleMapBtn" class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-300">지도 접기</button>
+        </div>
+        <div id="mapWrapper">
+          <div id="kyushuMap" style="height: 300px; width: 100%;"></div>
+          <div class="p-2.5 bg-slate-50 border-t border-slate-200 flex gap-1.5 overflow-x-auto no-scrollbar" id="mapFilterBar">
+            <button data-mapday="all" class="day-chip active shrink-0 px-2.5 py-1 rounded-full text-xs border border-slate-300 bg-white">전체 14일</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Day Jump Bar -->
+      <div class="bg-white rounded-xl border border-slate-200 p-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="dayJumpBar">
+        <span class="text-[11px] font-bold text-slate-500 shrink-0 px-1">바로이동:</span>
+      </div>
+
+      <!-- All 14 Day Cards -->
+      <div id="dayCardsContainer" class="space-y-3"></div>
+    </section>
+
+    <!-- TAB 2: 요약 대시보드 -->
+    <section id="panel-summary" class="tab-panel hidden space-y-3">
+      <div class="grid grid-cols-2 gap-2.5">
+        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-xs text-slate-500 font-medium">총 여행 기간</div>
+          <div class="text-xl font-extrabold text-[#1b365d] mt-0.5">14일 (13박)</div>
+          <div class="text-[11px] text-slate-400">선상 2박 + 대형 미치노에키 11박</div>
+        </div>
+        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-xs text-slate-500 font-medium">무료도로 주행거리</div>
+          <div class="text-xl font-extrabold text-[#2c6e7a] mt-0.5">1,955 km</div>
+          <div class="text-[11px] text-slate-400">일본 내 1,275km (연비 10.5km/L)</div>
+        </div>
+        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-xs text-slate-500 font-medium">일일 운영 리듬</div>
+          <div class="text-xl font-extrabold text-[#1b365d] mt-0.5">14시 · 18시</div>
+          <div class="text-[11px] text-slate-400">14~15시 맛집 / 18시 입차</div>
+        </div>
+        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-xs text-slate-500 font-medium">총 예상 경비</div>
+          <div class="text-xl font-extrabold text-emerald-700 mt-0.5">3,038,000원</div>
+          <div class="text-[11px] text-slate-400">부관페리·사쿠라지마페리·유류·식비</div>
+        </div>
+      </div>
+
+      <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+        <h2 class="text-sm font-bold text-[#1b365d] mb-2">권역별 주행거리 (km)</h2>
+        <div class="relative h-64">
+          <canvas id="summaryChart"></canvas>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+        <table class="w-full text-xs text-left">
+          <thead class="bg-[#1b365d] text-white">
+            <tr>
+              <th class="px-3 py-2.5">권역</th>
+              <th class="px-3 py-2.5 text-right">일수</th>
+              <th class="px-3 py-2.5 text-right">거리(km)</th>
+              <th class="px-3 py-2.5 text-right">식비·페리·입장료</th>
+            </tr>
+          </thead>
+          <tbody id="summaryTableBody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: 차량·예산 -->
+    <section id="panel-car" class="tab-panel hidden space-y-3">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 space-y-2.5">
+        <h2 class="text-sm font-bold text-[#1b365d]">🚐 르노 마스터 캠핑카 제원 및 운용 기준</h2>
+        <div id="carSpecsList" class="space-y-2"></div>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+        <div class="px-3.5 py-2.5 bg-slate-50 border-b border-slate-200 font-bold text-sm text-[#1b365d]">💰 3인 가족 14일 총 예상 경비</div>
+        <table class="w-full text-xs text-left">
+          <thead class="bg-[#2c6e7a] text-white">
+            <tr>
+              <th class="px-3 py-2">항목</th>
+              <th class="px-3 py-2">산출 기준</th>
+              <th class="px-3 py-2 text-right">예상 금액</th>
+            </tr>
+          </thead>
+          <tbody id="budgetTableBody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 4: 운전·캠핑카 규칙 -->
+    <section id="panel-rules" class="tab-panel hidden space-y-2.5"></section>
+
+    <!-- TAB 5: 필수 일본어 회화 -->
+    <section id="panel-jp" class="tab-panel hidden space-y-3">
+      <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1" id="jpFilterBar"></div>
+      <div id="jpListContainer" class="space-y-2.5"></div>
+    </section>
+
+    <!-- TAB 6: 여행지 역사·배경 -->
+    <section id="panel-history" class="tab-panel hidden space-y-2.5"></section>
+
+    <!-- TAB 7: 5월 지역별 날씨 -->
+    <section id="panel-weather" class="tab-panel hidden space-y-3">
+      <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+        <h2 class="text-sm font-bold text-[#1b365d] mb-2">🌡️ 5월 지역별 평균 최저·최고 기온 (°C)</h2>
+        <div class="relative h-64">
+          <canvas id="weatherChart"></canvas>
+        </div>
+      </div>
+      <div id="weatherCardsContainer" class="space-y-2.5"></div>
+    </section>
+
+    <!-- TAB 8: 출입국 서류·비용 -->
+    <section id="panel-docs" class="tab-panel hidden space-y-2.5"></section>
+
+    <!-- TAB 9: 반입금지 물품 -->
+    <section id="panel-banned" class="tab-panel hidden space-y-2.5"></section>
+
+    <!-- TAB 10: 비상연락처·영사관 -->
+    <section id="panel-sos" class="tab-panel hidden space-y-2.5"></section>
+
+    <!-- TAB 11: 지역별 병원·응급실 -->
+    <section id="panel-hosp" class="tab-panel hidden space-y-2.5"></section>
+
+  </main>
+
+  <!-- In-page Toast -->
+  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 max-w-[90vw] text-center px-4 py-2 rounded-2xl bg-slate-900 text-white text-xs font-semibold shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+  <!-- Japanese Phrase Zoom Modal -->
+  <div id="jpZoomModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="jpZoomJp">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-[#1b365d] text-white px-4 py-3 flex items-center justify-between">
+        <span id="jpZoomCat" class="px-2.5 py-0.5 rounded-full bg-white/15 text-xs font-bold">카테고리</span>
+        <button id="jpZoomCloseBtn" type="button" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-sm font-bold" aria-label="닫기">✕</button>
+      </div>
+      <div class="p-6 text-center space-y-4">
+        <p class="text-[11px] font-semibold text-slate-400">일본 현지인에게 화면을 그대로 보여주세요</p>
+        <div id="jpZoomJp" class="text-3xl sm:text-4xl font-black text-slate-900 leading-snug break-keep select-all py-2"></div>
+        <div class="border-t border-slate-100 pt-3 space-y-1">
+          <div id="jpZoomPron" class="text-sm font-bold text-[#2c6e7a]"></div>
+          <div id="jpZoomKr" class="text-xs sm:text-sm font-medium text-slate-700"></div>
+          <div id="jpZoomTip" class="text-[11px] text-slate-400 pt-0.5"></div>
+        </div>
+      </div>
+      <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2">
+        <button id="jpZoomPrevBtn" type="button" class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-700 m3-tap">◀ 이전</button>
+        <button id="jpZoomCopyBtn" type="button" class="flex-1 py-2 rounded-xl bg-[#1b365d] text-white text-xs font-bold m3-tap">일본어 복사</button>
+        <button id="jpZoomNextBtn" type="button" class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-700 m3-tap">다음 ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Android All-Tabs Bottom Sheet -->
+  <div id="allTabsSheet" class="fixed inset-0 z-50 hidden items-end justify-center bg-slate-950/60 backdrop-blur-[2px]" role="dialog" aria-modal="true">
+    <div class="w-full max-w-3xl bg-white rounded-t-3xl shadow-2xl p-4 pb-6 space-y-3">
+      <div class="w-10 h-1 bg-slate-300 rounded-full mx-auto"></div>
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-extrabold text-[#1b365d]">전체 메뉴 (11개 시트)</h3>
+        <button id="closeSheetBtn" type="button" class="px-2.5 py-1 rounded-full bg-slate-100 text-xs font-bold text-slate-600">닫기</button>
+      </div>
+      <div id="sheetMenuGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- Android Material 3 Bottom Navigation Bar -->
+  <nav id="androidBottomNav" class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 shadow-[0_-4px_16px_rgba(15,23,42,0.08)] safe-bottom" aria-label="안드로이드 하단 내비게이션">
+    <div class="max-w-3xl mx-auto grid grid-cols-5 px-1 pt-1.5 pb-1">
+      <button type="button" data-bnav="days" class="bottom-nav-btn active flex flex-col items-center gap-0.5 py-1 text-[11px] text-slate-600 m3-tap">
+        <span class="nav-pill px-3.5 py-0.5 rounded-full text-base leading-none">📅</span>
+        <span>일정·지도</span>
+      </button>
+      <button type="button" data-bnav="car" class="bottom-nav-btn flex flex-col items-center gap-0.5 py-1 text-[11px] text-slate-600 m3-tap">
+        <span class="nav-pill px-3.5 py-0.5 rounded-full text-base leading-none">🚐</span>
+        <span>차량·예산</span>
+      </button>
+      <button type="button" data-bnav="jp" class="bottom-nav-btn flex flex-col items-center gap-0.5 py-1 text-[11px] text-slate-600 m3-tap">
+        <span class="nav-pill px-3.5 py-0.5 rounded-full text-base leading-none">🗣️</span>
+        <span>일본어</span>
+      </button>
+      <button type="button" data-bnav="sos" class="bottom-nav-btn flex flex-col items-center gap-0.5 py-1 text-[11px] text-slate-600 m3-tap">
+        <span class="nav-pill px-3.5 py-0.5 rounded-full text-base leading-none">🚨</span>
+        <span>비상연락</span>
+      </button>
+      <button type="button" id="openAllTabsBtn" class="bottom-nav-btn flex flex-col items-center gap-0.5 py-1 text-[11px] text-slate-600 m3-tap">
+        <span class="nav-pill px-3.5 py-0.5 rounded-full text-base leading-none">☰</span>
+        <span>전체메뉴</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    const TRIP_DATA = {
+      "days": [
+        {
+          "day": 1, "date": "2027-05-01", "dow": "토", "region": "출국·선적",
+          "segment": "충남 아산 → 부산항 → 부관페리", "km": 340,
+          "route": "아산 출발(08:30) → 경부/중부내륙·남해선 → 부산항",
+          "spots": "차량 선적 수속(14:30~15:00), 여객 수속(14:30~17:30), 21:00 출항",
+          "lunch": "14:00 ① 부산항 인근 밀면 / ② 돼지국밥",
+          "mart": "부산 마트(생수·간식·비상식량)",
+          "arrival": "21:00 출항",
+          "sleep": "부관페리 선상 1박 (선내 대욕장)",
+          "note": "아산→부산 약 4시간30분(주유·휴게 포함), 5,575mm·2,700mm 신고",
+          "c_rest": 90000, "c_mart": 15000, "c_extra": 580000,
+          "cal_link": "https://calendar.google.com/calendar/event?eid=c2xlcGVmdm1wOHVoazlpM2NiZmxnNWFqMWMgc29vbmp1LnBhcms3NUBt",
+          "map_ep": ["Asan-si, Chungcheongnam-do", "Busan Port International Passenger Terminal", ""],
+          "gas_nav": ["부산항 국제여객터미널", "35.1135,129.0488"],
+          "spot_nav": ["부산항 국제여객터미널", "35.1135,129.0488"],
+          "lunch_nav": "35.1152,129.0422",
+          "sleep_nav": "35.1135,129.0488"
+        },
+        {
+          "day": 2, "date": "2027-05-02", "dow": "일", "region": "북큐슈 소도시",
+          "segment": "시모노세키 → 모지코·아시야 → 무나카타", "km": 75,
+          "route": "국도 2호선(칸몬터널 160엔) → 국도 3·495호선(해안 드라이브)",
+          "spots": "07:45 입국, 가라토 시장(오전), 모지코 레트로·아시야 해안(오후), 미야지다케 신사",
+          "lunch": "14:00 ① 모지코 야키카레(베어프루츠) / ② 가라토 시장 스시",
+          "mart": "미치노에키 무나카타 대형 직판장(도시락·캔맥주·회)",
+          "arrival": "18:00 도착",
+          "sleep": "미치노에키 무나카타 (4.1★·리뷰 6,500+ | 식당·맥주·도시락 완비, 차량 3분 야타케 온천)",
+          "note": "큐슈 최고 인기 미치노에키 | 오후 5시 전 방문 시 도시락·초밥·지역 맥주 다양 | 나카이SS(139엔)",
+          "c_rest": 55000, "c_mart": 25000, "c_extra": 15000,
+          "cal_link": "https://calendar.google.com/calendar/event?eid=Mmlzc3Rsamo4YmU3OWg1ZzNhbzJsMG9vdjggc29vbmp1LnBhcms3NUBt",
+          "map_ep": ["Shimonoseki Port International Terminal", "Michi-no-Eki Munakata, Fukuoka", "Mojiko Retro, Kitakyushu|Ashiya Beach, Fukuoka"],
+          "gas_nav": ["나카이SS (139엔/L)", "33.8965,130.8698"],
+          "spot_nav": ["모지코 레트로", "33.9465,130.9615"],
+          "lunch_nav": "33.9455,130.9612",
+          "sleep_nav": "33.8548,130.5488"
+        },
+        {
+          "day": 3, "date": "2027-05-03", "dow": "월", "region": "북큐슈 소도시",
+          "segment": "무나카타 → 아키즈키 성하마을 → 우레시노", "km": 115,
+          "route": "국도 3·322·500호선(아사쿠라 소도시 경유) → 국도 34호선",
+          "spots": "무나카타 해안 전망(오전), 아키즈키 성하마을·메가네바시 다리(오후)",
+          "lunch": "14:00 ① 아키즈키 소바·향토정식 / ② 아사쿠라 닭고기 요리",
+          "mart": "우레시노 마루쿠 매점 & 도보 2분 편의점(도시락·맥주)",
+          "arrival": "18:00 도착",
+          "sleep": "미치노에키 우레시노 마루쿠 (4.0★·리뷰 1,800+ | 식당·족욕장·도보 3분 시볼트노유 온천)",
+          "note": "후쿠오카 도심 정체 우회 쾌적 코스 | 도보 3분 내 온천·편의점(맥주·안주)·식당 모두 위치",
+          "c_rest": 65000, "c_mart": 25000, "c_extra": 20000,
+          "cal_link": "https://calendar.google.com/calendar/event?eid=MmQ5MDl0MzdwNDc0cXR1ZHY0NTg2YXZxaGcgc29vbmp1LnBhcms3NUBt",
+          "map_ep": ["Michi-no-Eki Munakata, Fukuoka", "Michi-no-Eki Ureshino Maruku, Saga", "Akizuki Castle Town, Asakura"],
+          "gas_nav": ["나카이SS (139엔/L)", "33.8965,130.8698"],
+          "spot_nav": ["아키즈키 성하마을", "33.4285,130.6925"],
+          "lunch_nav": "33.4292,130.6918",
+          "sleep_nav": "33.0958,129.9972"
+        },
+        {
+          "day": 4, "date": "2027-05-04", "dow": "화", "region": "서큐슈",
+          "segment": "우레시노 → 아리타 도자기마을 → 나가사키 소토메", "km": 95,
+          "route": "국도 34호선 → 국도 207·202호선(사세보 경유 제외 직행)",
+          "spots": "아리타 도자기 마을·도잔 신사(오전), 소토메 세계유산 교회군(오후)",
+          "lunch": "14:00 ① 갤러리 아리타(고토우동·도자기 도시락) / ② 이마리 규동",
+          "mart": "미치노에키 소토메 직판장 & 입차 전 5분 거리 슈퍼(도시락·맥주)",
+          "arrival": "18:00 도착",
+          "sleep": "미치노에키 유히가오카 소토메 (4.2★·리뷰 2,100+ | 구내 식당·매점·동중국해 석양)",
+          "note": "구글 평점 4.2★ 인기 거점 | 레스토랑(17시 마감) 이용 또는 입차 직전 마트서 맥주·도시락 구매",
+          "c_rest": 50000, "c_mart": 25000, "c_extra": 10000,
+          "cal_link": "https://calendar.google.com/calendar/event?eid=YmFuM2swbmQwbzUxdHI0aWJzZjU2OGJ2dW8gc29vbmp1LnBhcms3NUBt",
+          "map_ep": ["Michi-no-Eki Ureshino Maruku, Saga", "Michi-no-Eki Yuhigaoka Sotome, Nagasaki", "Arita Porcelain Park, Saga"],
+          "gas_nav": ["나카이SS (북큐슈)", "33.8965,130.8698"],
+          "spot_nav": ["아리타 도자기 마을", "33.1852,129.8825"],
+          "lunch_nav": "33.1852,129.8825",
+          "sleep_nav": "32.8384,129.6997"
+        },
+        {
+          "day": 5, "date": "2027-05-05", "dow": "수", "region": "서큐슈",
+          "segment": "소토메 → 나가사키 → 카시마(아리아케해)", "km": 115,
+          "route": "국도 202·57·251호선 → 이사하야만 제방도로 → 국도 207호선",
+          "spots": "나가사키 평화공원, 구라바엔(오전), 이사하야만 제방도로",
+          "lunch": "14:00 ① 시카이로(3.9★, 원조 짬뽕) / ② 코잔로(3.8★)",
+          "mart": "미치노에키 카시마 직판장 & 인근 대형 마트(도시락·맥주)",
+          "arrival": "18:00 도착",
+          "sleep": "미치노에키 카시마 (4.0★·리뷰 2,300+ | 식당·직판장·주류·인근 유토쿠 온천)",
+          "note": "리뷰 2,300건 이상 검증된 대형 거점 | 온천·식당·마트 접근성이 우수해 타라 대신 상향 선정",
+          "c_rest": 55000, "c_mart": 25000, "c_extra": 25000,
+          "cal_link": "https://calendar.google.com/calendar/event?eid=b3JnamZxamtxaXJvMTgzcDYybTAwb2VkYXMgc29vbmp1LnBhcms3NUBt",
+          "map_ep": ["Michi-no-Eki Yuhigaoka Sotome, Nagasaki", "Michi-no-Eki Kashima, Saga", "Shikairou, Nagasaki|Isahaya Bay Dike Road"],
+          "gas_nav": ["류가미즈SS (남큐슈)", "31.6462,130.6054"],
+          "spot_nav": ["구라바엔", "32.7342,129.8685"],
+          "lunch_nav": "32.7358,129.8705",
+          "sleep_nav": "33.0815,130.1235"
+        },
+        {
+          "day": 6, "date": "2027-05-06", "dow": "목", "region": "중큐슈",
+          "segment": "카시마 → 구마모토 → 야마가(카모토)", "km": 105,
+          "route": "국도 207·501·3호선(무료)",
+          "spots": "오우오 신사 해중 도리이(오전), 구마모토 성, 스이젠지",
+          "lunch": "14:00 ① 카츠레츠테이 본점(4.5★) / ② 코쿠테이 라멘(3.9★)",
+          "mart": "미즈베 플라자 카모토 물산관(도시락·수제맥주·소주)",
+          "arrival": "18:00 도착",
+          "sleep": "미치노에키 미즈베 플라자 카모토 (4.1★·리뷰 2,400+ | 천연온천·가족탕·샤워·식당·맥주 완비)",
+          "note": "캠핑카 성지급 거점 | 부지 내 온천·샤워·레스토랑·직판장(도시락·맥주) 한곳에서 모두 해결",
+          "c_rest": 70000, "c_mart": 25000, "c_extra": 25000,
+          "cal_link": "https://calendar.google.com/calendar/event?eid=aXRwYjFsOGVlY2twdHJsZDA5Z2d0bm03OTggc29vbmp1LnBhcms3NUBt",
+          "map_ep": ["Michi-no-Eki Kashima, Saga", "Michi-no-Eki Mizube Plaza Kamoto, Kumamoto", "Ouo Shrine Floating Torii, Tara|Kumamoto Castle"],
+          "gas_nav": ["류가미즈SS (144엔/L)", "31.6462,130.6054"],
+          "spot_nav": ["구마모토 성", "32.8062,130.7058"],
+          "lunch_nav": "32.8003,130.7034",
+          "sleep_nav": "33.0050,130.7310"
+        },
+        {
+          "day": 7, "date": "2027-05-07", "dow": "금", "region": "남큐슈",
+          "segment": "야마가 → 이즈미 → 가고시마(기이레)", "km": 175,
+          "route": "국도 3호선 → 국도 328·226호선(무료)",
+          "spots": "이즈미 무사마을(오전), 센간엔(오후), 긴코만 해안 드라이브",
+          "lunch": "14:00 ① 돈카츠 카와큐(3.9★) / ② 아지모리(흑돼지)",
+          "mart": "기이레 매점 & 인근 슈퍼(도시락·가고시마 캔맥주)",
+          "arrival": "18:00 도착",
+          "sleep": "미치노에키 기이레 (4.0★·리뷰 1,500+ | 부지 내 천연온천·샤워·식당·매점, 이부스키 초입)",
+          "note": "가고시마 남부 온천 병설 미치노에키 | 목욕·식사·맥주 해결 후 다음 날 아침 이부스키 모래찜질 20분 컷",
+          "c_rest": 65000, "c_mart": 25000, "c_extra": 25000,
+          "cal_link": "https://calendar.google.com/calendar/event?eid=bXV2Ymg5OGtpZDZpN2Y2c2pyMWc4MGFjMmMgc29vbmp1LnBhcms3NUBt",
+          "map_ep": ["Michi-no-Eki Mizube Plaza Kamoto, Kumamoto", "Michi-no-Eki Kiire, Kagoshima", "Izumi Samurai Residences|Sengan-en, Kagoshima"],
+          "gas_nav": ["산세키유 류가미즈SS (144엔/L)", "31.6462,130.6054"],
+          "spot_nav": ["센간엔", "31.6181,130.5789"],
+          "lunch_nav": "31.5841,130.5418",
+          "sleep_nav": "31.3855,130.5458"
+        },
+        {
+          "day": 8, "date": "2027-05-08", "dow": "토", "region": "남큐슈",
+          "segment": "기이레 → 이부스키 모래찜질 → 사쿠라지마 페리 선적 → 사쿠라지마 → 타루미즈", "km": 115,
+          "route": "국도 226호선(이부스키) → 가고시마항 페리(15분, 5~6m 2,630엔+동승자) → 사쿠라지마·국도 224호선",
+          "spots": "이부스키 모래찜질(스나무시 회관 사라쿠, 오전)·나가사키바나 → 가고시마항 르노 마스터 페리 선적 → 사쿠라지마 유노히라 전망대·용암나기사(오후)",
+          "lunch": "14:00 ① 도센쿄 소멘나가시 / ② 온타마란동(사유리)",
+          "mart": "타루미즈 물산관(방어회·도시락·캔맥주·고구마소주)",
+          "arrival": "18:00 도착",
+          "sleep": "미치노에키 타루미즈 윳타리칸 (4.1★·리뷰 2,900+ | 부지 내 천연노천온천·샤워·식당·맥주 완비)",
+          "note": "리뷰 2,900건 명품 온천 미치노에키 | 사쿠라지마 뷰 노천탕·식당·직판장 도시락·맥주 모두 한곳에 구비",
+          "c_rest": 55000, "c_mart": 25000, "c_extra": 65000,
+          "cal_link": "https://calendar.google.com/calendar/event?eid=cTB2ZHRoNDlyaWI3MGYxaDBvbTIwOWc2dTQgc29vbmp1LnBhcms3NUBt",
+          "map_ep": ["Michi-no-Eki Kiire, Kagoshima", "Michi-no-Eki Tarumizu, Kagoshima", "Sunamushi Hall Saraku, Ibusuki|Kagoshima Port Sakurajima Ferry Terminal|Yunohira Observatory, Sakurajima"],
+          "gas_nav": ["산세키유 류가미즈SS (144엔/L)", "31.6462,130.6054"],
+          "spot_nav": ["이부스키 스나무시 회관 사라쿠", "31.2358,130.6485"],
+          "lunch_nav": "31.2255,130.5468",
+          "sleep_nav": "31.5197,130.6976"
+        },
+        {
+          "day": 9, "date": "2027-05-09", "dow": "일", "region": "동남큐슈",
+          "segment": "타루미즈 → 기리시마 → 아오시마 → 미야자키 츠노", "km": 150,
+          "route": "국도 220·223·10호선(태평양 해안 국도, 무료)",
+          "spots": "기리시마 신궁(오전), 아오시마 신사·도깨비 빨래판(오후)",
+          "lunch": "14:00 ① 오구라 본점(치킨난반) / ② 군케(토종닭)",
+          "mart": "미치노에키 츠노 직판장(도시락·지역 수제맥주·안주)",
+          "arrival": "18:00 도착",
+          "sleep": "미치노에키 츠노 (4.0★·리뷰 2,500+ | 푸드코트·직판장·지역 맥주·인근 온천)",
+          "note": "리뷰 2,500건 이상 미야자키 대표 거점 | 구내 푸드코트·도시락·맥주 구매가 편리해 휴가 대신 선정",
+          "c_rest": 55000, "c_mart": 25000, "c_extra": 15000,
+          "cal_link": "https://calendar.google.com/calendar/event?eid=OTI2YmFtZ3A3NGxobWg5bW5kNnBmaGVhNWcgc29vbmp1LnBhcms3NUBt",
+          "map_ep": ["Michi-no-Eki Tarumizu, Kagoshima", "Michi-no-Eki Tsuno, Miyazaki", "Kirishima Jingu|Aoshima Shrine, Miyazaki|Ogura Honten, Miyazaki"],
+          "gas_nav": ["산세키유 류가미즈SS", "31.6462,130.6054"],
+          "spot_nav": ["아오시마 신사", "31.8045,131.4735"],
+          "lunch_nav": "31.9125,131.4216",
+          "sleep_nav": "32.2562,131.5648"
+        },
+        {
+          "day": 10, "date": "2027-05-10", "dow": "월", "region": "북동큐슈",
+          "segment": "츠노 → 우스키 석불군 → 유후인", "km": 155,
+          "route": "국도 10호선(히가시큐슈 해안 무료구간) → 국도 210호선",
+          "spots": "우마가세 절벽 전망대(오전), 우스키 석불군(국보, 오후)",
+          "lunch": "14:00 ① 우스키 야마다야(복어·향토정식) / ② 카니쇼유",
+          "mart": "미치노에키 유후인 직판장 & 인근 대형 마트(도시락·맥주)",
+          "arrival": "18:00 도착",
+          "sleep": "미치노에키 유후인 (4.0★·리뷰 3,400+ | 식당·직판장·주류·주변 당일치기 온천 다수)",
+          "note": "리뷰 3,400건 이상 대형 거점 | 유후인 IC 바로 옆, 인근 온천·드럭스토어(맥주/도시락) 도보 이용 가능",
+          "c_rest": 60000, "c_mart": 25000, "c_extra": 15000,
+          "cal_link": "https://calendar.google.com/calendar/event?eid=azEzcXZpcHR0Y2E3dXVucmJjbTNpbmJiMm8gc29vbmp1LnBhcms3NUBt",
+          "map_ep": ["Michi-no-Eki Tsuno, Miyazaki", "Michi-no-Eki Yufuin, Oita", "Umagase, Hyuga|Usuki Stone Buddhas"],
+          "gas_nav": ["나카이SS (귀국 동선)", "33.8965,130.8698"],
+          "spot_nav": ["우스키 석불", "33.0908,131.7618"],
+          "lunch_nav": "33.1245,131.8012",
+          "sleep_nav": "33.2585,131.3485"
+        },
+        {
+          "day": 11, "date": "2027-05-11", "dow": "화", "region": "북동큐슈",
+          "segment": "유후인 → 고코노에(꿈의 대현수교) → 구스(도와노사토)", "km": 45,
+          "route": "국도 210호선 → 현도 40호선(무료)",
+          "spots": "유후인 긴린코 호수·유노츠보 거리(오전), 고코노에 꿈의 대현수교(오후)",
+          "lunch": "14:00 ① 유후마부시 신 본점(4.1★) / ② 유후인 와사쿠",
+          "mart": "미치노에키 도와노사토 구스 직판장 & 인근 마트(도시락·맥주)",
+          "arrival": "18:00 도착",
+          "sleep": "미치노에키 도와노사토 구스 (4.0★·리뷰 2,100+ | 식당·직판장·맥주·인근 가족탕/온천)",
+          "note": "리뷰 2,100건 구스 최대 미치노에키 | 식당·도시락·맥주 구매 및 주차 공간이 넓어 지온노타키 대신 선정",
+          "c_rest": 75000, "c_mart": 25000, "c_extra": 20000,
+          "cal_link": "https://calendar.google.com/calendar/event?eid=MG1hdDA4bmpkaXEyZW92cjh2Z2Z0Y2VnZzAgc29vbmp1LnBhcms3NUBt",
+          "map_ep": ["Michi-no-Eki Yufuin, Oita", "Michi-no-Eki Dowa no Sato Kusu, Oita", "Kinrin Lake, Yufuin|Kokonoe Yume Otsurihashi"],
+          "gas_nav": ["나카이SS (귀국 동선)", "33.8965,130.8698"],
+          "spot_nav": ["유후인 긴린코 호수", "33.2667,131.3688"],
+          "lunch_nav": "33.2646,131.3563",
+          "sleep_nav": "33.2835,131.1542"
+        },
+        {
+          "day": 12, "date": "2027-05-12", "dow": "수", "region": "북동큐슈",
+          "segment": "구스 → 벳푸(지옥온천) → 오이타 타노우라라", "km": 45,
+          "route": "국도 210호선 → 현도 11호선 → 국도 10호선",
+          "spots": "벳푸 지옥온천 순례(우미·가마도 지옥, 오전), 유후다케 전망",
+          "lunch": "14:00 ① 토요켄(4.2★, 원조 토리텐) / ② 지고쿠무시코보 칸나와(3.9★)",
+          "mart": "타노우라라 해산물 델리·베이커리·지역 맥주 판매점",
+          "arrival": "18:00 도착",
+          "sleep": "미치노에키 타노우라라 (4.0★·리뷰 1,900+ | 2024 신축·식당·도시락·맥주·벳푸 효탄온천 인접)",
+          "note": "최신 복합 미치노에키 | 벳푸 효탄온천/시영온천에서 샤워·입욕 후 벳푸만 야경 보며 도시락·맥주 최적",
+          "c_rest": 55000, "c_mart": 25000, "c_extra": 45000,
+          "cal_link": "https://calendar.google.com/calendar/event?eid=M2F0a29qNWtuZ281NTZrNHFmYTZpaDZ2dW8gc29vbmp1LnBhcms3NUBt",
+          "map_ep": ["Michi-no-Eki Dowa no Sato Kusu, Oita", "Michi-no-Eki Tanourara, Oita", "Kamado Jigoku, Beppu|Toyoken, Beppu"],
+          "gas_nav": ["나카이SS (귀국 동선)", "33.8965,130.8698"],
+          "spot_nav": ["벳푸 가마도 지옥", "33.3173,131.4773"],
+          "lunch_nav": "33.2965,131.4919",
+          "sleep_nav": "33.2612,131.5472"
+        },
+        {
+          "day": 13, "date": "2027-05-13", "dow": "목", "region": "귀국·선적",
+          "segment": "오이타 → 우사 → 시모노세키항(부관페리)", "km": 130,
+          "route": "국도 10호선 → 국도 2호선(칸몬터널 160엔)",
+          "spots": "우사 신궁(오전), 차량 수속(15:00~15:30), 19:45 출항",
+          "lunch": "14:00 ① 시모노세키 타카세(가와라소바) / ② 가라토 시장",
+          "mart": "유메시티 시모노세키(선적 전 장보기)",
+          "arrival": "19:45 출항",
+          "sleep": "부관페리 선상 1박 (선내 대욕장)",
+          "note": "귀국 전 나카이SS(139엔) 보충 & 오수·가스 밸브 잠금",
+          "c_rest": 50000, "c_mart": 30000, "c_extra": 5000,
+          "cal_link": "https://calendar.google.com/calendar/event?eid=ZW9oZ2E2Y3A2N3RwaWprcXVlNzVqNjFwNWMgc29vbmp1LnBhcms3NUBt",
+          "map_ep": ["Michi-no-Eki Tanourara, Oita", "Shimonoseki Port International Terminal", "Usa Jingu, Oita|Kawarasoba Takase, Shimonoseki"],
+          "gas_nav": ["나카이SS (139엔/L)", "33.8965,130.8698"],
+          "spot_nav": ["우사 신궁", "33.5262,131.3745"],
+          "lunch_nav": "33.9495,130.9325",
+          "sleep_nav": "33.9478,130.9261"
+        },
+        {
+          "day": 14, "date": "2027-05-14", "dow": "금", "region": "귀국",
+          "segment": "부산항 도착 → 충남 아산 복귀", "km": 340,
+          "route": "08:00 부산항 도착 → 통관 → 아산 귀가",
+          "spots": "09:30 부산항 출발, 휴게소 경유 후 14:30 아산 도착",
+          "lunch": "14:00 ① 아산/천안 인근 식당 / ② 휴게소 식사",
+          "mart": "X",
+          "arrival": "자택 복귀",
+          "sleep": "충남 아산 자택 복귀",
+          "note": "13박 14일 완주! 차량 점검 및 세차",
+          "c_rest": 40000, "c_mart": 0, "c_extra": 0,
+          "cal_link": "https://calendar.google.com/calendar/event?eid=ZTZmdmc2anJiamduNWJydmZhdWRqNjRwcnMgc29vbmp1LnBhcms3NUBt",
+          "map_ep": ["Busan Port International Passenger Terminal", "Asan-si, Chungcheongnam-do", ""],
+          "gas_nav": ["부산항 국제여객터미널", "35.1135,129.0488"],
+          "spot_nav": ["충남 아산 자택", "36.7898,127.0018"],
+          "lunch_nav": "36.7898,127.0018",
+          "sleep_nav": "36.7898,127.0018"
+        }
+      ],
+      "summary": [
+        {"region": "북큐슈 소도시", "days": 2, "km": 190, "cost": 205000},
+        {"region": "서큐슈", "days": 2, "km": 210, "cost": 190000},
+        {"region": "중큐슈", "days": 1, "km": 105, "cost": 120000},
+        {"region": "남큐슈", "days": 2, "km": 290, "cost": 260000},
+        {"region": "동남큐슈", "days": 1, "km": 150, "cost": 95000},
+        {"region": "북동큐슈", "days": 3, "km": 245, "cost": 345000},
+        {"region": "출국·선적", "days": 1, "km": 340, "cost": 685000},
+        {"region": "귀국·선적", "days": 1, "km": 130, "cost": 85000},
+        {"region": "귀국", "days": 1, "km": 340, "cost": 40000}
+      ],
+      "car_specs": [
+        {"label": "차량 크기", "spec": "전장 5,575mm × 전고 2,700mm", "tip": "높이 제한 2.1~2.5m 주차장 진입 불가, 야외 평면주차장만 이용", "note": "부관페리·사쿠라지마 페리 모두 5~6m 미만 구간"},
+        {"label": "엔진·출력", "spec": "2.3L 트윈터보 디젤 · 150마력 / 39.3kg.m", "tip": "고토크로 산악 오르막 유리하나 내리막은 저단 엔진 브레이크 필수", "note": "수동 변속기"},
+        {"label": "연비·유종", "spec": "10.5 km/L · 경유(軽油, 녹색 노즐)", "tip": "나카이SS(139엔)·류가미즈SS(144엔) 등 최저가 2개소 현금 주유", "note": "혼유 절대 주의"},
+        {"label": "청수·오수", "spec": "청수 150L / 오수 90L", "tip": "미치노에키 오수 투기 금지, RV파크/캠핑장 덤프 이용", "note": "2~3일 주기 관리"}
+      ],
+      "budget": [
+        {"item": "부관페리 왕복 (3인+5.575m VAN)", "basis": "성인2·초등1 + VAN(5~6m 미만) 선적 왕복", "note": "예매 시점·객실 등급에 따라 변동", "cost": 1350000},
+        {"item": "경유 주유비 (연비 10.5km/L)", "basis": "일본 주행 1,275km / 10.5km/L × 1,360원(143엔)", "note": "최저가 주유소 2곳(139~144엔/L) 기준", "cost": 248000},
+        {"item": "지역 맛집 (14:00~15:00 1식)", "basis": "일차별 상세일정 합계", "note": "성인2·초등1 기준", "cost": 835000},
+        {"item": "미치노에키 도시락·맥주 (조·석식)", "basis": "일차별 상세일정 합계", "note": "직판장 도시락·지역 맥주 포함", "cost": 320000},
+        {"item": "온천·모래찜질·사쿠라지마페리·입장료", "basis": "이부스키 모래찜질·사쿠라지마 페리(2,630엔+동승)·온천", "note": "부관페리 제외 현지 부대비용", "cost": 285000}
+      ],
+      "rules": [
+        {"cat": "운전 규칙", "item": "좌측통행 & 우핸들 도로", "desc": "차량은 도로 좌측 주행. 우회전 시 대향차선 직진차 우선, 좌회전 시 보행자·자전거 주의.", "tip": "한국과 반대 방향이므로 교차로 진입 시 '좌회전=좁게, 우회전=크게' 기억하기"},
+        {"cat": "운전 규칙", "item": "적신호 좌회전 금지", "desc": "한국과 달리 일본은 빨간불에서 비보호 좌회전(한국의 우회전에 해당)이 원칙적 금지.", "tip": "좌회전 전용 화살표 신호가 없는 한 정지선에서 반드시 대기"},
+        {"cat": "운전 규칙", "item": "일시정지 (止まれ)", "desc": "역삼각형 '止まれ(토마레)' 표지판 및 철도 건널목에서는 바퀴가 완전히 멈출 때까지 정지.", "tip": "미정지 적발 시 범칙금 높음. 건널목은 창문을 살짝 열어 소리 확인 후 통과"},
+        {"cat": "운전 규칙", "item": "국도 제한속도", "desc": "일반 국도 보통 50~60km/h, 시내 40km/h, 생활도로 30km/h. 무료도로 위주 이동 시 여유 배차 필수.", "tip": "내비게이션(구글맵/야후카내비) 속도 경고 확인, 추월 금지 실선(주황색) 준수"},
+        {"cat": "운전 규칙", "item": "보행자 절대 우선 & 음주", "desc": "신호 없는 횡단보도에 보행자가 서 있으면 무조건 정지. 음주운전은 동승자도 처벌 대상.", "tip": "주행 중 스마트폰 조작·거치대 응시 금지, 어린이 보호구역 서행"},
+        {"cat": "운전 규칙", "item": "필수 서류 지참", "desc": "여권, 한국 운전면허증, 국제운전면허증(제네바 협약), 자동차등록증(영문/사본), 일시수출입 서류.", "tip": "부관페리 하선 후 검문 시 즉시 제시할 수 있도록 글로브박스에 보관"},
+        {"cat": "캠핑카", "item": "미치노에키 차박 매너", "desc": "미치노에키는 휴게소이므로 '차량 내 수면(가면)'만 허용. 외부 테이블·의자·어닝 전개·취사 금지.", "tip": "18:00 입차 후 조용히 휴식하고 08:30 이전 깔끔하게 출발하기"},
+        {"cat": "캠핑카", "item": "사쿠라지마 페리 선적 요령", "desc": "전장 5.58m·전고 2.7m 차량은 예약 없이 가고시마항 페리 승선줄 진입 후 유도원 안내에 따라 대형/높은 레인 탑승.", "tip": "편도 2,630엔(운전자 포함) + 동승자 성인 250엔·초등 130엔은 사쿠라지마항 하선 시 후불 결제"},
+        {"cat": "캠핑카", "item": "오수(90L)·쓰레기 처리", "desc": "미치노에키 화장실이나 배수로에 오수(그레이워터)·음식물 투기 절대 금지.", "tip": "RV파크/캠핑장 덤프 또는 전용 처리소 이용. 쓰레기는 마트/페리 쓰레기통 또는 지참"},
+        {"cat": "캠핑카", "item": "청수(150L) 급수", "desc": "청수 150L는 3인 기준 2~3일 사용 가능. 급수 시 관리자 허가 후 소량씩 보충.", "tip": "캠핑장/RV파크 급수전 활용. 음용수는 마트 2L 생수 별도 구매 권장"},
+        {"cat": "캠핑카", "item": "경유(軽油) 주유", "desc": "반드시 녹색 노즐 '軽油(케이유)' 선택. 빨간색(레귤러)·노란색(하이옥)은 휘발유, 파란색(灯油)은 등유.", "tip": "고속도로 밖 국도 셀프 주유소가 저렴하며, 현금 결제가 리터당 2~5엔 저렴한 곳 많음"}
+      ],
+      "phrases": [
+        {"cat": "주유소", "jp": "軽油、満タンでお願いします。", "pron": "케이유, 만탄데 오네가이시마스.", "kr": "경유 가득 넣어주세요.", "tip": "유인 주유소에서 녹색 노즐 확인 후 말하기"},
+        {"cat": "주유소", "jp": "現金で払います。", "pron": "겐킨데 하라이마스.", "kr": "현금으로 계산할게요.", "tip": "현금 할인가 적용 주유소에서 유용"},
+        {"cat": "주유소", "jp": "領収書をください。", "pron": "료슈쇼오 쿠다사이.", "kr": "영수증 주세요.", "tip": "경비 정산 및 할인 바코드 확인용"},
+        {"cat": "마트", "jp": "お弁当を温めてもらえますか？", "pron": "오벤토오 아타타메테 모라에마스카?", "kr": "도시락 좀 데워주실 수 있나요?", "tip": "편의점·마트 계산대에서 전자레인지 요청"},
+        {"cat": "마트", "jp": "お箸を三膳ください。", "pron": "오하시오 산젠 쿠다사이.", "kr": "젓가락 3개 주세요.", "tip": "3인 가족 식사용 젓가락 요청"},
+        {"cat": "마트", "jp": "袋はいりません / 一枚ください。", "pron": "후쿠로와 이리마센 / 이치마이 쿠다사이.", "kr": "봉투 필요 없어요 / 1장 주세요.", "tip": "일본 마트는 비닐봉투 유료(3~5엔)"},
+        {"cat": "맛집", "jp": "大人2人、子供1人です。", "pron": "오토나 후타리, 코도모 히토리데스.", "kr": "어른 2명, 아이 1명입니다.", "tip": "식당 입장 시 인원 말하기"},
+        {"cat": "맛집", "jp": "おすすめは何ですか？", "pron": "오스스메와 난데스카?", "kr": "추천 메뉴가 무엇인가요?", "tip": "대표 메뉴 주문 시 유용"},
+        {"cat": "맛집", "jp": "お会計をお願いします。", "pron": "오카이케이오 오네가이시마스.", "kr": "계산 부탁드립니다.", "tip": "식사 후 자리 또는 카운터에서"},
+        {"cat": "맛집", "jp": "現金のみですか？カードは使えますか？", "pron": "겐킨 노미데스카? 카도와 츠카에마스카?", "kr": "현금만 되나요? 카드 쓸 수 있나요?", "tip": "현금 전용 식당 대비"},
+        {"cat": "주차·캠핑카", "jp": "高さは2.7メートルあります。停められますか？", "pron": "타카사와 니텐나나 메토루 아리마스. 토메라레마스카?", "kr": "높이가 2.7m인데 주차 가능한가요?", "tip": "유료 주차장/관광지 진입 전 확인"},
+        {"cat": "주차·캠핑카", "jp": "大型車の駐車場はどこですか？", "pron": "오가타샤노 추샤죠와 도코데스카?", "kr": "대형차 주차장은 어디인가요?", "tip": "유후인·나가사키 등 혼잡 관광지"},
+        {"cat": "주차·캠핑카", "jp": "ここで車中泊してもいいですか？", "pron": "코코데 샤추하쿠 시테모 이이데스카?", "kr": "여기서 차박해도 되나요?", "tip": "무료주차장/시설 관리자 확인 시"},
+        {"cat": "관광·매표", "jp": "車1台（長さ5.6メートル）と大人2人、小学生1人です。", "pron": "쿠루마 이치다이(나가사 고텐로쿠 메토루)토 오토나 후타리, 쇼가쿠세이 히토리데스.", "kr": "차량 1대(길이 5.6m)와 어른 2명, 초등학생 1명입니다.", "tip": "사쿠라지마 페리 요금소 정산 시"},
+        {"cat": "긴급·기본", "jp": "すみません、英語か韓国語は通じますか？", "pron": "스미마센, 에이고카 칸코쿠고와 츠지마스카?", "kr": "실례지만 영어 또는 한국어 통하나요?", "tip": "도움 요청 시"},
+        {"cat": "긴급·기본", "jp": "車が故障しました。助けてください。", "pron": "쿠루마가 코쇼 시마시타. 타스케테 쿠다사이.", "kr": "차가 고장 났습니다. 도와주세요.", "tip": "긴급 상황 시(일본 긴급전화: 경찰 110, 구급 119)"}
+      ],
+      "history": [
+        {"day": "Day 2", "place": "시모노세키 · 모지코 레트로 · 무나카타", "era": "근대 개항(1895) · 고대 해상교역", "bg": "혼슈와 규슈를 잇는 간몬 해협의 관문. 메이지·다이쇼 시대 서양식 근대 건축물이 보존되어 있고, 무나카타는 고대 한반도·중국 교역의 수호신을 모신 세계유산 지역.", "point": "바다 아래를 지나는 간몬 터널 & 항구의 서양식 건물"},
+        {"day": "Day 3", "place": "아키즈키 성하마을 · 우레시노", "era": "에도 시대 조카마치(치쿠젠의 소교토)", "bg": "산간 분지에 자리 잡은 옛 성하마을로 돌담과 수로, 전통 목조 가옥이 잘 보존된 소도시. 우레시노는 에도 시대 나가사키 가도의 역참 온천마을.", "point": "돌로 쌓은 아치형 다리 '메가네바시'와 옛 무사 가옥"},
+        {"day": "Day 4", "place": "아리타 도자기 마을 · 소토메 교회군", "era": "임진왜란 도공 이삼평 · 잠복 기리시탄", "bg": "1616년 조선인 도공 이삼평이 백자 광맥을 발견해 일본 최초의 자기가 탄생한 곳. 소토메는 에도 막부 탄압 속 신앙을 지킨 세계유산 교회군.", "point": "도자기로 만든 도리이가 있는 도잔 신사 & 해안 교회"},
+        {"day": "Day 5", "place": "나가사키 · 구라바엔 · 평화공원", "era": "에도 쇄국 개항(데지마) · 1945 원폭", "bg": "에도 시대 유일하게 서양(네덜란드)과 교역하던 창구. 영국 상인 토마스 글로버의 저택과 1945년 8월 9일 원폭의 역사가 공존.", "point": "서양과 일본 문화가 섞인 짬뽕의 탄생지 & 평화의 종"},
+        {"day": "Day 6", "place": "구마모토 성 · 스이젠지", "era": "전국시대 명장 가토 기요마사(1607년)", "bg": "가토 기요마사가 7년에 걸쳐 쌓은 일본 3대 명성. 난공불락의 곡선형 돌담(무샤가에시)이 특징.", "point": "적이 기어오르지 못하게 휘어진 웅장한 돌담 구조"},
+        {"day": "Day 7~8", "place": "센간엔 · 이부스키 모래찜질 · 사쿠라지마", "era": "사쓰마번 · 화산 지열 문화", "bg": "메이지 유신을 이끈 시마즈 가문의 정원 센간엔과 천연 화산 지열로 데워진 해변 모래찜질(300년 역사), 지금도 분화하는 활화산 사쿠라지마.", "point": "페리에 캠핑카를 싣고 건너가 보는 활화산 용암지대"},
+        {"day": "Day 9", "place": "기리시마 신궁 · 아오시마", "era": "일본 건국 신화(천손강림)", "bg": "일본 신화 속 하늘의 신이 내려왔다는 성지 기리시마 신궁과, 파도에 깎인 기암괴석 '도깨비 빨래판'에 둘러싸인 아오시마 섬.", "point": "계단 모양으로 깎인 신기한 해안 지층(도깨비 빨래판)"},
+        {"day": "Day 10", "place": "우스키 석불군", "era": "헤이안~가마쿠라 시대(국보)", "bg": "아소산 화산재가 굳은 응회암 절벽에 정교하게 새긴 60여 구의 마애불군. 일본 석불 중 최초로 국보로 지정됨.", "point": "절벽 바위에 직접 조각된 거대한 불상들의 표정"},
+        {"day": "Day 11~12", "place": "유후인 · 고코노에 · 벳푸 지옥온천", "era": "화산 지열 문화(메이지~현대)", "bg": "유후다케 산자락의 온천 마을 유후인과 높이 173m 보행자 전용 현수교, 98℃ 열탕과 진흙 연못이 솟는 벳푸 지옥온천.", "point": "코발트블루·붉은빛 천연 온천 연못 & 지옥찜 요리"},
+        {"day": "Day 13", "place": "우사 신궁", "era": "나라 시대(725년 창건) · 하치만궁 총본산", "bg": "일본 전국 약 4만여 개 하치만 신사의 총본산. 신불습합 문화가 시작된 국보 본전.", "point": "일반 신사와 다른 '니배·사박수·일배' 독특한 참배법"}
+      ],
+      "weather": [
+        {"region": "북큐슈 소도시 (무나카타·아키즈키)", "days": "Day 2~3", "tmin": 15, "tmax": 24, "rain": 140, "rdays": 10, "tip": "낮 반팔·얇은 긴팔, 아침저녁 가디건. 맑은 날 많음"},
+        {"region": "나가사키·사가 (서큐슈)", "days": "Day 4~5", "tmin": 16, "tmax": 24, "rain": 185, "rdays": 10, "tip": "해안도로 바람막이 권장, 소나기 대비 우산 지참"},
+        {"region": "구마모토 (중큐슈)", "days": "Day 6", "tmin": 16, "tmax": 26, "rain": 161, "rdays": 10, "tip": "분지 지형으로 낮 기온 높음(26°C). 선글라스·모자 필수"},
+        {"region": "가고시마·이부스키 (남큐슈)", "days": "Day 7~8", "tmin": 17, "tmax": 24, "rain": 230, "rdays": 11, "tip": "습도 76% 전후. 사쿠라지마 화산재 대비 마스크·우산"},
+        {"region": "미야자키 (동남부)", "days": "Day 9", "tmin": 16, "tmax": 25, "rain": 240, "rdays": 11, "tip": "태평양 연안 강수량 많은 편. 방수 재킷·우비 준비"},
+        {"region": "유후인·고코노에·구스 (고원)", "days": "Day 10~11", "tmin": 12, "tmax": 21, "rain": 200, "rdays": 11, "tip": "해발 고도로 도심보다 4°C 낮음. 밤 11°C 대비 경량패딩"},
+        {"region": "오이타·벳푸 (북동부)", "days": "Day 12~13", "tmin": 15, "tmax": 24, "rain": 150, "rdays": 9, "tip": "온화하고 쾌적한 초여름 날씨. 해안 바람 주의"}
+      ],
+      "docs": [
+        {"step": "한국 출국 전", "doc": "여권 · 한국 운전면허증 · 국제운전면허증", "org": "경찰서/도로교통공단(제네바 협약)", "cost": "국제면허 8,500원", "note": "여권 잔여유효기간 6개월 이상 권장"},
+        {"step": "한국 출국 전", "doc": "자동차등록증서(영문) & ROK 스티커", "org": "관할 구청 / 차량등록사업소", "cost": "수수료 약 1,000~2,000원", "note": "출국 7일 전까지 신청(원본+사본 2매)"},
+        {"step": "한국 출국 전", "doc": "영문 국제번호판 제작 부착", "org": "아크릴판/번호판 제작소", "cost": "약 20,000~30,000원", "note": "한국 번호판 규격 영문 표기판 앞/뒤 부착"},
+        {"step": "한국 출국(부산항)", "doc": "부관페리 여객·차량 왕복 승선권", "org": "부관훼리(유선/대리점 사전예약)", "cost": "약 130~150만원(3인+VAN)", "note": "VAN 전장(5~6m)·차고에 따라 운임 변동, 14:30~15:00 수속"},
+        {"step": "한국 출국(부산항)", "doc": "자동차 일시수출입 신고서 & 서약서", "org": "부산항 세관 검사장(관우회)", "cost": "대행 수수료 약 10,000원", "note": "터미널 이용료 별도(인당 약 7,000원) · 현금 지참"},
+        {"step": "일본 입국(시모노세키)", "doc": "일본 자배책보험(自賠責保険) 가입", "org": "시모노세키항 대리점/선사 안내", "cost": "약 5,000~10,000엔(1개월)", "note": "일본 의무 책임보험 미가입 시 운행 불가"},
+        {"step": "일본 입국(시모노세키)", "doc": "승용차 일시수출입 신고서·체재 일정표", "org": "시모노세키 세관 제출", "cost": "무료", "note": "본인/동일세대 가족 명의만 가능(법인·렌트 불가)"},
+        {"step": "일본 입국(시모노세키)", "doc": "Visit Japan Web (입국·세관 신고)", "org": "온라인 사전 등록", "cost": "무료", "note": "여권 정보·체류지 QR코드 사전 캡처 권장"},
+        {"step": "일본 출국(시모노세키)", "doc": "차량 일시수입 통관 말소 & 출국 수속", "org": "시모노세키항 세관 / 부관페리", "cost": "항만세 등 소액", "note": "차량 수속 15:00~15:30 마감, 입국 시 받은 통관서류 반납"},
+        {"step": "일본 출국(시모노세키)", "doc": "재반입 통관 (한국 부산항 도착)", "org": "부산항 세관 검사장", "cost": "무료(면세한도 내)", "note": "일시수출 차량 원형 그대로 재반입 확인"}
+      ],
+      "banned": [
+        {"cat": "일본 입국 금지", "type": "육류 및 육가공품 (절대 금지)", "items": "소시지, 햄, 육포, 만두, 레토르트 카레/육개장, 양념고기, 라면 고기스프(건더기)", "action": "한국에서 출발 전 냉장고·수납장 완전 비우기! 현지 마트에서 구매"},
+        {"cat": "일본 입국 금지", "type": "생과일 · 채소 · 흙 묻은 식물", "items": "사과, 귤, 마늘, 고추, 파, 종자류, 흙이 묻은 캠핑 장비/신발", "action": "검역 증명서 없으면 반입 불가. 캠핑용 폴대·신발 흙 털기"},
+        {"cat": "일본 입국 제한", "type": "가스통 · 인화성 물질 (선적 제한)", "items": "부탄가스 캔, 프로판/LPG 가스통, 등유, 착화제, 스프레이류", "action": "여객선 선적 시 가스 밸브 완전 잠금 및 선사 반입 가능 수량/규정 사전 확인 필수"},
+        {"cat": "일본 입국 제한", "type": "도검류 · 캠핑용 칼", "items": "날 길이 6cm 초과 접이식 칼(총도법 휴대 금지), 날 15cm 이상 도검", "action": "캠핑카 주방용 식칼은 조리 수납함 깊숙이 보관(휴대·소지 오인 금지)"},
+        {"cat": "일본 입국 금지", "type": "금지 의약품 · 마약류", "items": "대마 성분, 일부 감기약(슈도에페드린 고용량), 코데인 성분 진통제", "action": "한국 처방약 지참 시 영문 처방전 소지 및 성분 확인"},
+        {"cat": "한국 입국 금지", "type": "일본산 축산물 · 육가공품", "items": "규슈 돈카츠 도시락 남은 것, 일본산 햄·소시지·육포·차슈·고기 레토르트", "action": "남은 음식은 일본 출국 전 모두 소진하거나 폐기(과태료 최대 1,000만원)"},
+        {"cat": "한국 입국 금지", "type": "생과일 · 채소 · 식물", "items": "일본산 귤, 딸기, 고구마(안노이모 생물), 화분, 종자", "action": "가공된 과자·건조 식품 외 생물 농산물은 검역 대상(반입 금지)"},
+        {"cat": "한국 입국 제한", "type": "면세 한도 초과 물품", "items": "1인당 주류 2L(미화 400달러 이하), 담배 200개비, 향수 100ml, 총 $800 초과", "action": "면세 초과분은 세관 자진신고 시 가산세 감면"}
+      ],
+      "sos": [
+        {"cat": "긴급 신고", "name": "일본 경찰 / 구급·화재", "area": "교통사고·도난(110) / 응급환자·화재(119)", "tel": "110 / 119 (구급상담 #7119)", "url": "일본 내 무료 긴급전화 (공중전화/휴대폰)"},
+        {"cat": "차량 고장", "name": "JAF 로드서비스 (일본자동차연맹)", "area": "배터리 방전, 펑크, 견인, 잠김 (24시간)", "tel": "#8139 또는 0570-00-8139 (규슈: 092-841-5000)", "url": "https://english.jaf.or.jp/call-road-service/call-jaf"},
+        {"cat": "관광·긴급통역", "name": "JNTO 비지터 핫라인", "area": "사고·질병·재해 한국어 지원 (24시간 365일)", "tel": "050-3816-2787 (+81-50-3816-2787)", "url": "https://www.japan.travel/ko/plan/hotline/"},
+        {"cat": "선사 연락처", "name": "부관훼리(관부훼리)", "area": "선적 일정 확인 및 차량 수속 문의", "tel": "부산 051-464-2700 / 시모노세키 +81-83-224-3000", "url": "https://www.kampuferry.co.jp/lang_kor/"},
+        {"cat": "영사관(규슈)", "name": "주후쿠오카 대한민국 총영사관", "area": "규슈 전역(후쿠오카·사가·나가사키·구마모토·가고시마·미야자키·오이타)", "tel": "+81-92-771-0461~2 (긴급: +81-80-8588-2806)", "url": "https://overseas.mofa.go.kr/jp-fukuoka-ko/index.do (福岡市中央区地行浜1-1-3)"},
+        {"cat": "영사관(야마구치)", "name": "주히로시마 대한민국 총영사관", "area": "시모노세키항(야마구치현) 관할", "tel": "+81-82-505-2100~1 (긴급: +81-90-8712-8028)", "url": "https://overseas.mofa.go.kr/jp-hiroshima-ko/index.do (広島市南区翠5-9-17)"},
+        {"cat": "영사 콜센터", "name": "외교부 영사안전콜센터", "area": "여권 분실·사건사고 24시간 한국어 상담", "tel": "+82-2-3210-0404", "url": "스마트폰 '영사안전콜센터 무료전화' 앱 이용 시 무료"}
+      ],
+      "hospitals": [
+        {"region": "후쿠오카", "name": "규슈대학병원 (九州大学病院)", "tel": "092-642-4231", "addr": "福岡市東区馬出3-1-1", "info": "https://www.hosp.kyushu-u.ac.jp/info/En/ (국립대학 거점병원)"},
+        {"region": "후쿠오카", "name": "후쿠오카적십자병원 (福岡赤十字病院)", "tel": "092-521-1211", "addr": "福岡市南区大楠3-1-1", "info": "https://www.fukuoka-med.jrc.or.jp/ (다국어 안내 지원)"},
+        {"region": "나가사키", "name": "나가사키대학병원 (長崎大学病院)", "tel": "095-819-7200", "addr": "長崎市坂本1-7-1", "info": "https://www.mh.nagasaki-u.ac.jp/en/ (나가사키 시내 거점)"},
+        {"region": "구마모토", "name": "구마모토대학병원 (熊本大学病院)", "tel": "096-344-2111 (야간 096-373-5996)", "addr": "熊本市中央区本荘1-1-1", "info": "https://www.kuh.kumamoto-u.ac.jp/en/ (구마모토 성 인근)"},
+        {"region": "구마모토", "name": "구마모토적십자병원 (熊本赤十字病院)", "tel": "096-384-2111", "addr": "熊本市東区長嶺南2-1-1", "info": "구마모토 구명구급센터 운영"},
+        {"region": "가고시마", "name": "가고시마시립병원 (鹿児島市立病院)", "tel": "099-230-7000", "addr": "鹿児島市上荒田町37-1", "info": "https://www.kch.kagoshima.jp/ (24시간 구명구급센터, 대형 주차장)"},
+        {"region": "미야자키", "name": "미야자키현립 미야자키병원", "tel": "0985-24-4181", "addr": "宮崎市北高松町5-30", "info": "https://www.kenritsu-miyazakibyouin.jp/ (미야자키 시내 거점)"},
+        {"region": "오이타·벳푸", "name": "국립 벳푸의료센터 (別府医療センター)", "tel": "0977-67-1111", "addr": "別府市大字内かまど1473", "info": "https://beppu.hosp.go.jp/ (벳푸·유후인 권역 종합병원)"}
+      ],
+      "kml_routes": [
+        {"name": "0. 일자별 이동 코스 (선)", "title": "Day 1: 충남 아산 → 부산항 국제여객터미널", "desc": "약 340km | 08:30 아산 출발 → 14:00 부산항 도착", "coords": [[36.7898, 127.0018], [36.35, 127.42], [36.12, 128.12], [35.87, 128.6], [35.1135, 129.0488]]},
+        {"name": "0. 일자별 이동 코스 (선)", "title": "Day 1~2: 부산항 → 시모노세키항 (부관페리)", "desc": "21:00 출항 → 07:45 도착", "coords": [[35.1135, 129.0488], [34.65, 129.65], [34.25, 130.3], [33.9478, 130.9261]]},
+        {"name": "0. 일자별 이동 코스 (선)", "title": "Day 2: 시모노세키 → 모지코·아시야(14시 점심) → 무나카타(18시 도착)", "desc": "약 75km | 리뷰 6,500+ 대형 거점", "coords": [[33.9478, 130.9261], [33.9465, 130.9615], [33.8965, 130.8698], [33.8548, 130.5488]]},
+        {"name": "0. 일자별 이동 코스 (선)", "title": "Day 3: 무나카타 → 아키즈키(14시 점심) → 우레시노 마루쿠(18시 도착)", "desc": "약 115km | 소도시 경유 · 온천 도보 3분", "coords": [[33.8548, 130.5488], [33.4285, 130.6925], [33.25, 130.35], [33.0958, 129.9972]]},
+        {"name": "0. 일자별 이동 코스 (선)", "title": "Day 4: 우레시노 → 아리타(14시 점심) → 소토메(18시 도착)", "desc": "약 95km | 사세보 제외 직행 국도", "coords": [[33.0958, 129.9972], [33.1852, 129.8825], [33.05, 129.78], [32.8384, 129.6997]]},
+        {"name": "0. 일자별 이동 코스 (선)", "title": "Day 5: 소토메 → 나가사키(14시 점심) → 카시마(18시 도착)", "desc": "약 115km | 제방도로 무료 · 대형 미치노에키", "coords": [[32.8384, 129.6997], [32.7358, 129.8705], [32.89, 130.13], [33.0815, 130.1235]]},
+        {"name": "0. 일자별 이동 코스 (선)", "title": "Day 6: 카시마 → 구마모토(14시 점심) → 야마가 카모토(18시 도착)", "desc": "약 105km | 온천·식당·맥주 완비 거점", "coords": [[33.0815, 130.1235], [33.18, 130.25], [32.8062, 130.7058], [33.005, 130.731]]},
+        {"name": "0. 일자별 이동 코스 (선)", "title": "Day 7: 야마가 → 이즈미 → 가고시마(14시 점심) → 기이레(18시 도착)", "desc": "약 175km | 온천 병설 미치노에키 기이레", "coords": [[33.005, 130.731], [32.09, 130.35], [31.6462, 130.6054], [31.5925, 130.5625], [31.3855, 130.5458]]},
+        {"name": "0. 일자별 이동 코스 (선)", "title": "Day 8: 기이레 → 이부스키 모래찜질(14시 점심) → 사쿠라지마 페리 선적 → 사쿠라지마 → 타루미즈(18시 도착)", "desc": "약 115km + 사쿠라지마 페리(15분)", "coords": [[31.3855, 130.5458], [31.2358, 130.6485], [31.2297, 130.5624], [31.5925, 130.5625], [31.5928, 130.5945], [31.5845, 130.6425], [31.5197, 130.6976]]},
+        {"name": "0. 일자별 이동 코스 (선)", "title": "Day 9: 타루미즈 → 기리시마 → 아오시마·미야자키(14시 점심) → 츠노(18시 도착)", "desc": "약 150km | 리뷰 2,500+ 대형 거점", "coords": [[31.5197, 130.6976], [31.8585, 130.8712], [31.8045, 131.4735], [31.9125, 131.4216], [32.2562, 131.5648]]},
+        {"name": "0. 일자별 이동 코스 (선)", "title": "Day 10: 츠노 → 우스키(14시 점심) → 유후인(18시 도착)", "desc": "약 155km | 리뷰 3,400+ 유후인 거점", "coords": [[32.2562, 131.5648], [32.575, 131.678], [33.1225, 131.7615], [33.2585, 131.3485]]},
+        {"name": "0. 일자별 이동 코스 (선)", "title": "Day 11: 유후인(14시 점심) → 고코노에 → 도와노사토 구스(18시 도착)", "desc": "약 45km | 리뷰 2,100+ 구스 거점", "coords": [[33.2585, 131.3485], [33.2667, 131.3688], [33.1735, 131.2295], [33.2835, 131.1542]]},
+        {"name": "0. 일자별 이동 코스 (선)", "title": "Day 12: 구스 → 벳푸(14시 점심) → 타노우라라(18시 도착)", "desc": "약 45km | 무료국도 · 2024 신축 거점", "coords": [[33.2835, 131.1542], [33.3173, 131.4773], [33.2612, 131.5472]]},
+        {"name": "0. 일자별 이동 코스 (선)", "title": "Day 13: 타노우라라 → 시모노세키(14시 점심) → 시모노세키항(19:45 출항)", "desc": "약 130km | 나카이SS 주유", "coords": [[33.2612, 131.5472], [33.52, 131.37], [33.8965, 130.8698], [33.9478, 130.9261]]},
+        {"name": "0. 일자별 이동 코스 (선)", "title": "Day 13~14: 시모노세키항 → 부산항 (부관페리)", "desc": "19:45 출항 → 08:00 도착", "coords": [[33.9478, 130.9261], [34.25, 130.3], [34.65, 129.65], [35.1135, 129.0488]]},
+        {"name": "0. 일자별 이동 코스 (선)", "title": "Day 14: 부산항 → 충남 아산 귀가", "desc": "약 340km | 08:00 입국 → 14:30 아산 도착", "coords": [[35.1135, 129.0488], [35.87, 128.6], [36.12, 128.12], [36.35, 127.42], [36.7898, 127.0018]]}
+      ],
+      "kml_pins": [
+        {"folder": "1. 차박지(18시 도착 미치노에키 · 온천/식당/맥주)", "name": "미치노에키 무나카타 (4.1★ · 리뷰 6,500+)", "desc": "Day 2 18:00 | 대형 직판장·식당·맥주·인근 야타케 온천", "lat": 33.8548, "lon": 130.5488},
+        {"folder": "1. 차박지(18시 도착 미치노에키 · 온천/식당/맥주)", "name": "미치노에키 우레시노 마루쿠 (4.0★ · 리뷰 1,800+)", "desc": "Day 3 18:00 | 식당·족욕·도보 3분 시볼트노유 온천·편의점", "lat": 33.0958, "lon": 129.9972},
+        {"folder": "1. 차박지(18시 도착 미치노에키 · 온천/식당/맥주)", "name": "미치노에키 유히가오카 소토메 (4.2★ · 리뷰 2,100+)", "desc": "Day 4 18:00 | 구내 식당·매점·석양 절경", "lat": 32.8384, "lon": 129.6997},
+        {"folder": "1. 차박지(18시 도착 미치노에키 · 온천/식당/맥주)", "name": "미치노에키 카시마 (4.0★ · 리뷰 2,300+)", "desc": "Day 5 18:00 | 식당·직판장·맥주·인근 온천", "lat": 33.0815, "lon": 130.1235},
+        {"folder": "1. 차박지(18시 도착 미치노에키 · 온천/식당/맥주)", "name": "미치노에키 미즈베 플라자 카모토 (4.1★ · 리뷰 2,400+)", "desc": "Day 6 18:00 | 부지 내 천연온천·샤워·식당·도시락·맥주 완비", "lat": 33.005, "lon": 130.731},
+        {"folder": "1. 차박지(18시 도착 미치노에키 · 온천/식당/맥주)", "name": "미치노에키 기이레 (4.0★ · 리뷰 1,500+)", "desc": "Day 7 18:00 | 부지 내 천연온천·샤워·식당·매점·인근 슈퍼", "lat": 31.3855, "lon": 130.5458},
+        {"folder": "1. 차박지(18시 도착 미치노에키 · 온천/식당/맥주)", "name": "미치노에키 타루미즈 윳타리칸 (4.1★ · 리뷰 2,900+)", "desc": "Day 8 18:00 | 부지 내 노천온천·샤워·식당·도시락·맥주 완비", "lat": 31.5197, "lon": 130.6976},
+        {"folder": "1. 차박지(18시 도착 미치노에키 · 온천/식당/맥주)", "name": "미치노에키 츠노 (4.0★ · 리뷰 2,500+)", "desc": "Day 9 18:00 | 푸드코트·직판장·지역 수제맥주·인근 온천", "lat": 32.2562, "lon": 131.5648},
+        {"folder": "1. 차박지(18시 도착 미치노에키 · 온천/식당/맥주)", "name": "미치노에키 유후인 (4.0★ · 리뷰 3,400+)", "desc": "Day 10 18:00 | 식당·직판장·인근 온천·대형 마트(맥주/도시락)", "lat": 33.2585, "lon": 131.3485},
+        {"folder": "1. 차박지(18시 도착 미치노에키 · 온천/식당/맥주)", "name": "미치노에키 도와노사토 구스 (4.0★ · 리뷰 2,100+)", "desc": "Day 11 18:00 | 식당·직판장·도시락·맥주·인근 가족탕", "lat": 33.2835, "lon": 131.1542},
+        {"folder": "1. 차박지(18시 도착 미치노에키 · 온천/식당/맥주)", "name": "미치노에키 타노우라라 (4.0★ · 리뷰 1,900+)", "desc": "Day 12 18:00 | 2024 신축·식당·도시락·맥주·벳푸 온천 인접", "lat": 33.2612, "lon": 131.5472},
+        {"folder": "2. 14:00~15:00 점심 맛집 & 주요 관광지", "name": "모지코 베어프루츠 야키카레", "desc": "Day 2 모지코 점심", "lat": 33.9455, "lon": 130.9612},
+        {"folder": "2. 14:00~15:00 점심 맛집 & 주요 관광지", "name": "아키즈키 성하마을", "desc": "Day 3 소도시 산책·점심", "lat": 33.4285, "lon": 130.6925},
+        {"folder": "2. 14:00~15:00 점심 맛집 & 주요 관광지", "name": "갤러리 아리타", "desc": "Day 4 아리타 도자기 점심", "lat": 33.1852, "lon": 129.8825},
+        {"folder": "2. 14:00~15:00 점심 맛집 & 주요 관광지", "name": "사카이로 四海樓 (3.9★)", "desc": "Day 5 나가사키 짬뽕", "lat": 32.7358, "lon": 129.8705},
+        {"folder": "2. 14:00~15:00 점심 맛집 & 주요 관광지", "name": "카츠레츠테이 신시가이 본점 (4.5★)", "desc": "Day 6 구마모토 돈카츠", "lat": 32.8003, "lon": 130.7034},
+        {"folder": "2. 14:00~15:00 점심 맛집 & 주요 관광지", "name": "돈카츠 카와큐 (3.9★)", "desc": "Day 7 가고시마 흑돼지", "lat": 31.5841, "lon": 130.5418},
+        {"folder": "2. 14:00~15:00 점심 맛집 & 주요 관광지", "name": "이부스키 스나무시 회관 사라쿠", "desc": "Day 8 오전 모래찜질", "lat": 31.2358, "lon": 130.6485},
+        {"folder": "2. 14:00~15:00 점심 맛집 & 주요 관광지", "name": "가고시마항 사쿠라지마 페리 터미널", "desc": "Day 8 오후 르노 마스터 선적 (5~6m 2,630엔)", "lat": 31.5925, "lon": 130.5625},
+        {"folder": "2. 14:00~15:00 점심 맛집 & 주요 관광지", "name": "오구라 본점 (치킨난반)", "desc": "Day 9 미야자키 점심", "lat": 31.9125, "lon": 131.4216},
+        {"folder": "2. 14:00~15:00 점심 맛집 & 주요 관광지", "name": "우스키 석불군 (국보)", "desc": "Day 10 오후 관람", "lat": 33.0908, "lon": 131.7618},
+        {"folder": "2. 14:00~15:00 점심 맛집 & 주요 관광지", "name": "유후마부시 신 본점 (4.1★)", "desc": "Day 11 유후인 점심", "lat": 33.2646, "lon": 131.3563},
+        {"folder": "2. 14:00~15:00 점심 맛집 & 주요 관광지", "name": "토요켄 (4.2★, 원조 토리텐)", "desc": "Day 12 벳푸 점심", "lat": 33.2965, "lon": 131.4919},
+        {"folder": "3. 최저가 경유 주유소 2개소", "name": "나카이 SS / 아카시 석유 (139엔/L)", "desc": "Day 2·13 추천 (현금가)", "lat": 33.8965, "lon": 130.8698},
+        {"folder": "3. 최저가 경유 주유소 2개소", "name": "산세키유 류가미즈 SS (144엔/L)", "desc": "Day 7 추천 (현금가)", "lat": 31.6462, "lon": 130.6054}
+      ]
+    };
+
+    function saveState(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    function loadState(k, def) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch (e) { return def; } }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("opacity-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("opacity-0"), 2800);
+    }
+
+    function copyText(txt, customMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast(customMsg || ("복사되었습니다: " + txt))).catch(() => fallbackCopy(txt, customMsg));
+      } else {
+        fallbackCopy(txt, customMsg);
+      }
+    }
+    function fallbackCopy(txt, customMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast(customMsg || ("복사되었습니다: " + txt)); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function gmapsDirUrl(ep) {
+      const [orig, dest, wp] = ep;
+      let u = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(orig)}&destination=${encodeURIComponent(dest)}&travelmode=driving`;
+      if (wp) u += `&waypoints=${encodeURIComponent(wp)}`;
+      return u;
+    }
+    function gmapsSearchUrl(q) {
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q + " Japan")}`;
+    }
+    function gmapsNavUrl(dest) {
+      const clean = String(dest || "").trim();
+      const isCoord = /^-?\d+\.\d+\s*,\s*-?\d+\.\d+$/.test(clean);
+      const target = isCoord ? clean.replace(/\s+/g, "") : (clean.includes("Busan") ? clean : `${clean} Japan`);
+      return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(target)}&travelmode=driving`;
+    }
+    function gcalTemplateUrl(d) {
+      const sDate = d.date.replace(/-/g, "");
+      const dt = new Date(d.date + "T00:00:00");
+      dt.setDate(dt.getDate() + 1);
+      const eDate = dt.toISOString().slice(0, 10).replace(/-/g, "");
+      const title = `[큐슈캠핑카 Day ${d.day}] ${d.segment}`;
+      const details = `[경로] ${d.route}\n[관광] ${d.spots}\n[점심] ${d.lunch}\n[마트] ${d.mart}\n[차박] ${d.sleep} (${d.arrival})\n[메모] ${d.note}`;
+      return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${sDate}/${eDate}&details=${encodeURIComponent(details)}&location=${encodeURIComponent(d.sleep)}`;
+    }
+
+    const isSandboxedPreview = (() => {
+      try { return window.self !== window.top; } catch (e) { return true; }
+    })();
+
+    document.addEventListener("click", e => {
+      const a = e.target.closest("a[href^='http']");
+      if (!a) return;
+      if (isSandboxedPreview) {
+        copyText(a.href, "🧭 미리보기 차단 대비 링크 복사됨 (웹 배포 후엔 바로 열림)");
+      }
+    });
+
+    function updateNetBadge() {
+      const badge = document.getElementById("netStatusBadge");
+      if (!badge) return;
+      if (navigator.onLine) {
+        badge.textContent = "ONLINE";
+        badge.className = "px-1.5 py-0.5 rounded-full bg-teal-400/20 border border-teal-300/30 text-[10px] font-bold text-teal-100 shrink-0";
+      } else {
+        badge.textContent = "OFFLINE";
+        badge.className = "px-1.5 py-0.5 rounded-full bg-amber-500/30 border border-amber-300/40 text-[10px] font-bold text-amber-100 shrink-0";
+      }
+    }
+    window.addEventListener("online", updateNetBadge);
+    window.addEventListener("offline", updateNetBadge);
+    updateNetBadge();
+
+    function renderDays() {
+      const jumpBar = document.getElementById("dayJumpBar");
+      const container = document.getElementById("dayCardsContainer");
+      const mapFilterBar = document.getElementById("mapFilterBar");
+
+      TRIP_DATA.days.forEach(d => {
+        const jBtn = document.createElement("button");
+        jBtn.className = "shrink-0 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold hover:bg-[#1b365d] hover:text-white transition";
+        jBtn.textContent = `D${d.day}`;
+        jBtn.dataset.jumpday = String(d.day);
+        jumpBar.appendChild(jBtn);
+
+        const mBtn = document.createElement("button");
+        mBtn.className = "day-chip shrink-0 px-2.5 py-1 rounded-full text-xs border border-slate-300 bg-white";
+        mBtn.textContent = `Day ${d.day}`;
+        mBtn.dataset.mapday = String(d.day);
+        mapFilterBar.appendChild(mBtn);
+
+        const cleanLunch = d.lunch.replace(/^\d{2}:\d{2}\s*①\s*/, "").split("/")[0].replace(/\(.*?\)/g, "").trim();
+        const lunchTarget = d.lunch_nav || cleanLunch;
+        const sleepTarget = d.sleep_nav || d.sleep.replace(/\(.*?\)/g, "").trim();
+
+        const card = document.createElement("article");
+        card.id = `day-card-${d.day}`;
+        card.className = "bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 space-y-2.5";
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-2 py-0.5 rounded-md bg-[#1b365d] text-white text-xs font-bold">Day ${d.day}</span>
+                <span class="text-xs font-bold text-slate-700">${d.date} (${d.dow})</span>
+                <span class="px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 text-[11px] font-semibold">${d.region}</span>
+              </div>
+              <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mt-1">${d.segment}</h3>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="text-xs font-bold text-[#2c6e7a]">${d.km > 0 ? d.km + " km" : "선박 이동"}</div>
+              <div class="text-[11px] font-semibold text-amber-700">${d.arrival}</div>
+            </div>
+          </div>
+
+          <div class="text-xs space-y-1.5 bg-slate-50 rounded-xl p-2.5 border border-slate-100">
+            <div><span class="font-bold text-slate-600">🛣️ 무료도로:</span> <span class="text-slate-800">${d.route}</span></div>
+            <div><span class="font-bold text-slate-600">🏞️ 관광코스:</span> <span class="text-slate-800">${d.spots}</span></div>
+            <div><span class="font-bold text-rose-700">🍽️ 점심맛집:</span> <span class="font-semibold text-slate-900">${d.lunch}</span></div>
+            <div><span class="font-bold text-slate-600">🛒 도시락·맥주:</span> <span class="text-slate-800">${d.mart}</span></div>
+            <div><span class="font-bold text-indigo-700">🚐 거점차박:</span> <span class="font-semibold text-slate-900">${d.sleep}</span></div>
+            <div><span class="font-bold text-amber-700">💡 메모:</span> <span class="text-slate-700">${d.note}</span></div>
+          </div>
+
+          <div class="space-y-1.5 pt-0.5">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+              <a href="${gmapsNavUrl(d.spot_nav[1])}" target="_blank" rel="noopener noreferrer"
+                 class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold hover:bg-amber-100 transition">
+                🏞️ 관광지 내비
+              </a>
+              <a href="${gmapsNavUrl(lunchTarget)}" target="_blank" rel="noopener noreferrer"
+                 class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold hover:bg-rose-100 transition">
+                🍽️ 맛집 내비
+              </a>
+              <a href="${gmapsNavUrl(d.gas_nav[1])}" target="_blank" rel="noopener noreferrer"
+                 class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold hover:bg-emerald-100 transition">
+                ⛽ 주유소 내비
+              </a>
+              <a href="${gmapsNavUrl(sleepTarget)}" target="_blank" rel="noopener noreferrer"
+                 class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl bg-indigo-50 text-indigo-800 border border-indigo-200 text-xs font-bold hover:bg-indigo-100 transition">
+                🚐 미치노에키 내비
+              </a>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5">
+              <a href="${gmapsDirUrl(d.map_ep)}" target="_blank" rel="noopener noreferrer"
+                 class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition">
+                🧭 구글맵 경로
+              </a>
+              <a href="${d.cal_link}" target="_blank" rel="noopener noreferrer"
+                 class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition">
+                📅 내 캘린더
+              </a>
+              <a href="${gcalTemplateUrl(d)}" target="_blank" rel="noopener noreferrer"
+                 class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl bg-blue-50 text-blue-700 border border-blue-200 text-xs font-bold hover:bg-blue-100 transition">
+                ➕ 일정 추가
+              </a>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    let mapInstance = null;
+    let routeLayers = [];
+    let pinLayers = [];
+
+    function initMap() {
+      if (mapInstance) return;
+      mapInstance = L.map("kyushuMap").setView([32.65, 130.75], 7);
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
+        attribution: "Tiles &copy; Esri",
+        maxZoom: 18
+      }).addTo(mapInstance);
+
+      TRIP_DATA.kml_routes.forEach((rt, idx) => {
+        const isFerry = rt.title.includes("부관페리") || rt.title.includes("사쿠라지마 페리");
+        const color = isFerry ? "#2563eb" : (idx % 2 === 1 ? "#dc2626" : "#0f766e");
+        const poly = L.polyline(rt.coords, {
+          color: color,
+          weight: isFerry ? 3 : 4,
+          dashArray: isFerry ? "6, 6" : null,
+          opacity: 0.85
+        }).bindPopup(`<b>${rt.title}</b><br><span style="font-size:12px;">${rt.desc}</span>`);
+        poly.addTo(mapInstance);
+        routeLayers.push({ title: rt.title, layer: poly, coords: rt.coords });
+      });
+
+      TRIP_DATA.kml_pins.forEach(p => {
+        let color = "#1b365d";
+        if (p.folder.includes("맛집")) color = "#e11d48";
+        else if (p.folder.includes("주유소")) color = "#16a34a";
+        const marker = L.circleMarker([p.lat, p.lon], {
+          radius: 6, fillColor: color, color: "#fff", weight: 1.5, fillOpacity: 0.95
+        }).bindPopup(`<b>${p.name}</b><br><span style="font-size:11px;">${p.desc}</span><br><a href="${gmapsNavUrl(`${p.lat},${p.lon}`)}" target="_blank" rel="noopener noreferrer" style="color:#059669;font-weight:bold;">🧭 구글맵 내비게이션 →</a>`);
+        marker.addTo(mapInstance);
+        pinLayers.push(marker);
+      });
+    }
+
+    function filterMapDay(dayStr) {
+      if (!mapInstance) return;
+      document.querySelectorAll("#mapFilterBar .day-chip").forEach(b => {
+        b.classList.toggle("active", b.dataset.mapday === dayStr);
+      });
+      if (dayStr === "all") {
+        routeLayers.forEach(r => { r.layer.setStyle({ opacity: 0.85, weight: 4 }); });
+        mapInstance.setView([32.65, 130.75], 7);
+        return;
+      }
+      const dNum = parseInt(dayStr, 10);
+      let targetBounds = null;
+      routeLayers.forEach(r => {
+        const match = r.title.startsWith(`Day ${dNum}:`) || r.title.startsWith(`Day ${dNum}~`);
+        r.layer.setStyle({ opacity: match ? 1 : 0.18, weight: match ? 6 : 2 });
+        if (match) {
+          targetBounds = r.layer.getBounds();
+          r.layer.openPopup();
+        }
+      });
+      if (targetBounds) mapInstance.fitBounds(targetBounds, { padding: [30, 30] });
+    }
+
+    let summaryChartObj = null;
+    let weatherChartObj = null;
+
+    function renderSummary() {
+      const tbody = document.getElementById("summaryTableBody");
+      tbody.innerHTML = TRIP_DATA.summary.map(r => `
+        <tr class="hover:bg-slate-50">
+          <td class="px-3 py-2 font-semibold text-slate-800">${r.region}</td>
+          <td class="px-3 py-2 text-right">${r.days}</td>
+          <td class="px-3 py-2 text-right font-semibold text-[#2c6e7a]">${r.km.toLocaleString()}</td>
+          <td class="px-3 py-2 text-right">${r.cost.toLocaleString()}원</td>
+        </tr>
+      `).join("");
+    }
+
+    function initSummaryChart() {
+      if (summaryChartObj) return;
+      const ctx = document.getElementById("summaryChart").getContext("2d");
+      summaryChartObj = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: TRIP_DATA.summary.map(s => s.region),
+          datasets: [{
+            label: "주행거리 (km)",
+            data: TRIP_DATA.summary.map(s => s.km),
+            backgroundColor: "#2c6e7a",
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true } }
+        }
+      });
+    }
+
+    function renderCarAndBudget() {
+      document.getElementById("carSpecsList").innerHTML = TRIP_DATA.car_specs.map(c => `
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100 text-xs">
+          <div class="font-bold text-[#1b365d]">${c.label}: <span class="text-slate-900">${c.spec}</span></div>
+          <div class="text-slate-700 mt-0.5">${c.tip}</div>
+          <div class="text-[11px] text-amber-700 font-semibold mt-0.5">※ ${c.note}</div>
+        </div>
+      `).join("");
+
+      const tot = TRIP_DATA.budget.reduce((acc, b) => acc + b.cost, 0);
+      document.getElementById("budgetTableBody").innerHTML = TRIP_DATA.budget.map(b => `
+        <tr>
+          <td class="px-3 py-2 font-semibold text-slate-800">${b.item}</td>
+          <td class="px-3 py-2 text-slate-600">${b.basis}<div class="text-[11px] text-slate-400">${b.note}</div></td>
+          <td class="px-3 py-2 text-right font-bold text-slate-900 whitespace-nowrap">${b.cost.toLocaleString()}원</td>
+        </tr>
+      `).join("") + `
+        <tr class="bg-slate-100 font-extrabold text-[#1b365d]">
+          <td class="px-3 py-2.5" colspan="2">총 예상 경비 합계</td>
+          <td class="px-3 py-2.5 text-right whitespace-nowrap">${tot.toLocaleString()}원</td>
+        </tr>
+      `;
+    }
+
+    function renderRules() {
+      document.getElementById("panel-rules").innerHTML = TRIP_DATA.rules.map(r => `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 text-xs space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md ${r.cat === "운전 규칙" ? "bg-indigo-100 text-indigo-800" : "bg-teal-100 text-teal-800"} font-bold text-[11px]">${r.cat}</span>
+            <h3 class="font-bold text-sm text-slate-900">${r.item}</h3>
+          </div>
+          <p class="text-slate-700 leading-relaxed">${r.desc}</p>
+          <p class="text-[#2c6e7a] font-semibold">💡 ${r.tip}</p>
+        </div>
+      `).join("");
+    }
+
+    let currentJpFiltered = [];
+    let currentJpZoomIdx = 0;
+
+    function openJpZoom(idx) {
+      if (!currentJpFiltered.length) return;
+      currentJpZoomIdx = (idx + currentJpFiltered.length) % currentJpFiltered.length;
+      const p = currentJpFiltered[currentJpZoomIdx];
+      document.getElementById("jpZoomCat").textContent = p.cat;
+      document.getElementById("jpZoomJp").textContent = p.jp;
+      document.getElementById("jpZoomPron").textContent = p.pron;
+      document.getElementById("jpZoomKr").textContent = p.kr;
+      document.getElementById("jpZoomTip").textContent = p.tip ? "💡 " + p.tip : "";
+      const modal = document.getElementById("jpZoomModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeJpZoom() {
+      const modal = document.getElementById("jpZoomModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function renderPhrases(filterCat = "전체") {
+      const cats = ["전체", ...new Set(TRIP_DATA.phrases.map(p => p.cat))];
+      document.getElementById("jpFilterBar").innerHTML = cats.map(c => `
+        <button data-jpcat="${c}" class="shrink-0 px-3 py-1.5 rounded-full text-xs border m3-tap ${c === filterCat ? "bg-[#1b365d] text-white border-[#1b365d] font-bold" : "bg-white text-slate-700 border-slate-300"}">${c}</button>
+      `).join("");
+
+      currentJpFiltered = filterCat === "전체" ? TRIP_DATA.phrases : TRIP_DATA.phrases.filter(p => p.cat === filterCat);
+      document.getElementById("jpListContainer").innerHTML = currentJpFiltered.map((p, i) => `
+        <div data-jpidx="${i}" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 flex items-start justify-between gap-2 cursor-pointer hover:border-[#1b365d]/40 m3-tap">
+          <div class="space-y-1 text-xs min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-semibold text-[11px]">${p.cat}</span>
+              <span class="text-[10px] font-semibold text-[#2c6e7a]">터치하여 크게 보기 🔍</span>
+            </div>
+            <div class="text-base font-extrabold text-slate-900 leading-snug">${p.jp}</div>
+            <div class="text-[#2c6e7a] font-bold">${p.pron}</div>
+            <div class="text-slate-700">${p.kr} <span class="text-slate-400">· ${p.tip}</span></div>
+          </div>
+          <button type="button" data-copy="${p.jp.replace(/"/g, "&quot;")}" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold hover:bg-slate-200">복사</button>
+        </div>
+      `).join("");
+    }
+
+    function renderHistory() {
+      document.getElementById("panel-history").innerHTML = TRIP_DATA.history.map(h => `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 text-xs space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded bg-[#1b365d] text-white font-bold">${h.day}</span>
+            <span class="text-[11px] font-semibold text-teal-700">${h.era}</span>
+          </div>
+          <h3 class="text-sm font-extrabold text-slate-900">${h.place}</h3>
+          <p class="text-slate-700 leading-relaxed">${h.bg}</p>
+          <p class="text-amber-800 bg-amber-50 rounded-lg px-2.5 py-1.5 font-semibold">👦 아이 관전 포인트: ${h.point}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderWeather() {
+      document.getElementById("weatherCardsContainer").innerHTML = TRIP_DATA.weather.map(w => `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 text-xs space-y-1">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-[#1b365d]">${w.region} <span class="text-xs font-medium text-slate-500">(${w.days})</span></h3>
+            <span class="font-bold text-rose-600">${w.tmin}°C ~ ${w.tmax}°C</span>
+          </div>
+          <div class="text-slate-600">5월 예상 강수량: <b>${w.rain}mm</b> (강수일 약 ${w.rdays}일)</div>
+          <div class="text-[#2c6e7a] font-semibold">🧥 ${w.tip}</div>
+        </div>
+      `).join("");
+    }
+
+    function initWeatherChart() {
+      if (weatherChartObj) return;
+      const ctx = document.getElementById("weatherChart").getContext("2d");
+      weatherChartObj = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: TRIP_DATA.weather.map(w => w.region.split(" ")[0]),
+          datasets: [
+            { label: "평균 최저(°C)", data: TRIP_DATA.weather.map(w => w.tmin), backgroundColor: "#3b82f6", borderRadius: 4 },
+            { label: "평균 최고(°C)", data: TRIP_DATA.weather.map(w => w.tmax), backgroundColor: "#ef4444", borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { beginAtZero: true, max: 32 } }
+        }
+      });
+    }
+
+    function renderDocs() {
+      document.getElementById("panel-docs").innerHTML = TRIP_DATA.docs.map(d => `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 text-xs space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-[#1b365d] font-bold">${d.step}</span>
+            <span class="font-bold text-emerald-700">${d.cost}</span>
+          </div>
+          <h3 class="text-sm font-extrabold text-slate-900">${d.doc}</h3>
+          <div class="text-slate-600">기관: ${d.org}</div>
+          <div class="text-slate-700">📌 ${d.note}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderBanned() {
+      document.getElementById("panel-banned").innerHTML = TRIP_DATA.banned.map(b => `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 text-xs space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded ${b.cat.includes("금지") ? "bg-rose-100 text-rose-800" : "bg-amber-100 text-amber-800"} font-bold">${b.cat}</span>
+            <h3 class="text-sm font-extrabold text-slate-900">${b.type}</h3>
+          </div>
+          <p class="text-slate-700"><b>예시:</b> ${b.items}</p>
+          <p class="text-[#1b365d] font-semibold">✅ ${b.action}</p>
+        </div>
+      `).join("");
+    }
+
+    function extractFirstTel(str) {
+      const m = str.match(/(\+?\d[\d-]{6,}|#\d{4}|110|119)/);
+      return m ? m[1] : "";
+    }
+    function extractUrl(str) {
+      const m = str.match(/https?:\/\/[^\s)]+/);
+      return m ? m[0] : "";
+    }
+
+    function renderSos() {
+      document.getElementById("panel-sos").innerHTML = TRIP_DATA.sos.map(s => {
+        const tel = extractFirstTel(s.tel);
+        const url = extractUrl(s.url);
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 text-xs space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded bg-rose-50 text-rose-700 font-bold">${s.cat}</span>
+              <span class="text-slate-500">${s.area}</span>
+            </div>
+            <h3 class="text-sm font-extrabold text-slate-900">${s.name}</h3>
+            <div class="text-slate-700 font-semibold">📞 ${s.tel}</div>
+            <div class="text-[11px] text-slate-500 break-all">${s.url}</div>
+            <div class="flex gap-2">
+              ${tel ? `<a href="tel:${tel}" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white font-bold">전화 걸기</a>` : ""}
+              ${url ? `<a href="${url}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 font-bold">공식 홈페이지</a>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderHospitals() {
+      document.getElementById("panel-hosp").innerHTML = TRIP_DATA.hospitals.map(h => {
+        const tel = extractFirstTel(h.tel);
+        const url = extractUrl(h.info);
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 text-xs space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded bg-teal-50 text-teal-800 font-bold">${h.region}</span>
+              <span class="text-slate-500">${h.addr}</span>
+            </div>
+            <h3 class="text-sm font-extrabold text-slate-900">${h.name}</h3>
+            <div class="text-slate-700 font-semibold">📞 ${h.tel}</div>
+            <div class="text-[11px] text-slate-500 break-all">${h.info}</div>
+            <div class="flex gap-2 flex-wrap">
+              ${tel ? `<a href="tel:${tel}" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white font-bold">병원 전화</a>` : ""}
+              <a href="${gmapsSearchUrl(h.name)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-bold">구글맵 위치</a>
+              ${url ? `<a href="${url}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 font-bold">홈페이지</a>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        const active = b.dataset.tab === tabId;
+        b.classList.toggle("active", active);
+        if (active) b.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      });
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("hidden", p.id !== `panel-${tabId}`));
+      document.querySelectorAll(".bottom-nav-btn[data-bnav]").forEach(b => b.classList.toggle("active", b.dataset.bnav === tabId));
+      saveState("kyushu_active_tab", tabId);
+      if (tabId === "days" && mapInstance) { setTimeout(() => mapInstance.invalidateSize(), 150); }
+      if (tabId === "summary") { initSummaryChart(); }
+      if (tabId === "weather") { initWeatherChart(); }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openAllTabsSheet() {
+      const tabs = Array.from(document.querySelectorAll("#tabBar button[data-tab]"));
+      document.getElementById("sheetMenuGrid").innerHTML = tabs.map(t => `
+        <button type="button" data-sheettab="${t.dataset.tab}" class="px-3 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 text-left font-bold text-slate-800 hover:bg-blue-50 hover:border-[#1b365d]/40 m3-tap">${t.textContent.trim()}</button>
+      `).join("");
+      const sheet = document.getElementById("allTabsSheet");
+      sheet.classList.remove("hidden");
+      sheet.classList.add("flex");
+    }
+
+    function closeAllTabsSheet() {
+      const sheet = document.getElementById("allTabsSheet");
+      sheet.classList.add("hidden");
+      sheet.classList.remove("flex");
+    }
+
+    document.getElementById("tabBar").addEventListener("click", e => {
+      const btn = e.target.closest("button[data-tab]");
+      if (btn) switchTab(btn.dataset.tab);
+    });
+
+    document.getElementById("androidBottomNav").addEventListener("click", e => {
+      const btn = e.target.closest("button[data-bnav]");
+      if (btn) switchTab(btn.dataset.bnav);
+    });
+    document.getElementById("openAllTabsBtn").addEventListener("click", openAllTabsSheet);
+    document.getElementById("closeSheetBtn").addEventListener("click", closeAllTabsSheet);
+    document.getElementById("allTabsSheet").addEventListener("click", e => {
+      if (e.target.id === "allTabsSheet") closeAllTabsSheet();
+      const btn = e.target.closest("button[data-sheettab]");
+      if (btn) {
+        closeAllTabsSheet();
+        switchTab(btn.dataset.sheettab);
+      }
+    });
+
+    document.getElementById("dayJumpBar").addEventListener("click", e => {
+      const btn = e.target.closest("button[data-jumpday]");
+      if (!btn) return;
+      const el = document.getElementById(`day-card-${btn.dataset.jumpday}`);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      filterMapDay(btn.dataset.jumpday);
+    });
+
+    document.getElementById("mapFilterBar").addEventListener("click", e => {
+      const btn = e.target.closest("button[data-mapday]");
+      if (btn) filterMapDay(btn.dataset.mapday);
+    });
+
+    document.getElementById("toggleMapBtn").addEventListener("click", () => {
+      const wrap = document.getElementById("mapWrapper");
+      const btn = document.getElementById("toggleMapBtn");
+      const hidden = wrap.classList.toggle("hidden");
+      btn.textContent = hidden ? "지도 펼치기" : "지도 접기";
+      if (!hidden && mapInstance) setTimeout(() => mapInstance.invalidateSize(), 150);
+    });
+
+    document.getElementById("jpFilterBar").addEventListener("click", e => {
+      const btn = e.target.closest("button[data-jpcat]");
+      if (btn) renderPhrases(btn.dataset.jpcat);
+    });
+
+    document.getElementById("jpListContainer").addEventListener("click", e => {
+      const copyBtn = e.target.closest("button[data-copy]");
+      if (copyBtn) {
+        e.stopPropagation();
+        copyText(copyBtn.dataset.copy);
+        return;
+      }
+      const card = e.target.closest("[data-jpidx]");
+      if (card) openJpZoom(Number(card.dataset.jpidx));
+    });
+
+    document.getElementById("jpZoomCloseBtn").addEventListener("click", closeJpZoom);
+    document.getElementById("jpZoomModal").addEventListener("click", e => {
+      if (e.target.id === "jpZoomModal") closeJpZoom();
+    });
+    document.getElementById("jpZoomPrevBtn").addEventListener("click", () => openJpZoom(currentJpZoomIdx - 1));
+    document.getElementById("jpZoomNextBtn").addEventListener("click", () => openJpZoom(currentJpZoomIdx + 1));
+    document.getElementById("jpZoomCopyBtn").addEventListener("click", () => {
+      if (currentJpFiltered[currentJpZoomIdx]) copyText(currentJpFiltered[currentJpZoomIdx].jp);
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") { closeJpZoom(); closeAllTabsSheet(); }
+    });
+
+    renderDays();
+    renderSummary();
+    renderCarAndBudget();
+    renderRules();
+    renderPhrases("전체");
+    renderHistory();
+    renderWeather();
+    renderDocs();
+    renderBanned();
+    renderSos();
+    renderHospitals();
+    initMap();
+
+    const savedTab = loadState("kyushu_active_tab", "days");
+    if (savedTab && document.getElementById(`panel-${savedTab}`)) {
+      switchTab(savedTab);
+    }
+  </script>
+</body>
+</html>
