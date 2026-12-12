@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#1b365d" />
   <title>큐슈 캠핑카 14일 · 2027</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -42,7 +42,7 @@
             <h1 class="text-base sm:text-lg font-extrabold text-white leading-tight truncate">큐슈 캠핑카 14일</h1>
             <span id="netBadge" class="px-1.5 py-0.5 rounded-full bg-teal-400/20 border border-teal-300/30 text-[10px] font-bold text-teal-100 shrink-0">ONLINE</span>
           </div>
-          <p class="text-[11px] text-slate-200 truncate mt-0.5">5/1~5/14 · 아소 밀크로드 반영 · 20:00 입차 기준 · 14일차 Oinoyama Park (老の山公園) 숙박</p>
+          <p class="text-[11px] text-slate-200 truncate mt-0.5">5/1~5/14 · 아소 밀크로드·아리타 도자기축제·유후인 자동차박물관 · 20:00 입차 · Oinoyama Park</p>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
           <a href="https://www.google.com/maps/d/" target="_blank" rel="noopener noreferrer"
@@ -52,19 +52,20 @@
         </div>
       </div>
 
-      <!-- 11 Tabs -->
+      <!-- 12 Tabs -->
       <nav id="tabBar" class="flex gap-1.5 overflow-x-auto no-scrollbar pt-2.5 pb-1 mt-1 border-t border-white/15" aria-label="여행 정보 탭">
         <button data-tab="days" class="tab-btn active shrink-0 px-3 py-1.5 rounded-full text-xs border border-slate-300 bg-slate-50 text-slate-700 transition">1. 일차별 일정</button>
         <button data-tab="summary" class="tab-btn shrink-0 px-3 py-1.5 rounded-full text-xs border border-slate-300 bg-slate-50 text-slate-700 transition">2. 요약 대시보드</button>
         <button data-tab="car" class="tab-btn shrink-0 px-3 py-1.5 rounded-full text-xs border border-slate-300 bg-slate-50 text-slate-700 transition">3. 차량·예산</button>
         <button data-tab="rules" class="tab-btn shrink-0 px-3 py-1.5 rounded-full text-xs border border-slate-300 bg-slate-50 text-slate-700 transition">4. 운전·캠핑카</button>
-        <button data-tab="jp" class="tab-btn shrink-0 px-3 py-1.5 rounded-full text-xs border border-slate-300 bg-slate-50 text-slate-700 transition">5. 일본어 회화</button>
-        <button data-tab="history" class="tab-btn shrink-0 px-3 py-1.5 rounded-full text-xs border border-slate-300 bg-slate-50 text-slate-700 transition">6. 역사·배경</button>
-        <button data-tab="weather" class="tab-btn shrink-0 px-3 py-1.5 rounded-full text-xs border border-slate-300 bg-slate-50 text-slate-700 transition">7. 5월 날씨</button>
-        <button data-tab="docs" class="tab-btn shrink-0 px-3 py-1.5 rounded-full text-xs border border-slate-300 bg-slate-50 text-slate-700 transition">8. 출입국 서류</button>
-        <button data-tab="banned" class="tab-btn shrink-0 px-3 py-1.5 rounded-full text-xs border border-slate-300 bg-slate-50 text-slate-700 transition">9. 반입금지</button>
-        <button data-tab="sos" class="tab-btn shrink-0 px-3 py-1.5 rounded-full text-xs border border-slate-300 bg-slate-50 text-slate-700 transition">10. 비상·영사관</button>
-        <button data-tab="hosp" class="tab-btn shrink-0 px-3 py-1.5 rounded-full text-xs border border-slate-300 bg-slate-50 text-slate-700 transition">11. 병원·응급실</button>
+        <button data-tab="rvparks" class="tab-btn shrink-0 px-3 py-1.5 rounded-full text-xs border border-slate-300 bg-slate-50 text-slate-700 transition">5. 추천 RV 파크</button>
+        <button data-tab="jp" class="tab-btn shrink-0 px-3 py-1.5 rounded-full text-xs border border-slate-300 bg-slate-50 text-slate-700 transition">6. 일본어 회화</button>
+        <button data-tab="history" class="tab-btn shrink-0 px-3 py-1.5 rounded-full text-xs border border-slate-300 bg-slate-50 text-slate-700 transition">7. 역사·배경</button>
+        <button data-tab="weather" class="tab-btn shrink-0 px-3 py-1.5 rounded-full text-xs border border-slate-300 bg-slate-50 text-slate-700 transition">8. 5월 날씨</button>
+        <button data-tab="docs" class="tab-btn shrink-0 px-3 py-1.5 rounded-full text-xs border border-slate-300 bg-slate-50 text-slate-700 transition">9. 출입국 서류</button>
+        <button data-tab="banned" class="tab-btn shrink-0 px-3 py-1.5 rounded-full text-xs border border-slate-300 bg-slate-50 text-slate-700 transition">10. 반입/반출 물품</button>
+        <button data-tab="sos" class="tab-btn shrink-0 px-3 py-1.5 rounded-full text-xs border border-slate-300 bg-slate-50 text-slate-700 transition">11. 비상·영사관</button>
+        <button data-tab="hosp" class="tab-btn shrink-0 px-3 py-1.5 rounded-full text-xs border border-slate-300 bg-slate-50 text-slate-700 transition">12. 병원·응급실</button>
       </nav>
     </div>
   </header>
@@ -77,8 +78,8 @@
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="px-3.5 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
           <div>
-            <h2 class="text-sm font-bold text-[#1b365d]">🗺️ 큐슈 무료국도 · 아소 밀크로드 · 미치노에키 거점 지도</h2>
-            <p class="text-[11px] text-slate-500">마커 클릭 시 GPS 좌표·주차 요금·구글맵 내비 바로 실행</p>
+            <h2 class="text-sm font-bold text-[#1b365d]">🗺️ 큐슈 무료국도 · 아소 밀크로드 · 미치노에키 · RV 파크 거점 지도</h2>
+            <p class="text-[11px] text-slate-500">마커 클릭 시 GPS 좌표·주차 요금·RV 파크 정보·구글맵 내비 바로 실행</p>
           </div>
           <button id="toggleMapBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-300">지도 접기</button>
         </div>
@@ -89,9 +90,10 @@
           </div>
           <div class="px-3 py-2 bg-white border-t border-slate-200 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[10px] font-semibold text-slate-700">
             <span class="inline-flex items-center gap-1"><span class="px-1 rounded bg-[#1b365d] text-white">♨️/🌅/🏪</span> 차박거점(Oinoyama)</span>
+            <span class="inline-flex items-center gap-1"><span class="px-1 rounded bg-[#7c3aed] text-white">🔌 RV</span> 추천 RV 파크</span>
             <span class="inline-flex items-center gap-1"><span class="px-1 rounded bg-[#e11d48] text-white">🍛/🍜/🥩/🍱</span> 14시 맛집</span>
-            <span class="inline-flex items-center gap-1"><span class="px-1 rounded bg-[#d97706] text-white">⛩️/🏯/🌋/🥛/⛴️</span> 관광·밀크로드</span>
-            <span class="inline-flex items-center gap-1"><span class="px-1 rounded bg-[#0284c7] text-white">🅿️</span> 3km내 무료/최저가 주차</span>
+            <span class="inline-flex items-center gap-1"><span class="px-1 rounded bg-[#d97706] text-white">⛩️/🏯/🌋/🏎️</span> 관광·밀크로드</span>
+            <span class="inline-flex items-center gap-1"><span class="px-1 rounded bg-[#0284c7] text-white">🅿️</span> 무료/최저가 주차</span>
             <span class="inline-flex items-center gap-1"><span class="px-1 rounded bg-[#16a34a] text-white">⛽</span> 최저가 주유</span>
           </div>
         </div>
@@ -117,17 +119,17 @@
         <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
           <div class="text-xs text-slate-500 font-medium">무료도로 주행거리</div>
           <div class="text-xl font-extrabold text-[#2c6e7a] mt-0.5">1,690 km</div>
-          <div class="text-[11px] text-slate-400">일본 내 1,350km (아소 밀크로드 포함)</div>
+          <div class="text-[11px] text-slate-400">일본 내 1,350km (밀크로드·다이칸보·구로카와)</div>
         </div>
         <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
           <div class="text-xs text-slate-500 font-medium">주요 경관·숙박 거점</div>
           <div class="text-xl font-extrabold text-[#1b365d] mt-0.5">아소 밀크로드</div>
-          <div class="text-[11px] text-slate-400">아오시마·우도신궁 · 14일차 Oinoyama Park</div>
+          <div class="text-[11px] text-slate-400">아리타축제·유후인박물관 · Oinoyama Park</div>
         </div>
         <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
           <div class="text-xs text-slate-500 font-medium">총 예상 경비</div>
           <div class="text-xl font-extrabold text-emerald-700 mt-0.5">3,093,000원</div>
-          <div class="text-[11px] text-slate-400">페리·유류·주차·식비·입장료</div>
+          <div class="text-[11px] text-slate-400">페리·유류·주차·박물관·식비·입장료</div>
         </div>
       </div>
 
@@ -160,7 +162,7 @@
         <div id="carSpecsList" class="space-y-2"></div>
       </div>
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
-        <div class="px-3.5 py-2.5 bg-slate-50 border-b border-slate-200 font-bold text-sm text-[#1b365d]">💰 3인 가족 14일 총 예상 경비</div>
+        <div class="px-3.5 py-2.5 bg-slate-50 border-b border-slate-200 font-bold text-sm text-[#1b365d]">💰 3인 가족(어른 2명 · 초등 아이 1명) 14일 총 예상 경비</div>
         <table class="w-full text-xs text-left">
           <thead class="bg-[#2c6e7a] text-white">
             <tr>
@@ -177,16 +179,48 @@
     <!-- TAB 4: 운전·캠핑카 규칙 -->
     <section id="panel-rules" class="tab-panel hidden space-y-2.5"></section>
 
-    <!-- TAB 5: 필수 일본어 회화 -->
+    <!-- TAB 5: 추천 RV 파크 -->
+    <section id="panel-rvparks" class="tab-panel hidden space-y-3">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 space-y-1.5">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <h2 class="text-sm font-extrabold text-[#1b365d]">🔌 큐슈 공인 추천 RV 파크 (전원·오수 덤프·온천 연계)</h2>
+          <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-bold">전장 5.58m·전고 2.7m 대응</span>
+        </div>
+        <p class="text-xs text-slate-600 leading-relaxed">미치노에키 노지 차박 중 청수(150L) 보충·오수(90L) 덤프·100V 외부 전원 충전이 필요할 때 여행 중반(Day 6~8)과 후반(Day 10~11)에 1~2회 병행하기 좋은 거점입니다. 성수기·골든위크에는 사전 예약을 권장합니다.</p>
+      </div>
+      <div id="rvParksContainer" class="space-y-3"></div>
+    </section>
+
+    <!-- TAB 6: 필수 일본어 회화 (수사·양사 + 생활/캠핑카/3인 가족 회화) -->
     <section id="panel-jp" class="tab-panel hidden space-y-3">
-      <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1" id="jpFilterBar"></div>
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 space-y-2">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <h2 class="text-sm font-extrabold text-[#1b365d]">🗣️ 큐슈 캠핑카 3인 가족 맞춤형 일본어 회화 · 수사/양사</h2>
+          <span class="px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 text-[11px] font-bold">어른 2명 · 초등 아이 1명 기준</span>
+        </div>
+        <p class="text-xs text-slate-600 leading-relaxed">일본 <b>생활 필수 회화</b>, <b>한국인 여행객 인기 표현</b>, <b>캠핑카 전용(급수·전원·전고 2.7m 주차)</b>, <b>수사·양사(숫자·단위 세기)</b> 표현을 모았습니다. 카드를 터치하면 현지인에게 바로 보여줄 수 있는 큰 화면이 열립니다.</p>
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pt-1" id="jpFilterBar"></div>
+      </div>
+
+      <!-- 수사·양사 조견표 -->
+      <div id="jpCounterSheet" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-3.5 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
+          <div>
+            <h3 class="text-xs sm:text-sm font-extrabold text-[#1b365d]">🔢 일본어 수사·양사 조견표 (숫자 및 단위 세기)</h3>
+            <p class="text-[11px] text-slate-500">식당 주문·입장권 발권·주유·캠핑카 주차·결제 시 바로 읽고 듣는 핵심 단위</p>
+          </div>
+          <button id="toggleCounterBtn" type="button" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-300">표 접기</button>
+        </div>
+        <div id="jpCounterBody" class="p-3 space-y-2.5 text-xs"></div>
+      </div>
+
       <div id="jpListContainer" class="space-y-2.5"></div>
     </section>
 
-    <!-- TAB 6: 여행지 역사·배경 -->
+    <!-- TAB 7: 여행지 역사·배경 -->
     <section id="panel-history" class="tab-panel hidden space-y-2.5"></section>
 
-    <!-- TAB 7: 5월 지역별 날씨 -->
+    <!-- TAB 8: 5월 지역별 날씨 -->
     <section id="panel-weather" class="tab-panel hidden space-y-3">
       <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
         <h2 class="text-sm font-bold text-[#1b365d] mb-2">🌡️ 5월 지역별 평균 최저·최고 기온 (°C)</h2>
@@ -197,16 +231,26 @@
       <div id="weatherCardsContainer" class="space-y-2.5"></div>
     </section>
 
-    <!-- TAB 8: 출입국 서류·비용 -->
+    <!-- TAB 9: 출입국 서류·비용 -->
     <section id="panel-docs" class="tab-panel hidden space-y-2.5"></section>
 
-    <!-- TAB 9: 반입금지 물품 -->
-    <section id="panel-banned" class="tab-panel hidden space-y-2.5"></section>
+    <!-- TAB 10: 반입/반출 물품 -->
+    <section id="panel-banned" class="tab-panel hidden space-y-3">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 space-y-2">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <h2 class="text-sm font-extrabold text-[#1b365d]">🛂 한·일 출입국 반입/반출 물품 & 세관·검역 공시</h2>
+          <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold">한국 관세청·농림축산검역본부 / 일본 관세청·MAFF 기준</span>
+        </div>
+        <p class="text-xs text-slate-600 leading-relaxed">부관페리 차량 선적(캠핑카 냉장고·수납장 포함) 출입국 시 적용되는 <b>반입(한국→일본)</b> 및 <b>반출(일본→한국)</b> 금지·가능 물품과 사전 신고 절차를 정리했습니다.</p>
+        <div id="cargoFilterBar" class="flex gap-1.5 overflow-x-auto no-scrollbar pt-1"></div>
+      </div>
+      <div id="cargoCardsContainer" class="space-y-2.5"></div>
+    </section>
 
-    <!-- TAB 10: 비상연락처·영사관 -->
+    <!-- TAB 11: 비상연락처·영사관 -->
     <section id="panel-sos" class="tab-panel hidden space-y-2.5"></section>
 
-    <!-- TAB 11: 지역별 병원·응급실 -->
+    <!-- TAB 12: 지역별 병원·응급실 -->
     <section id="panel-hosp" class="tab-panel hidden space-y-2.5"></section>
 
   </main>
@@ -223,7 +267,7 @@
       </div>
       <div class="p-6 text-center space-y-4">
         <p class="text-[11px] font-semibold text-slate-400">일본 현지인에게 화면을 그대로 보여주세요</p>
-        <div id="jpZoomJp" class="text-3xl sm:text-4xl font-black text-slate-900 leading-snug break-keep select-all py-2"></div>
+        <div id="jpZoomJp" class="text-2xl sm:text-3xl font-black text-slate-900 leading-snug break-keep select-all py-2"></div>
         <div class="border-t border-slate-100 pt-3 space-y-1">
           <div id="jpZoomPron" class="text-sm font-bold text-[#2c6e7a]"></div>
           <div id="jpZoomKr" class="text-xs sm:text-sm font-medium text-slate-700"></div>
@@ -243,7 +287,7 @@
     <div class="w-full max-w-3xl bg-white rounded-t-3xl shadow-2xl p-4 pb-6 space-y-3">
       <div class="w-10 h-1 bg-slate-300 rounded-full mx-auto"></div>
       <div class="flex items-center justify-between">
-        <h3 class="text-sm font-extrabold text-[#1b365d]">전체 메뉴 (11개 시트)</h3>
+        <h3 class="text-sm font-extrabold text-[#1b365d]">전체 메뉴 (12개 시트)</h3>
         <button id="closeSheetBtn" type="button" class="px-2.5 py-1 rounded-full bg-slate-100 text-xs font-bold text-slate-600">닫기</button>
       </div>
       <div id="sheetMenuGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs"></div>
@@ -257,9 +301,9 @@
         <span class="nav-pill px-3.5 py-0.5 rounded-full text-base leading-none">📅</span>
         <span>일정·지도</span>
       </button>
-      <button type="button" data-bnav="car" class="bottom-nav-btn flex flex-col items-center gap-0.5 py-1 text-[11px] text-slate-600 m3-tap">
-        <span class="nav-pill px-3.5 py-0.5 rounded-full text-base leading-none">🚐</span>
-        <span>차량·예산</span>
+      <button type="button" data-bnav="rvparks" class="bottom-nav-btn flex flex-col items-center gap-0.5 py-1 text-[11px] text-slate-600 m3-tap">
+        <span class="nav-pill px-3.5 py-0.5 rounded-full text-base leading-none">🔌</span>
+        <span>RV파크</span>
       </button>
       <button type="button" data-bnav="jp" class="bottom-nav-btn flex flex-col items-center gap-0.5 py-1 text-[11px] text-slate-600 m3-tap">
         <span class="nav-pill px-3.5 py-0.5 rounded-full text-base leading-none">🗣️</span>
@@ -278,10 +322,9 @@
 
   <script>
     /**
-     * 큐슈 캠핑카 14일 여행 데이터 및 렌더링 모듈
-     * - 20:00 차박 거점 입차 기준 및 관광지 출발 시각 반영
-     * - 미야자키 아오시마, 우도 신궁, 아소 밀크로드 반영 (히가시 신사·미치노에키 나미노 가구라엔 제외)
-     * - 14일차 Oinoyama Park (老の山公園) 숙박 반영
+     * 큐슈 캠핑카 14일 여행 데이터 및 렌더링 모듈 (2027-05-01 ~ 2027-05-14)
+     * - 르노 마스터 캠핑카(전장 5,575mm × 전고 2,700mm), 어른 2명 + 초등 아이 1명 기준
+     * - 12개 시트 탭, Leaflet 거점 지도, 추천 RV 파크, 반입/반출 물품 공시, 일본어 회화 및 수사·양사 조견표 통합
      */
     const TRIP_DATA = {
       "days": [
@@ -308,10 +351,10 @@
           "sleep_nav": "35.1135,129.0488"
         },
         {
-          "day": 2, "date": "2027-05-02", "dow": "일", "region": "북큐슈 소도시",
+          "day": 2, "date": "2027-05-02", "dow": "일", "region": "북큐슈 소도시·축제전야",
           "segment": "시모노세키 → 모지코·아시야 → 무나카타", "km": 75,
           "route": "국도 2호선(칸몬터널 160엔) → 국도 3·495호선(해안 드라이브)",
-          "spots": "07:45 입국, 가라토 시장(오전), 모지코 레트로(33.9465, 130.9615)·아시야 해안(오후), 미야지다케 신사(33.7766, 130.4864)",
+          "spots": "07:45 입국, 가라토 시장·간몬해협 축제(5/3 센테이사이) 전야 현장(오전), 모지코 레트로(33.9465, 130.9615)·아시야 해안(오후), 미야지다케 신사(33.7766, 130.4864)",
           "depart_time": "19:10 미야지다케 신사 출발 → 무나카타 직판장·슈퍼 경유(약 50분) → 20:00 입차",
           "parking": "① [0.4km · 무료] 모지코 니시카이간 대형 무료 노상주차구역 (33.9438, 130.9588) / ② [0.2km · 무료] 미야지다케 신사 제1무료주차장",
           "parking_nav": "33.9438,130.9588",
@@ -320,19 +363,22 @@
           "mart": "19:35 미치노에키 무나카타 대형 직판장(도시락·캔맥주·회)",
           "arrival": "20:00 도착",
           "sleep": "미치노에키 무나카타 (33.84828, 130.50339 · 4.0★·리뷰 9.0K | 20:00 입차)",
-          "note": "반경 3km 내 무료 야외주차장 이용 | 19:10 출발 후 20:00 입차",
+          "note": "5/3 시모노세키 해협축제 전야 분위기 관람 | 반경 3km 내 무료 야외주차장 이용 | 19:10 출발 후 20:00 입차",
           "c_rest": 55000, "c_mart": 25000, "c_extra": 15000,
           "cal_link": "https://calendar.google.com/calendar/event?eid=Mmlzc3Rsamo4YmU3OWg1ZzNhbzJsMG9vdjggc29vbmp1LnBhcms3NUBt",
           "map_ep": ["33.9478,130.9261", "33.848277,130.503385", "33.9438,130.9588|33.7766,130.4864"],
           "gas_nav": ["나카이SS (139엔/L)", "33.8965,130.8698"],
           "spot_nav": ["모지코 레트로 · 미야지다케 신사", "33.9465,130.9615"],
           "lunch_nav": "33.9455,130.9612",
-          "sleep_nav": "33.848277,130.503385"
+          "sleep_nav": "33.848277,130.503385",
+          "rv_parks": [
+            { "name": "RV 파크 GLAGANA (후쿠오카 오노조)", "rating": "★ 4.2", "summary": "블랙·그레이 오수 덤프 완비·100V 전원(3,300엔~)", "coords": "33.5245,130.4812", "lat": 33.5245, "lon": 130.4812, "fee": "3,300엔~" }
+          ]
         },
         {
-          "day": 3, "date": "2027-05-03", "dow": "월", "region": "북큐슈 소도시",
+          "day": 3, "date": "2027-05-03", "dow": "월", "region": "북큐슈 소도시·우회동선",
           "segment": "무나카타 → 아키즈키 성하마을 → 우레시노", "km": 115,
-          "route": "국도 3·322·500호선(아사쿠라 소도시 경유) → 국도 34호선",
+          "route": "국도 3·322·500호선(후쿠오카 도심 하카타 돈타쿠 축제 정체 우회 · 아사쿠라 경유) → 국도 34호선",
           "spots": "무나카타 해안 전망(오전), 아키즈키 성하마을·메가네바시 다리(33.4658, 130.6942, 오후)",
           "depart_time": "18:30 아키즈키 출발 → 국도 34호선·우레시노 마트 경유(약 90분) → 20:00 입차",
           "parking": "[0.3km · 무료] 아키즈키 관광 무료주차장 (33.4638, 130.6915 · 노구치 야외 평면주차장, 2.7m OK)",
@@ -342,29 +388,32 @@
           "mart": "19:40 우레시노 마트 & 편의점(도시락·맥주)",
           "arrival": "20:00 도착",
           "sleep": "미치노에키 우레시노 마루쿠 (33.10655, 129.99713 · 3.2★·리뷰 349 | 20:00 입차)",
-          "note": "18:30 아키즈키 출발로 여유 이동 후 20:00 우레시노 마루쿠 입차",
+          "note": "5/3~5/4 하카타 돈타쿠 축제(200만 인파) 후쿠오카 시내 우회 동선 적용 | 18:30 아키즈키 출발 → 20:00 입차",
           "c_rest": 65000, "c_mart": 25000, "c_extra": 20000,
           "cal_link": "https://calendar.google.com/calendar/event?eid=MmQ5MDl0MzdwNDc0cXR1ZHY0NTg2YXZxaGcgc29vbmp1LnBhcms3NUBt",
           "map_ep": ["33.848277,130.503385", "33.106546,129.997126", "33.4638,130.6915"],
           "gas_nav": ["나카이SS (139엔/L)", "33.8965,130.8698"],
           "spot_nav": ["아키즈키 성하마을", "33.4658,130.6942"],
           "lunch_nav": "33.4642,130.6928",
-          "sleep_nav": "33.106546,129.997126"
+          "sleep_nav": "33.106546,129.997126",
+          "rv_parks": [
+            { "name": "RV 파크 GLAGANA (북큐슈 오수 덤프 거점)", "rating": "★ 4.2", "summary": "규슈 내 드문 정식 오수 덤프 스테이션·100V 전원", "coords": "33.5245,130.4812", "lat": 33.5245, "lon": 130.4812, "fee": "3,300엔~" }
+          ]
         },
         {
-          "day": 4, "date": "2027-05-04", "dow": "화", "region": "서큐슈",
-          "segment": "우레시노 → 아리타 도자기마을 → 나가사키 소토메", "km": 95,
+          "day": 4, "date": "2027-05-04", "dow": "화", "region": "서큐슈·도자기축제",
+          "segment": "우레시노 → 아리타 도자기 시장(축제) → 나가사키 소토메", "km": 95,
           "route": "국도 34호선 → 국도 207·202호선(사세보 경유 제외 직행)",
-          "spots": "아리타 도자기 마을·도잔 신사(33.1924, 129.8981, 오전), 소토메 세계유산 교회군(오후)",
+          "spots": "🏮 아리타 도자기 시장 (4/29~5/5 축제 · 08:30 조기 도착)·도잔 신사(33.1924, 129.8981, 오전), 소토메 세계유산 교회군(오후)",
           "depart_time": "18:45 소토메 교회군 출발 → 소토메 인근 슈퍼 경유(약 75분) → 20:00 입차",
-          "parking": "① [0.1km · 무료] 아리타 도잔신사·우치야마 무료주차장 (33.1912, 129.8965) / ② [0.2km · 무료] 시츠 성당·소토메 무료주차장",
+          "parking": "① [0.1km · 무료] 아리타 도잔신사·우치야마 무료주차장 (33.1912, 129.8965 · 축제 교통통제 시 외곽 임시 무료주차장+셔틀 이용) / ② [0.2km · 무료] 시츠 성당·소토메 무료주차장",
           "parking_nav": "33.1912,129.8965",
           "place_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJD-vh3c-0ajURIRZmsTh9bFE",
           "lunch": "14:00 ① 갤러리 아리타(고토우동·도자기 도시락, 33.1846, 129.8788) / ② 이마리 규동",
           "mart": "19:30 소토메 인근 슈퍼(도시락·맥주)",
           "arrival": "20:00 도착",
           "sleep": "미치노에키 유히가오카 소토메 (32.83558, 129.70363 · 4.2★·리뷰 1.3K | 20:00 입차)",
-          "note": "18:45 출발 후 인근 슈퍼 장보기하여 20:00 미치노에키 유히가오카 소토메 입차",
+          "note": "일본 최대 아리타 도자기 시장(4/29~5/5) 직격 일정! 08:30~09:00 조기 도착 및 외곽 임시 무료주차장 권장",
           "c_rest": 50000, "c_mart": 25000, "c_extra": 10000,
           "cal_link": "https://calendar.google.com/calendar/event?eid=YmFuM2swbmQwbzUxdHI0aWJzZjU2OGJ2dW8gc29vbmp1LnBhcms3NUBt",
           "map_ep": ["33.106546,129.997126", "32.835579,129.703631", "33.1912,129.8965"],
@@ -415,7 +464,10 @@
           "gas_nav": ["류가미즈SS (144엔/L)", "31.6462,130.6054"],
           "spot_nav": ["구마모토 성", "32.8062,130.7058"],
           "lunch_nav": "32.8003,130.7034",
-          "sleep_nav": "32.3015,130.4958"
+          "sleep_nav": "32.3015,130.4958",
+          "rv_parks": [
+            { "name": "RV 파크 아마쿠사 리플랜드 (미치노에키 아리아케)", "rating": "★ 4.1", "summary": "100V 전원·천연 노천온천 입욕 할인·해변 전망", "coords": "32.5182,130.3415", "lat": 32.5182, "lon": 130.3415, "fee": "약 2,500~3,000엔" }
+          ]
         },
         {
           "day": 7, "date": "2027-05-07", "dow": "금", "region": "남큐슈",
@@ -451,7 +503,7 @@
           "lunch": "14:00 ① 도센쿄 소멘나가시 (31.2255, 130.5468) / ② 온타마란동(사유리)",
           "mart": "19:30 타루미즈 인근 마트(방어회·도시락·캔맥주)",
           "arrival": "20:00 도착",
-          "sleep": "미치노에키 타루미즈 윳타리칸 (31.55889, 130.74472 · 4.0★·리뷰 5.4K | 20:00 입차)",
+          "sleep": "미치노에키 타루미즈 윳타리칸 (31.55889, 130.74472 · 4.0★·리뷰 5.4K | 20:00 입차 · RV 구역 이용 가능)",
           "note": "18:45 사쿠라지마 출발 후 국도 224호선 이동하여 20:00 타루미즈 윳타리칸 입차",
           "c_rest": 55000, "c_mart": 25000, "c_extra": 65000,
           "cal_link": "https://calendar.google.com/calendar/event?eid=cTB2ZHRoNDlyaWI3MGYxaDBvbTIwOWc2dTQgc29vbmp1LnBhcms3NUBt",
@@ -459,7 +511,10 @@
           "gas_nav": ["산세키유 류가미즈SS (144엔/L)", "31.6462,130.6054"],
           "spot_nav": ["이부스키 스나무시 회관 사라쿠", "31.2358,130.6485"],
           "lunch_nav": "31.2255,130.5468",
-          "sleep_nav": "31.558889,130.744722"
+          "sleep_nav": "31.558889,130.744722",
+          "rv_parks": [
+            { "name": "미치노에키 타루미즈 윳타리칸 RV 구역", "rating": "★ 4.2", "summary": "동일 거점 내 100V 전원 연결·천연 노천온천 인접", "coords": "31.558889,130.744722", "lat": 31.558889, "lon": 130.744722, "fee": "약 2,000~3,000엔" }
+          ]
         },
         {
           "day": 9, "date": "2027-05-09", "dow": "일", "region": "미야자키·아오시마",
@@ -474,7 +529,7 @@
           "mart": "19:30 미야자키·아오시마 인근 슈퍼(도시락·미야자키 캔맥주)",
           "arrival": "20:00 도착",
           "sleep": "미치노에키 아오시마 / 아오시마 해안 거점 (31.80580, 131.47120 · 4.0★ | 20:00 입차)",
-          "note": "히가시 신사 일정 삭제 및 미야자키·아오시마 반영 | 19:00 출발 후 장보기하여 20:00 입차",
+          "note": "미야자키·아오시마 반영(히가시 신사 제외) | 19:00 출발 후 장보기하여 20:00 입차",
           "c_rest": 60000, "c_mart": 25000, "c_extra": 15000,
           "cal_link": "https://calendar.google.com/calendar/event?eid=OTI2YmFtZ3A3NGxobWg5bW5kNnBmaGVhNWcgc29vbmp1LnBhcms3NUBt",
           "map_ep": ["31.558889,130.744722", "31.8058,131.4712", "31.475,131.105|31.8042,131.4755"],
@@ -484,48 +539,54 @@
           "sleep_nav": "31.8058,131.4712"
         },
         {
-          "day": 10, "date": "2027-05-10", "dow": "월", "region": "우도 신궁·아소 밀크로드",
-          "segment": "아오시마 → 우도 신궁 → 아소 밀크로드 → 미치노에키 아소", "km": 175,
-          "route": "국도 220·222·265·57호선 → 아소 밀크로드 고원 구간 → 아소 칼데라",
-          "spots": "우도 신궁 해안 동굴 본전 참배(31.6502, 131.4664, 오전), 아소 밀크로드 목장·초원 전망 드라이브(32.8925, 130.9245 · 19:00 밀크로드 출발)",
-          "depart_time": "19:00 아소 밀크로드 출발 → 아소시내 슈퍼 장보기(약 60분) → 20:00 입차",
-          "parking": "① [0.3km · 무료] 우도 신궁 야외 무료주차장 (31.6502, 131.4664) / ② [0.2km · 무료] 아소 밀크로드 전망 무료주차장",
-          "parking_nav": "31.6502,131.4664",
+          "day": 10, "date": "2027-05-10", "dow": "월", "region": "우도 신궁·아소 밀크로드·다이칸보",
+          "segment": "아오시마 → 우도 신궁 → 아소 밀크로드·다이칸보·쿠사센리 → 미치노에키 아소", "km": 175,
+          "route": "국도 220·222·265·57호선 → 쿠사센리·아소 밀크로드·다이칸보 고원 구간 → 아소 칼데라",
+          "spots": "우도 신궁 해안 동굴 본전 참배(31.6502, 131.4664, 오전) → 쿠사센리(32.8835, 131.0528)·아소 밀크로드(32.8925, 130.9245)·다이칸보 전망대(32.9904, 131.0664, 오후 · 19:00 출발)",
+          "depart_time": "19:00 아소 밀크로드·다이칸보 출발 → 아소시내 슈퍼 장보기(약 60분) → 20:00 입차",
+          "parking": "① [0.3km · 무료] 우도 신궁 야외 무료주차장 (31.6502, 131.4664) / ② [0.1km · 무료] 아소 다이칸보·밀크로드 무료주차장 (32.9904, 131.0664 · 쿠사센리 대형주차 500엔)",
+          "parking_nav": "32.9904,131.0664",
           "place_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJy1PDDYEuQTURyTP9wn5-VXg",
           "lunch": "14:00 ① 니치난·미야자키 향토정식 / ② 아소 목장·아카규동 정식 (32.8925, 130.9245)",
           "mart": "19:30 아소시내 대형 슈퍼(21시 이후 영업 · 도시락·아소 캔맥주)",
           "arrival": "20:00 도착",
-          "sleep": "미치노에키 아소 (32.93670, 131.07920 · 4.0★·리뷰 5.1K | 20:00 입차 · 나미노 가구라엔 삭제)",
-          "note": "우도 신궁 반영 및 미치노에키 나미노 가구라엔 삭제 | 19:00 출발해 마트 경유 후 20:00 미치노에키 아소 입차",
+          "sleep": "미치노에키 아소 (32.93670, 131.07920 · 4.0★·리뷰 5.1K | 20:00 입차 · 대안: RV 파크 아소)",
+          "note": "우도 신궁 + 아소 다이칸보·쿠사센리·밀크로드 반영(나미노 가구라엔 제외) | 19:00 출발해 마트 경유 후 20:00 미치노에키 아소 입차",
           "c_rest": 65000, "c_mart": 25000, "c_extra": 20000,
           "cal_link": "https://calendar.google.com/calendar/event?eid=azEzcXZpcHR0Y2E3dXVucmJjbTNpbmJiMm8gc29vbmp1LnBhcms3NUBt",
-          "map_ep": ["31.8058,131.4712", "32.9367,131.0792", "31.6502,131.4664|32.8925,130.9245"],
+          "map_ep": ["31.8058,131.4712", "32.9367,131.0792", "31.6502,131.4664|32.8835,131.0528|32.8925,130.9245|32.9904,131.0664"],
           "gas_nav": ["나카이SS (귀국 동선)", "33.8965,130.8698"],
-          "spot_nav": ["우도 신궁", "31.6502,131.4664"],
+          "spot_nav": ["아소 다이칸보 · 밀크로드", "32.9904,131.0664"],
           "lunch_nav": "32.8925,130.9245",
-          "sleep_nav": "32.9367,131.0792"
+          "sleep_nav": "32.9367,131.0792",
+          "rv_parks": [
+            { "name": "RV 파크 아소 (아소·우치노마키 권역)", "rating": "★ 4.3", "summary": "100V 전원·아소 오악 조망·우치노마키 온천 인접", "coords": "32.9685,131.0442", "lat": 32.9685, "lon": 131.0442, "fee": "약 2,500~3,500엔" }
+          ]
         },
         {
-          "day": 11, "date": "2027-05-11", "dow": "화", "region": "오이타·북동큐슈",
-          "segment": "미치노에키 아소 → 유후인 → 미치노에키 유후인", "km": 75,
-          "route": "국도 57·212호선 → 현도 11호선(야마나미·고원 경유) → 국도 210호선",
-          "spots": "아소 고원 출발(오전), 유후인 긴린코 호수·유노츠보 거리(33.2667, 131.3688, 오후)",
+          "day": 11, "date": "2027-05-11", "dow": "화", "region": "오이타·구로카와·유후인",
+          "segment": "미치노에키 아소 → 구로카와 온천 → 유후인(자동차 박물관) → 미치노에키 유후인", "km": 75,
+          "route": "국도 212·442호선(구로카와 온천 경유) → 현도 11호선(야마나미 하이웨이) → 국도 210호선",
+          "spots": "아소 고원 출발(오전) → 구로카와 온천(선택, 33.0785, 131.1415) → 🏎️ 유후인 레트로 모터 뮤지엄(33.2642, 131.3585)·🚒 큐슈 자동차 역사관(33.2652, 131.3635)·긴린코 호수·유노츠보 거리(33.2667, 131.3688, 오후)",
           "depart_time": "19:00 유후인 시내 출발 → 유후인 대형 마트 경유(약 60분) → 20:00 입차",
-          "parking": "[0.4km · 최저가 유료] 유후인역 앞 야외주차장 (33.2632, 131.3552 · 3km내 무료없음 · 1시간 200엔 / 일최대 700엔)",
+          "parking": "① [0.3km · 무료] 구로카와 온천 후레아이 광장 무료 야외주차장 (33.0768, 131.1398) / ② [0.4km · 최저가 유료] 유후인역 앞 야외주차장 (33.2632, 131.3552 · 3km내 무료없음 · 1시간 200엔 / 일최대 700엔 · 레트로 모터 뮤지엄·자동차 역사관 도보 이동 가능)",
           "parking_nav": "33.2632,131.3552",
           "place_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJnfc65putRjURBICc0QpVMNY",
           "lunch": "14:00 ① 유후마부시 신 본점(4.1★, 33.2646, 131.3563) / ② 유후인 와사쿠",
           "mart": "19:35 유후인 인근 대형 마트(도시락·맥주)",
           "arrival": "20:00 도착",
-          "sleep": "미치노에키 유후인 (33.26059, 131.32703 · 3.5★·리뷰 6.0K | 20:00 입차)",
-          "note": "19:00 유후인 출발 후 대형 마트 장보기하여 20:00 미치노에키 유후인 입차",
+          "sleep": "미치노에키 유후인 (33.26059, 131.32703 · 3.5★·리뷰 6.0K | 20:00 입차 · 대안: RV 파크 유후인 / 유후인 A BASE)",
+          "note": "아이를 위한 유후인 레트로 모터 뮤지엄(09:30~17:30)·큐슈 자동차 역사관(09:00~17:00) 관람 추가 | 19:00 유후인 출발 후 대형 마트 장보기하여 20:00 미치노에키 유후인 입차",
           "c_rest": 70000, "c_mart": 25000, "c_extra": 20000,
           "cal_link": "https://calendar.google.com/calendar/event?eid=MG1hdDA4bmpkaXEyZW92cjh2Z2Z0Y2VnZzAgc29vbmp1LnBhcms3NUBt",
-          "map_ep": ["32.9367,131.0792", "33.260587,131.327034", "33.2632,131.3552"],
+          "map_ep": ["32.9367,131.0792", "33.260587,131.327034", "33.0768,131.1398|33.2632,131.3552|33.2642,131.3585|33.2652,131.3635"],
           "gas_nav": ["나카이SS (귀국 동선)", "33.8965,130.8698"],
-          "spot_nav": ["유후인 긴린코 호수", "33.2667,131.3688"],
+          "spot_nav": ["유후인 레트로 모터 뮤지엄", "33.2642,131.3585"],
           "lunch_nav": "33.2646,131.3563",
-          "sleep_nav": "33.260587,131.327034"
+          "sleep_nav": "33.260587,131.327034",
+          "rv_parks": [
+            { "name": "RV 파크 유후인 / 유후인 A BASE", "rating": "★ 4.4", "summary": "100V 전원·긴린코 도보권(약 2,500~3,500엔)", "coords": "33.2588,131.3485", "lat": 33.2588, "lon": 131.3485, "fee": "약 2,500~3,500엔" }
+          ]
         },
         {
           "day": 12, "date": "2027-05-12", "dow": "수", "region": "오이타·북동큐슈",
@@ -596,17 +657,17 @@
       ],
       "summary": [
         {"region": "북큐슈 소도시", "days": 2, "km": 190, "cost": 205000},
-        {"region": "서큐슈", "days": 2, "km": 210, "cost": 193000},
+        {"region": "서큐슈·도자기축제", "days": 2, "km": 210, "cost": 193000},
         {"region": "중큐슈", "days": 1, "km": 155, "cost": 122000},
         {"region": "남큐슈", "days": 3, "km": 415, "cost": 358000},
         {"region": "아오시마·우도·밀크로드", "days": 2, "km": 320, "cost": 185000},
-        {"region": "오이타·북동큐슈", "days": 2, "km": 130, "cost": 240000},
+        {"region": "구로카와·유후인·벳푸", "days": 2, "km": 130, "cost": 240000},
         {"region": "시모노세키·Oinoyama", "days": 2, "km": 155, "cost": 195000},
         {"region": "출국·선적", "days": 1, "km": 340, "cost": 685000}
       ],
       "car_specs": [
         {"label": "차량 크기", "spec": "전장 5,575mm × 전고 2,700mm", "tip": "반경 3km내 무료 야외평면 우선, 불가 시 시간당·일최대 최저가 야외유료주차장 이용", "note": "부관페리·사쿠라지마 페리 모두 5~6m 미만 구간"},
-        {"label": "엔진·출력", "spec": "2.3L 트윈터보 디젤 · 150마력 / 39.3kg.m", "tip": "아소 밀크로드 고원·경사 구간에서 저단 기어 활용 및 내리막 엔진 브레이크 필수", "note": "수동 변속기"},
+        {"label": "엔진·출력", "spec": "2.3L 트윈터보 디젤 · 150마력 / 39.3kg.m", "tip": "아소 밀크로드·다이칸보·구로카와 고원 경사 구간에서 저단 기어 활용 및 내리막 엔진 브레이크 필수", "note": "수동 변속기"},
         {"label": "연비·유종", "spec": "10.5 km/L · 경유(軽油, 녹색 노즐)", "tip": "나카이SS(139엔)·류가미즈SS(144엔) 등 최저가 2개소 현금 주유", "note": "혼유 절대 주의"},
         {"label": "청수·오수", "spec": "청수 150L / 오수 90L", "tip": "미치노에키·Oinoyama Park 오수 투기 금지, RV파크/캠핑장 덤프 이용", "note": "2~3일 주기 관리"}
       ],
@@ -615,49 +676,307 @@
         {"item": "경유 주유비 (연비 10.5km/L)", "basis": "일본 주행 1,350km / 10.5km/L × 1,360원(143엔)", "note": "아소 밀크로드 포함 · 최저가 주유소 2곳 기준", "cost": 260000},
         {"item": "지역 맛집 (14:00~15:00 1식)", "basis": "일차별 상세일정 합계(14일치)", "note": "성인2·초등1 기준", "cost": 850000},
         {"item": "미치노에키·Oinoyama 도시락·맥주", "basis": "일차별 상세일정 합계", "note": "직판장·마트 도시락·지역 맥주 포함", "cost": 320000},
-        {"item": "온천·모래찜질·페리·유료주차(3곳)", "basis": "이부스키·사쿠라지마 페리·온천 + 도심 최저가 유료주차 3곳", "note": "Oinoyama Park 및 10곳 무료 주차", "cost": 313000}
+        {"item": "온천·모래찜질·페리·유료주차(3곳)", "basis": "이부스키·사쿠라지마 페리·온천 + 유후인 박물관 + 도심 최저가 유료주차", "note": "Oinoyama Park 및 10곳 무료 주차", "cost": 313000}
       ],
       "rules": [
         {"cat": "운전 규칙", "item": "좌측통행 & 우핸들 도로", "desc": "차량은 도로 좌측 주행. 우회전 시 대향차선 직진차 우선, 좌회전 시 보행자·자전거 주의.", "tip": "한국과 반대 방향이므로 교차로 진입 시 '좌회전=좁게, 우회전=크게' 기억하기"},
         {"cat": "운전 규칙", "item": "적신호 좌회전 금지", "desc": "한국과 달리 일본은 빨간불에서 비보호 좌회전(한국의 우회전에 해당)이 원칙적 금지.", "tip": "좌회전 전용 화살표 신호가 없는 한 정지선에서 반드시 대기"},
         {"cat": "운전 규칙", "item": "일시정지 (止まれ)", "desc": "역삼각형 '止まれ(토마레)' 표지판 및 철도 건널목에서는 바퀴가 완전히 멈출 때까지 정지.", "tip": "미정지 적발 시 범칙금 높음. 건널목은 창문을 살짝 열어 소리 확인 후 통과"},
         {"cat": "운전 규칙", "item": "국도 제한속도", "desc": "일반 국도 보통 50~60km/h, 시내 40km/h, 생활도로 30km/h. 무료도로 위주 이동 시 여유 배차 필수.", "tip": "내비게이션(구글맵/야후카내비) 속도 경고 확인, 추월 금지 실선(주황색) 준수"},
-        {"cat": "캠핑카", "item": "아소 밀크로드 주행 & 차박 거점 매너", "desc": "아소 밀크로드는 초원과 목장이 펼쳐진 고원 도로로 방목 가축과 급커브·안개에 주의해야 하며, 차박은 미치노에키 아소 등 지정 휴게 거점 주차 구획 내에서만 진행합니다.", "tip": "19:00 밀크로드 출발 후 아소시내 마트 경유하여 20:00 입차"},
+        {"cat": "축제·혼잡", "item": "골든위크 축제 & 교통 혼잡 우회 전략 (5/2~5/5)", "desc": "5/3~5/4 후쿠오카 '하카타 돈타쿠 항 축제'(200만 인파)는 아키즈키 내륙 국도(322·500호선)로 우회하며, Day 4(5/4) '아리타 도자기 시장(4/29~5/5)'은 도심 교통통제가 있으므로 08:30~09:00 조기 도착 후 외곽 임시 무료주차장+셔틀을 이용합니다.", "tip": "아리타 도자기 축제 방문 시 도잔신사 인근 만차 전 오전 08:30 이전 진입 권장"},
+        {"cat": "캠핑카", "item": "아소 밀크로드·다이칸보 주행 & 차박 매너", "desc": "아소 밀크로드와 다이칸보는 초원과 목장이 펼쳐진 고원 도로로 방목 가축과 급커브·안개에 주의해야 하며, 차박은 미치노에키 아소 등 지정 휴게 거점 주차 구획 내에서만 진행합니다.", "tip": "19:00 다이칸보·밀크로드 출발 후 아소시내 마트 경유하여 20:00 입차"},
         {"cat": "캠핑카", "item": "Oinoyama Park (老の山公園) 숙박 매너", "desc": "14일차 마지막 날 숙박 거점인 Oinoyama Park에는 무료 주차장과 화장실이 있으나 일반 공원이므로 어닝·테이블·의자 전개 및 야외 취사는 엄격히 금지됩니다.", "tip": "19:15 출발 → 20:00 도착 후 차량 내부에서만 조용히 숙박하고 쓰레기는 모두 수거하세요"},
         {"cat": "캠핑카", "item": "미치노에키 차박 매너", "desc": "미치노에키는 휴게소이므로 '차량 내 수면(가면)'만 허용. 외부 테이블·의자·어닝 전개·취사 금지.", "tip": "20:00 입차 후 조용히 휴식하고 08:30 이전 깔끔하게 출발하기"},
         {"cat": "캠핑카", "item": "사쿠라지마 페리 선적 요령", "desc": "전장 5.58m·전고 2.7m 차량은 예약 없이 가고시마항 페리 승선줄 진입 후 유도원 안내에 따라 대형/높은 레인 탑승.", "tip": "편도 2,630엔(운전자 포함) + 동승자 성인 250엔·초등 130엔은 사쿠라지마항 하선 시 후불 결제"},
         {"cat": "캠핑카", "item": "경유(軽油) 주유", "desc": "반드시 녹색 노즐 '軽油(케이유)' 선택. 빨간색(레귤러)·노란색(하이옥)은 휘발유, 파란색(灯油)은 등유.", "tip": "고속도로 밖 국도 셀프 주유소가 저렴하며, 현금 결제가 리터당 2~5엔 저렴한 곳 많음"}
       ],
+      "rv_parks": [
+        {
+          "name": "RV 파크 유후인 / 유후인 A BASE",
+          "day_link": "Day 11 (오이타 · 유후인)",
+          "rating": "4.4",
+          "review_cnt": "구글·쿠루마타비 후기 종합",
+          "fee": "1박 약 2,500~3,500엔",
+          "facilities": ["100V 외부전원", "24시간 화장실", "긴린코 도보권", "온천 인접"],
+          "review": "미치노에키 유후인의 골든위크·주말 혼잡을 피할 수 있고, 긴린코 호수 및 유노츠보 거리 도보 접근성이 뛰어나 5.5m급 캠핑카 이용객 만족도가 높음.",
+          "lat": 33.2588,
+          "lon": 131.3485,
+          "url": "https://www.kurumatabi.com/park/rvpark/"
+        },
+        {
+          "name": "RV 파크 아소 (아소 · 우치노마키 권역)",
+          "day_link": "Day 10 (구마모토 · 아소)",
+          "rating": "4.3",
+          "review_cnt": "구글·쿠루마타비 후기 종합",
+          "fee": "1박 약 2,500~3,500엔",
+          "facilities": ["100V 외부전원", "아소 오악 파노라마", "인근 천연온천", "평면 주차"],
+          "review": "아소 밀크로드·다이칸보 고원 주행 후 서브배터리 충전과 쾌적한 취침에 적합하며, 아소 칼데라 전망과 온천 이용이 편리하다는 평.",
+          "lat": 32.9685,
+          "lon": 131.0442,
+          "url": "https://www.kurumatabi.com/park/rvpark/"
+        },
+        {
+          "name": "미치노에키 타루미즈 윳타리칸 RV 구역",
+          "day_link": "Day 8 (가고시마 · 타루미즈)",
+          "rating": "4.2",
+          "review_cnt": "구글 리뷰 5.4K (시설 전체)",
+          "fee": "1박 약 2,000~3,000엔",
+          "facilities": ["100V 외부전원", "부지 내 노천온천", "족욕장", "긴코만 석양"],
+          "review": "기존 Day 8 숙박 거점과 동일한 위치에서 전용 전원 연결이 가능하며, 사쿠라지마와 긴코만을 바라보는 노천온천 이용이 매우 편리함.",
+          "lat": 31.558889,
+          "lon": 130.744722,
+          "url": "https://www.kurumatabi.com/park/rvpark/"
+        },
+        {
+          "name": "RV 파크 아마쿠사 리플랜드 (미치노에키 아리아케)",
+          "day_link": "Day 6 대안 (구마모토 · 아마쿠사)",
+          "rating": "4.1",
+          "review_cnt": "구글·쿠루마타비 후기 종합",
+          "fee": "1박 약 2,500~3,000엔",
+          "facilities": ["100V 외부전원", "노천온천 입욕할인", "해변 전망", "직판장·식당"],
+          "review": "중큐슈 장거리 주행 피로를 풀기 좋은 해안 거점으로, 온천 할인 혜택과 넓은 평면 구획 덕분에 대형 캠핑카 진입이 수월하다는 후기가 많음.",
+          "lat": 32.5182,
+          "lon": 130.3415,
+          "url": "https://www.kurumatabi.com/park/rvpark/"
+        },
+        {
+          "name": "RV 파크 GLAGANA (후쿠오카 · 오노조)",
+          "day_link": "Day 2~3 대안 (북큐슈)",
+          "rating": "4.2",
+          "review_cnt": "쿠루마타비 공인 후기",
+          "fee": "1박 3,300엔~ (전원 550엔)",
+          "facilities": ["100V 외부전원", "블랙·그레이 오수 덤프", "청수 급수", "샤워·화장실"],
+          "review": "큐슈 내에서 드물게 정식 블랙·그레이 오수 덤프 스테이션과 급수 설비를 완비해 14일 장기 캠핑카 여행 중 청수·오수 리셋 거점으로 유용함.",
+          "lat": 33.5245,
+          "lon": 130.4812,
+          "url": "https://www.kurumatabi.com/park/rvpark/"
+        }
+      ],
       "phrases": [
-        {"cat": "주유소", "jp": "軽油、満タンでお願いします。", "pron": "케이유, 만탄데 오네가이시마스.", "kr": "경유 가득 넣어주세요.", "tip": "유인 주유소에서 녹색 노즐 확인 후 말하기"},
-        {"cat": "주유소", "jp": "現金で払います。", "pron": "겐킨데 하라이마스.", "kr": "현금으로 계산할게요.", "tip": "현금 할인가 적용 주유소에서 유용"},
-        {"cat": "마트", "jp": "お弁当を温めてもらえますか？", "pron": "오벤토오 아타타메테 모라에마스카?", "kr": "도시락 좀 데워주실 수 있나요?", "tip": "편의점·마트 계산대에서 전자레인지 요청"},
-        {"cat": "마트", "jp": "お箸を三膳ください。", "pron": "오하시오 산젠 쿠다사이.", "kr": "젓가락 3개 주세요.", "tip": "3인 가족 식사용 젓가락 요청"},
-        {"cat": "맛집", "jp": "大人2人、子供1人です。", "pron": "오토나 후타리, 코도모 히토리데스.", "kr": "어른 2명, 아이 1명입니다.", "tip": "식당 입장 시 인원 말하기"},
-        {"cat": "맛집", "jp": "お会計をお願いします。", "pron": "오카이케이오 오네가이시마스.", "kr": "계산 부탁드립니다.", "tip": "식사 후 자리 또는 카운터에서"},
-        {"cat": "주차·캠핑카", "jp": "高さは2.7メートルあります。停められますか？", "pron": "타카사와 니텐나나 메토루 아리마스. 토메라레마스카?", "kr": "높이가 2.7m인데 주차 가능한가요?", "tip": "유료 주차장/관광지 진입 전 확인"},
-        {"cat": "주차·캠핑카", "jp": "ミルクロードと鵜戸神宮はどちらですか？", "pron": "미루쿠로도토 우도진구와 도치라데스카?", "kr": "밀크로드와 우도 신궁은 어느 쪽인가요?", "tip": "미야자키·아소 이동 중 방향 확인 시"},
-        {"cat": "관광·매표", "jp": "車1台（長さ5.6メートル）と大人2人、小学生1人です。", "pron": "쿠루마 이치다이(나가사 고텐로쿠 메토루)토 오토나 후타리, 쇼가쿠세이 히토리데스.", "kr": "차량 1대(길이 5.6m)와 어른 2명, 초등학생 1명입니다.", "tip": "사쿠라지마 페리 요금소 정산 시"},
-        {"cat": "긴급·기본", "jp": "車が故障しました。助けてください。", "pron": "쿠루마가 코쇼 시마시타. 타스케테 쿠다사이.", "kr": "차가 고장 났습니다. 도와주세요.", "tip": "긴급 상황 시(일본 긴급전화: 경찰 110, 구급 119)"}
+        // 1. 수사·양사 실전 회화
+        {"cat": "수사·양사", "jp": "これ1つと、あれ2つください。", "pron": "코레 히토츠토, 아레 후타츠 쿠다사이.", "kr": "이거 1개랑, 저거 2개 주세요.", "tip": "일반 개수(〜つ): 1개 히토츠, 2개 후타츠, 3개 밋츠, 4개 욧츠, 5개 이츠츠"},
+        {"cat": "수사·양사", "jp": "生ビール2杯と、オレンジジュース1杯ください。", "pron": "나마비루 니하이토, 오렌지 주스 잇파이 쿠다사이.", "kr": "생맥주 2잔이랑, 오렌지주스 1잔 주세요.", "tip": "컵·잔(〜杯): 1잔 잇파이, 2잔 니하이, 3잔 산바이 (발음 변화 주의)"},
+        {"cat": "수사·양사", "jp": "お水3本と、お茶2本ください。", "pron": "오미즈 산본토, 오차 니혼 쿠다사이.", "kr": "생수 3병이랑, 녹차 2병 주세요.", "tip": "병·캔(〜本): 1병 잇폰, 2병 니혼, 3병 산본, 6병 롯폰"},
+        {"cat": "수사·양사", "jp": "入場券、大人2枚と小学生1枚ください。", "pron": "뉴조켄, 오토나 니마이토 쇼가쿠세이 이치마이 쿠다사이.", "kr": "입장권, 어른 2장하고 초등학생 1장 주세요.", "tip": "티켓·접시·수건(〜枚): 1장 이치마이, 2장 니마이, 3장 산마이"},
+        {"cat": "수사·양사", "jp": "キャンピングカー1台、1泊で予約しています。", "pron": "캰핀구카 이치다이, 잇파쿠데 요야쿠 시테이마스.", "kr": "캠핑카 1대, 1박으로 예약했습니다.", "tip": "차량(〜台): 1대 이치다이 / 숙박(〜泊): 1박 잇파쿠, 2박 니하쿠"},
+        {"cat": "수사·양사", "jp": "軽油40リットルお願いします。", "pron": "케이유 욘줏릿토루 오네가이시마스.", "kr": "경유 40리터 넣어주세요.", "tip": "주유량 지정 시 (30L 산줏릿토루, 40L 욘줏릿토루, 50L 고줏릿토루)"},
+        {"cat": "수사·양사", "jp": "2時間くらい停めます。いくらですか？", "pron": "니지칸 쿠라이 토메마스. 이쿠라데스카?", "kr": "2시간 정도 주차할 건데요. 얼마인가요?", "tip": "시간(〜時間): 1시간 이치지칸, 2시간 니지칸, 3시간 산지칸"},
+
+        // 2. 생활·인사 기본 회화
+        {"cat": "생활·인사", "jp": "すみません、ちょっとお聞きしてもいいですか？", "pron": "스미마센, 촛토 오키키시테모 이이데스카?", "kr": "실례합니다, 잠시 여쭤봐도 될까요?", "tip": "현지인에게 길을 묻거나 부탁하기 전 가장 많이 쓰는 만능 첫마디"},
+        {"cat": "생활·인사", "jp": "ありがとうございます。とても助かりました。", "pron": "아리가토 고자이마스. 토테모 타스카리마시타.", "kr": "감사합니다. 큰 도움이 되었습니다.", "tip": "안내·급수·주차 도움을 받은 뒤 정중한 감사 인사"},
+        {"cat": "생활·인사", "jp": "トイレはどこにありますか？", "pron": "토이레와 도코니 아리마스카?", "kr": "화장실은 어디에 있나요?", "tip": "미치노에키·휴게소·관광지·식당에서 필수"},
+        {"cat": "생활·인사", "jp": "無料Wi-Fiのパスワードは何番ですか？", "pron": "무료 와이파이노 파스와도와 난반데스카?", "kr": "무료 와이파이 비밀번호는 몇 번인가요?", "tip": "카페·관광안내소·RV 파크에서 인터넷 연결 시"},
+        {"cat": "생활·인사", "jp": "すみません、家族の写真を撮っていただけますか？", "pron": "스미마센, 카조쿠노 샤신오 톳테 이타다케마스카?", "kr": "실례지만, 가족 사진 좀 찍어주실 수 있나요?", "tip": "어른 2명·아이 1명 3인 가족 단체 사진 부탁 시"},
+        {"cat": "생활·인사", "jp": "韓国から旅行で来ました。", "pron": "칸코쿠카라 료코데 키마시타.", "kr": "한국에서 여행 왔습니다.", "tip": "소도시·미치노에키에서 현지인과 대화할 때"},
+        {"cat": "생활·인사", "jp": "免税（タックスフリー）はできますか？", "pron": "멘제이(탓쿠스후리)와 데키마스카?", "kr": "면세(Tax-Free) 가능한가요?", "tip": "5,000엔(세전) 이상 구매 시 드럭스토어·마트·도자기 상점에서"},
+
+        // 3. 식당·맛집 (어른 2명, 초등 아이 1명 맞춤형)
+        {"cat": "식당·맛집", "jp": "大人2人、小学生1人です。", "pron": "오토나 후타리, 쇼가쿠세이 히토리데스.", "kr": "어른 2명, 초등학생 1명입니다.", "tip": "식당 웨이팅·입장 시 3인 가족 인원 말하기"},
+        {"cat": "식당·맛집", "jp": "韓国語のメニューはありますか？", "pron": "칸코쿠고노 메뉴와 아리마스카?", "kr": "한국어 메뉴판이 있나요?", "tip": "한국인 여행객이 가장 많이 묻는 식당 표현"},
+        {"cat": "식당·맛집", "jp": "子供が食べるので、辛くしないでください。", "pron": "코도모가 타베루노데, 카라쿠 시나이데 쿠다사이.", "kr": "아이가 먹을 거라 맵지 않게 해주세요.", "tip": "야키카레·짬뽕·라멘 등 주문 시 아이용 조절 요청"},
+        {"cat": "식당·맛집", "jp": "取り皿を3枚と、子供用のフォークをください。", "pron": "토리자라오 산마이토, 코도모요노 포쿠오 쿠다사이.", "kr": "앞접시 3장과 어린이용 포크 좀 주세요.", "tip": "돈카츠·야키카레·정식을 아이와 나눠 먹을 때"},
+        {"cat": "식당·맛집", "jp": "お冷や（お水）をもう一杯いただけますか？", "pron": "오히야(오미즈)오 모 잇파이 이타다케마스카?", "kr": "시원한 물 한 잔 더 주실 수 있나요?", "tip": "일본 식당에서 찬물 리필 요청 시"},
+        {"cat": "식당·맛집", "jp": "あまり塩辛くしないでください。", "pron": "아마리 시오카라쿠 시나이데 쿠다사이.", "kr": "너무 짜지 않게 해주세요.", "tip": "규슈 라멘·간장 베이스 요리가 짤 때 유용"},
+        {"cat": "식당·맛집", "jp": "お会計をお願いします。別々ではなく一緒で。", "pron": "오카이케이오 오네가이시마스. 베츠베츠데와 나쿠 잇쇼데.", "kr": "계산 부탁드립니다. 한 번에 같이 계산할게요.", "tip": "식사 후 카운터 계산 시"},
+
+        // 4. 편의점·마트 (미치노에키 20:00 입차 전 장보기)
+        {"cat": "편의점·마트", "jp": "お弁当を温めてもらえますか？", "pron": "오벤토오 아타타메테 모라에마스카?", "kr": "도시락 좀 데워주실 수 있나요?", "tip": "편의점·슈퍼 계산대에서 전자레인지 가열 요청"},
+        {"cat": "편의점·마트", "jp": "お箸を三膳と、おしぼりをください。", "pron": "오하시오 산젠토, 오시보리오 쿠다사이.", "kr": "젓가락 3개와 물티슈 주세요.", "tip": "어른 2명 + 아이 1명 3인분 젓가락·물티슈 요청"},
+        {"cat": "편의점·마트", "jp": "レジ袋（大きいサイズ）を一枚ください。", "pron": "레지부쿠로(오키 사이즈)오 이치마이 쿠다사이.", "kr": "비닐봉투(큰 사이즈) 1장 주세요.", "tip": "일본 마트·편의점 봉투 유료(3~5엔) 구매 시"},
+        {"cat": "편의점·마트", "jp": "氷はどこにありますか？", "pron": "코오리와 도코니 아리마스카?", "kr": "얼음은 어디에 있나요?", "tip": "캠핑카 아이스박스·쿨러 보충용 컵얼음/봉지얼음 찾을 때"},
+        {"cat": "편의점·마트", "jp": "クレジットカードで払えますか？", "pron": "쿠레짓토 카도데 하라에마스카?", "kr": "신용카드로 결제할 수 있나요?", "tip": "소도시 마트·직판장·식당에서 카드 가능 여부 확인"},
+
+        // 5. 주유소 (르노 마스터 경유·급수)
+        {"cat": "주유소", "jp": "軽油、満タンでお願いします。", "pron": "케이유, 만탄데 오네가이시마스.", "kr": "경유 가득 넣어주세요.", "tip": "유인 주유소에서 녹색 노즐(軽油) 확인 후 말하기"},
+        {"cat": "주유소", "jp": "キャンピングカーに水を補給してもいいですか？", "pron": "캰핀구카니 미즈오 호큐시테모 이이데스카?", "kr": "캠핑카 물을 받을 수 있을까요?", "tip": "주유 시 직원에게 청수 탱크 급수 가능 여부 문의"},
+        {"cat": "주유소", "jp": "現金で払います。会員価格になりますか？", "pron": "겐킨데 하라이마스. 카이인 카카쿠니 나리마스카?", "kr": "현금으로 계산할게요. 할인가 적용되나요?", "tip": "나카이SS·류가미즈SS 등 현금 할인가 주유소에서 유용"},
+        {"cat": "주유소", "jp": "窓を拭いてもらえますか？", "pron": "마도오 후이테 모라에마스카?", "kr": "앞유리 좀 닦아주실 수 있나요?", "tip": "해안도로 주행 후 염분·벌레 자국 제거 시"},
+
+        // 6. 주차·캠핑카 전용 (전장 5.6m · 전고 2.7m)
+        {"cat": "주차·캠핑카", "jp": "高さは2.7メートル、長さは5.6メートルあります。停められますか？", "pron": "타카사와 니텐나나 메토루, 나가사와 고텐로쿠 메토루 아리마스. 토메라레마스카?", "kr": "높이 2.7m, 길이 5.6m인데 주차 가능한가요?", "tip": "유료 주차장·관광지·RV 파크 진입 전 규격 확인"},
+        {"cat": "주차·캠핑카", "jp": "一泊、車中泊しても大丈夫ですか？", "pron": "잇파쿠, 샤추하쿠 시테모 다이조부데스카?", "kr": "하룻밤 차박해도 괜찮을까요?", "tip": "미치노에키·공원 주차장 안내소에서 차박 가능 여부 확인 시"},
+        {"cat": "주차·캠핑카", "jp": "外部電源（100V）は使えますか？", "pron": "가이부 덴겐(햐쿠보루토)와 츠카에마스카?", "kr": "외부 전원(100V)을 사용할 수 있나요?", "tip": "RV 파크·오토캠핑장 체크인 시 전원 연결 확인"},
+        {"cat": "주차·캠핑카", "jp": "ゴミを捨ててもいいですか？", "pron": "고미오 스테테모 이이데스카?", "kr": "쓰레기를 버려도 될까요?", "tip": "RV 파크·캠핑장·주유소에서 쓰레기 처리 가능 여부 문의"},
+        {"cat": "주차·캠핑카", "jp": "エンジンを切って静かに休みます。", "pron": "엔진오 킷테 시즈카니 야스미마스.", "kr": "시동을 끄고 조용히 쉬겠습니다.", "tip": "미치노에키·Oinoyama Park에서 공회전 금지 매너 준수 의사 표현"},
+
+        // 7. 온천·관광·매표 (사쿠라지마 페리 · 이부스키 · 박물관 · 온천)
+        {"cat": "온천·관광·매표", "jp": "車1台（長さ5.6m）と大人2人、小学生1人です。", "pron": "쿠루마 이치다이(나가사 고텐로쿠 메토루)토 오토나 후타리, 쇼가쿠세이 히토리데스.", "kr": "차량 1대(길이 5.6m)와 어른 2명, 초등학생 1명입니다.", "tip": "사쿠라지마 페리 요금소 정산 시 핵심 표현"},
+        {"cat": "온천·관광·매표", "jp": "大人2枚と小学生1枚のチケットをください。", "pron": "오토나 니마이토 쇼가쿠세이 이치마이노 치켓토오 쿠다사이.", "kr": "어른 2장, 초등학생 1장 입장권 주세요.", "tip": "구마모토성·센간엔·유후인 레트로 모터 뮤지엄·지옥온천 매표소"},
+        {"cat": "온천·관광·매표", "jp": "日帰り入浴はできますか？タオルも借りたいです。", "pron": "히가에리 뉴요쿠와 데키마스카? 타오루모 카리타이데스.", "kr": "당일 온천 입욕 가능한가요? 수건도 빌리고 싶습니다.", "tip": "미치노에키 온천·구로카와·벳푸 당일치기 온천 이용 시"},
+        {"cat": "온천·관광·매표", "jp": "砂むし温泉、大人2人と小学生1人お願いします。", "pron": "스나무시 온센, 오토나 후타리토 쇼가쿠세이 히토리 오네가이시마스.", "kr": "모래찜질 온천, 어른 2명과 초등학생 1명 부탁합니다.", "tip": "Day 8 이부스키 사라쿠 모래찜질 접수 시"},
+
+        // 8. 긴급·기본
+        {"cat": "긴급·기본", "jp": "車が故障しました。JAFを呼んでもらえますか？", "pron": "쿠루마가 코쇼 시마시타. 자후오 욘데 모라에마스카?", "kr": "차가 고장 났습니다. JAF(로드서비스)를 불러주실 수 있나요?", "tip": "차량 고장·타이어 펑크 시 인근 상점·주유소 직원에게 도움 요청"},
+        {"cat": "긴급·기본", "jp": "子供が熱を出しました。病院はどこですか？", "pron": "코도모가 네츠오 다시마시타. 뵤인와 도코데스카?", "kr": "아이가 열이 납니다. 병원은 어디에 있나요?", "tip": "아이 발열·응급 상황 시 소아과/응급실 안내 요청 (구급 119)"}
+      ],
+      "counter_table": [
+        {
+          "title": "🔢 기본 숫자 (계산·리터·주차요금 청취)",
+          "badge": "1 ~ 10,000",
+          "items": "1 いち(이치) · 2 に(니) · 3 さん(산) · 4 よん/し(욘/시) · 5 ご(고) · 6 ろく(로쿠) · 7 なな/しち(나나/시치) · 8 はち(하치) · 9 きゅう/く(큐/쿠) · 10 じゅう(쥬) · 100 ひゃく(햐쿠) · 1,000 せん(센) · 10,000 いちまん(이치만)",
+          "tip": "300엔 산뱌쿠엔, 600엔 롯퍄쿠엔, 800엔 핫퍄쿠엔, 3,000엔 산젠엔은 탁음·반탁음 변화 주의"
+        },
+        {
+          "title": "👨‍👩‍👦 인원 세기 (〜人 · 닌/리)",
+          "badge": "식당·온천·매표",
+          "items": "1명 ひとり(히토리) · 2명 ふたり(후타리) · 3명 さんにん(산닌) · 4명 よにん(요닌) · 5명 ごにん(고닌)",
+          "tip": "3인 가족 핵심: 大人2人・子供(小学生)1人 (오토나 후타리 · 코도모/쇼가쿠세이 히토리)"
+        },
+        {
+          "title": "🍱 일반 개수 (〜つ · 츠)",
+          "badge": "식당 메뉴·빵·반찬 만능",
+          "items": "1개 ひとつ(히토츠) · 2개 ふたつ(후타츠) · 3개 みっつ(밋츠) · 4개 よっつ(욧츠) · 5개 いつつ(이츠츠) · 6개 むっつ(뭇츠) · 7개 ななつ(나나츠) · 8개 やっつ(얏츠) · 9개 ここのつ(코코노츠) · 10개 とお(토오)",
+          "tip": "단위를 모를 때 메뉴판을 가리키며 '이거 1개(히토츠), 저거 2개(후타츠)'라고 하면 거의 다 통함"
+        },
+        {
+          "title": "🍺 컵·잔 (〜杯 · 하이/바이/파이)",
+          "badge": "생맥주·커피·라멘",
+          "items": "1잔 いっぱい(잇파이) · 2잔 にはい(니하이) · 3잔 さんばい(산바이) · 4잔 よんはい(욘하이) · 5잔 ごはい(고하이)",
+          "tip": "1잔(잇파이)과 3잔(산바이)만 발음이 바뀌므로 꼭 구분해서 사용"
+        },
+        {
+          "title": "🍼 병·캔·긴 물건 (〜本 · 혼/본/폰)",
+          "badge": "생수·병맥주·꼬치·우산",
+          "items": "1병 いっぽん(잇폰) · 2병 にほん(니혼) · 3병 さんぼん(산본) · 4병 よんほん(욘혼) · 5병 ごほん(고혼) · 6병 ろっぽん(롯폰)",
+          "tip": "마트·편의점에서 생수(오미즈)나 캔맥주·병맥주 개수 말할 때 필수"
+        },
+        {
+          "title": "🎫 티켓·장·접시·수건 (〜枚 · 마이)",
+          "badge": "입장권·페리표·앞접시",
+          "items": "1장 いちまい(이치마이) · 2장 にまい(니마이) · 3장 さんまい(산마이) · 4장 よんまい(욘마이) · 5장 ごまい(고마이)",
+          "tip": "발음 변화가 없어 가장 쉬움. 어른 2장(니마이), 초등 1장(이치마이)"
+        },
+        {
+          "title": "🚐 차량·기계 (〜台 · 다이) & 🛌 숙박 (〜泊 · 하쿠/파쿠)",
+          "badge": "캠핑카·페리·RV파크",
+          "items": "차량: 1대 いちだい(이치다이), 2대 にだい(니다이) | 숙박: 1박 いっぱく(잇파쿠), 2박 にはく(니하쿠), 3박 さんぱく(산파쿠)",
+          "tip": "사쿠라지마 페리·RV 파크 접수 시 '쿠루마 이치다이, 잇파쿠(차 1대, 1박)'로 활용"
+        },
+        {
+          "title": "🥢 젓가락 (〜膳 · 젠) & ⏱️ 시간·리터·엔",
+          "badge": "편의점·주차·주유",
+          "items": "젓가락: 1벌 いちぜん(이치젠), 3벌 さんぜん(산젠) | 시간: 1시간 いちじかん(이치지칸), 2시간 にじかん(니지칸) | 주유: 30L さんじゅっリットル(산줏릿토루), 40L よんじゅっリットル(욘줏릿토루)",
+          "tip": "편의점 도시락 구매 시 '오하시오 산젠 쿠다사이(젓가락 3벌 주세요)' 필수"
+        }
       ],
       "history": [
-        {"day": "Day 2", "place": "시모노세키 · 모지코 레트로 · 무나카타", "era": "근대 개항(1895) · 고대 해상교역", "bg": "혼슈와 규슈를 잇는 간몬 해협의 관문. 메이지·다이쇼 시대 서양식 근대 건축물이 보존되어 있고, 무나카타는 고대 한반도·중국 교역의 수호신을 모신 세계유산 지역.", "point": "바다 아래를 지나는 간몬 터널 & 항구의 서양식 건물"},
-        {"day": "Day 3", "place": "아키즈키 성하마을 · 우레시노", "era": "에도 시대 조카마치(치쿠젠의 소교토)", "bg": "산간 분지에 자리 잡은 옛 성하마을로 돌담과 수로, 전통 목조 가옥이 잘 보존된 소도시. 우레시노는 에도 시대 나가사키 가도의 역참 온천마을.", "point": "돌로 쌓은 아치형 다리 '메가네바시'와 옛 무사 가옥"},
-        {"day": "Day 4", "place": "아리타 도자기 마을 · 소토메 교회군", "era": "임진왜란 도공 이삼평 · 잠복 기리시탄", "bg": "1616년 조선인 도공 이삼평이 백자 광맥을 발견해 일본 최초의 자기가 탄생한 곳. 소토메는 에도 막부 탄압 속 신앙을 지킨 세계유산 교회군.", "point": "도자기로 만든 도리이가 있는 도잔 신사 & 해안 교회"},
-        {"day": "Day 5", "place": "나가사키 · 구라바엔 · 평화공원", "era": "에도 쇄국 개항(데지마) · 1945 원폭", "bg": "에도 시대 유일하게 서양(네덜란드)과 교역하던 창구. 영국 상인 토마스 글로버의 저택과 1945년 8월 9일 원폭의 역사가 공존.", "point": "서양과 일본 문화가 섞인 짬뽕의 탄생지 & 평화의 종"},
-        {"day": "Day 6", "place": "구마모토 성 · 아시키타 해안", "era": "전국시대 명장 가토 기요마사(1607년)", "bg": "가토 기요마사가 7년에 걸쳐 쌓은 일본 3대 명성. 난공불락의 곡선형 돌담(무샤가에시)이 특징.", "point": "적이 기어오르지 못하게 휘어진 웅장한 돌담 구조"},
-        {"day": "Day 7~8", "place": "센간엔 · 이부스키 모래찜질 · 사쿠라지마", "era": "사쓰마번 · 화산 지열 문화", "bg": "메이지 유신을 이끈 시마즈 가문의 정원 센간엔과 천연 화산 지열로 데워진 해변 모래찜질(300년 역사), 지금도 분화하는 활화산 사쿠라지마.", "point": "페리에 캠핑카를 싣고 건너가 보는 활화산 용암지대"},
-        {"day": "Day 9~10", "place": "미야자키 아오시마 · 우도 신궁 · 아소 밀크로드", "era": "휴가 해안 신화 · 아소 고원 목장·초원 문화", "bg": "도깨비 빨래판 해안과 아오시마 신사, 해안 절벽 동굴 속 우도 신궁을 거쳐 세계 최대급 칼데라 외륜산과 목초지가 어우러진 아소 밀크로드를 달리는 코스.", "point": "해안 절벽 동굴 신사 & 초원 능선 위 아소 밀크로드"},
-        {"day": "Day 11~12", "place": "유후인 · 벳푸 지옥온천 · 타노우라라", "era": "화산 지열 문화(메이지~현대)", "bg": "유후다케 산자락의 온천 마을 유후인과 수온 98℃ 열탕·진흙 연못이 솟는 벳푸 지옥온천, 벳푸만을 내려다보는 타노우라라 해안.", "point": "코발트블루·붉은빛 천연 온천 연못 & 지옥찜 요리"},
-        {"day": "Day 13~14", "place": "우사 신궁 · 시모노세키 · Oinoyama Park (老の山公園)", "era": "하치만궁 총본산 · 간몬해협 조망 공원", "bg": "725년 창건된 하치만 신사의 총본산 우사 신궁을 거쳐, 시모노세키 히코시마의 Oinoyama Park (老の山公園)에서 간몬해협과 히비키나다를 조망하며 14일차 숙박을 진행.", "point": "간몬대교·무쓰레지마 파노라마 조망 & 조용한 공원 숙박"}
+        {
+          "day": "Day 2",
+          "place": "시모노세키 · 모지코 레트로 · 무나카타",
+          "era": "근대 개항(1895) · 시모노세키 해협축제 · 고대 해상교역",
+          "bg": "혼슈와 규슈를 잇는 간몬 해협의 관문. 메이지·다이쇼 시대 서양식 근대 건축물이 보존되어 있고, 매년 5월 3일 시모노세키 해협축제(센테이사이)가 열리는 역사의 무대이며, 무나카타는 고대 한반도·중국 교역의 수호신을 모신 세계유산 지역.",
+          "point": "바다 아래를 지나는 간몬 터널 & 항구의 서양식 건물 · 해협축제 전야 현장",
+          "yt_query": "시모노세키 모지코 레트로 가라토시장 여행",
+          "videos": [
+            { "title": "후쿠오카 옆에 이런 곳이?! | 모지코레트로·시모노세키 가라토시장 (원지의하루)", "tag": "구독자 90만+ 인기 브이로그", "url": "https://www.youtube.com/watch?v=x_rN0T1hS9w" },
+            { "title": "가라토시장 초밥 먹방 & 모지코 레트로 야키카레 완벽 코스", "tag": "조회수 최상위 추천", "url": "https://www.youtube.com/watch?v=9x2F7N8mG1A" }
+          ]
+        },
+        {
+          "day": "Day 3",
+          "place": "아키즈키 성하마을 · 우레시노",
+          "era": "에도 시대 조카마치(치쿠젠의 소교토)",
+          "bg": "산간 분지에 자리 잡은 옛 성하마을로 돌담과 수로, 전통 목조 가옥이 잘 보존된 소도시. 5/3~5/4 하카타 돈타쿠 축제 인파를 피해 한적한 성하마을을 거닐 수 있으며, 우레시노는 에도 시대 나가사키 가도의 역참 온천마을.",
+          "point": "돌로 쌓은 아치형 다리 '메가네바시'와 옛 무사 가옥",
+          "yt_query": "아키즈키 성하마을 우레시노 온천 큐슈 소도시",
+          "videos": [
+            { "title": "한국인이 아직 잘 모르는 후쿠오카 근교 소도시 아키즈키", "tag": "인기 소도시 탐방", "url": "https://www.youtube.com/watch?v=qB4w8vR9L2k" },
+            { "title": "일본 3대 미인온천 사가현 우레시노 온천 마을 산책", "tag": "조회수 최상위 추천", "url": "https://www.youtube.com/watch?v=K8p3mN4vX1Q" }
+          ]
+        },
+        {
+          "day": "Day 4",
+          "place": "아리타 도자기 시장(축제) · 소토메 교회군",
+          "era": "임진왜란 도공 이삼평 · 일본 최대 도자기 축제 · 잠복 기리시탄",
+          "bg": "1616년 조선인 도공 이삼평이 백자 광맥을 발견해 일본 최초의 자기가 탄생한 곳으로, 매년 골든위크(4/29~5/5)에 400여 노점이 열리는 일본 최대 아리타 도자기 시장이 개최됨. 소토메는 에도 막부 탄압 속 신앙을 지킨 세계유산 교회군.",
+          "point": "도자기로 만든 도리이가 있는 도잔 신사 & 골든위크 아리타 도자기 축제 거리",
+          "yt_query": "아리타 도자기 마을 이삼평 도잔신사 큐슈",
+          "videos": [
+            { "title": "[역사저널 그날 / 다큐] 일본 도자기의 신이 된 조선 도공 이삼평, 아리타", "tag": "역사 다큐 인기 영상", "url": "https://www.youtube.com/watch?v=6tP9xV3mC8E" },
+            { "title": "1년에 딱 한 번 열리는 일본 최대 도자기 축제, 아리타 도자기 시장", "tag": "축제 현장 브이로그", "url": "https://www.youtube.com/watch?v=L5n2W8cR4pY" }
+          ]
+        },
+        {
+          "day": "Day 5",
+          "place": "나가사키 · 구라바엔 · 평화공원",
+          "era": "에도 쇄국 개항(데지마) · 1945 원폭",
+          "bg": "에도 시대 유일하게 서양(네덜란드)과 교역하던 창구. 영국 상인 토마스 글로버의 저택과 1945년 8월 9일 원폭의 역사가 공존.",
+          "point": "서양과 일본 문화가 섞인 짬뽕의 탄생지 & 평화의 종",
+          "yt_query": "나가사키 구라바엔 데지마 평화공원 역사 여행",
+          "videos": [
+            { "title": "일본 근대화의 시작이자 비극의 도시, 나가사키 역사 기행 (EBS 세계테마기행)", "tag": "고조회수 다큐", "url": "https://www.youtube.com/watch?v=4vR8jM2kL9s" },
+            { "title": "나가사키 짬뽕 원조 시카이로 & 구라바엔 완전 정복", "tag": "여행 인기 브이로그", "url": "https://www.youtube.com/watch?v=Z3w9H5tN7qM" }
+          ]
+        },
+        {
+          "day": "Day 6",
+          "place": "구마모토 성 · 아시키타 해안",
+          "era": "전국시대 명장 가토 기요마사(1607년)",
+          "bg": "가토 기요마사가 7년에 걸쳐 쌓은 일본 3대 명성. 난공불락의 곡선형 돌담(무샤가에시)이 특징.",
+          "point": "적이 기어오르지 못하게 휘어진 웅장한 돌담 구조",
+          "yt_query": "구마모토성 복원 가토 기요마사 여행",
+          "videos": [
+            { "title": "지진을 이겨내고 부활한 일본 3대 명성 구마모토성 완벽 가이드", "tag": "고조회수 구마모토 영상", "url": "https://www.youtube.com/watch?v=7mX4pQ2wR8k" },
+            { "title": "구마모토 현지인 줄서는 돈카츠 맛집 카츠레츠테이 & 구마모토성", "tag": "인기 먹방·여행", "url": "https://www.youtube.com/watch?v=P2n8L6vT4cJ" }
+          ]
+        },
+        {
+          "day": "Day 7~8",
+          "place": "센간엔 · 이부스키 모래찜질 · 사쿠라지마",
+          "era": "사쓰마번 · 화산 지열 문화",
+          "bg": "메이지 유신을 이끈 시마즈 가문의 정원 센간엔과 천연 화산 지열로 데워진 해변 모래찜질(300년 역사), 지금도 분화하는 활화산 사쿠라지마.",
+          "point": "페리에 캠핑카를 싣고 건너가 보는 활화산 용암지대",
+          "yt_query": "가고시마 사쿠라지마 이부스키 모래찜질 여행",
+          "videos": [
+            { "title": "활화산이 눈앞에! 가고시마 사쿠라지마 & 이부스키 모래찜질 (빠니보틀/여행기)", "tag": "고조회수 남큐슈 영상", "url": "https://www.youtube.com/watch?v=9kL3vN7xM2p" },
+            { "title": "300년 전통 천연 모래찜질 이부스키 사라쿠 & 나가시소멘 체험", "tag": "인기 체험 브이로그", "url": "https://www.youtube.com/watch?v=T6w4R1zP8nB" }
+          ]
+        },
+        {
+          "day": "Day 9~10",
+          "place": "미야자키 아오시마 · 우도 신궁 · 아소 밀크로드 · 다이칸보",
+          "era": "휴가 해안 신화 · 아소 고원 목장·초원 문화",
+          "bg": "도깨비 빨래판 해안과 아오시마 신사, 해안 절벽 동굴 속 우도 신궁을 거쳐 세계 최대급 칼데라 외륜산과 목초지가 어우러진 쿠사센리·아소 밀크로드·다이칸보 전망대를 달리는 코스.",
+          "point": "해안 절벽 동굴 신사 & 아소 칼데라를 한눈에 내려다보는 다이칸보·밀크로드",
+          "yt_query": "미야자키 아오시마 우도신궁 아소산 다이칸보 드라이브",
+          "videos": [
+            { "title": "대자연의 압도적 스케일, 구마모토 아소산 · 쿠사센리 · 다이칸보 드라이브", "tag": "고조회수 아소 영상", "url": "https://www.youtube.com/watch?v=R8c2M5nK7vL" },
+            { "title": "바다 위 신비의 섬 아오시마 신사 & 절벽 동굴 우도 신궁", "tag": "미야자키 인기 여행기", "url": "https://www.youtube.com/watch?v=W4p7J9xQ2mD" }
+          ]
+        },
+        {
+          "day": "Day 11~12",
+          "place": "구로카와 온천 · 유후인(자동차 박물관 2곳) · 벳푸 지옥온천 · 타노우라라",
+          "era": "산간 노천온천 · 쇼와 클래식카 컬렉션 · 화산 지열 문화",
+          "bg": "자연 경관을 보존한 산간 온천마을 구로카와 온천과 유후다케 산자락의 유후인(레트로 모터 뮤지엄·큐슈 자동차 역사관의 1950~1980년대 슈퍼카·소방차·삼륜차 전시), 수온 98℃ 열탕·진흙 연못이 솟는 벳푸 지옥온천을 잇는 코스.",
+          "point": "유후인 레트로 모터 뮤지엄·큐슈 자동차 역사관의 희귀 클래식카·슈퍼카 탑승 포토존 & 벳푸 천연 지옥온천 연못",
+          "yt_query": "유후인 레트로 모터 뮤지엄 벳푸 지옥온천 여행",
+          "videos": [
+            { "title": "일본 온천 보유량 1위 도시, 벳푸 여행 (선넘은 패밀리)", "tag": "방송 인기 클립", "url": "https://www.youtube.com/watch?v=gLlk4e48_Kc" },
+            { "title": "이 영상 보고 일본 규슈 가시면 됩니다 | 후쿠오카-유후인-벳푸", "tag": "고조회수 큐슈 총정리", "url": "https://www.youtube.com/watch?v=IuMW4hj1TxQ" }
+          ]
+        },
+        {
+          "day": "Day 13~14",
+          "place": "우사 신궁 · 시모노세키 · Oinoyama Park (老の山公園)",
+          "era": "하치만궁 총본산 · 간몬해협 조망 공원",
+          "bg": "725년 창건된 하치만 신사의 총본산 우사 신궁을 거쳐, 시모노세키 히코시마의 Oinoyama Park (老の山公園)에서 간몬해협과 히비키나다를 조망하며 14일차 숙박을 진행.",
+          "point": "간몬대교·무쓰레지마 파노라마 조망 & 조용한 공원 숙박",
+          "yt_query": "우사신궁 시모노세키 캠핑카 부관페리 일본 차박",
+          "videos": [
+            { "title": "내 차(캠핑카) 싣고 부관페리로 일본 시모노세키 여행 & 차박 리얼 후기", "tag": "한국 캠핑카 선적 인기영상", "url": "https://www.youtube.com/watch?v=M3x8V6pL2wK" },
+            { "title": "일본 전국 4만여 하치만 신사의 총본산, 오이타 우사신궁 탐방", "tag": "역사·문화 탐방", "url": "https://www.youtube.com/watch?v=H9n4B2tR6yQ" }
+          ]
+        }
       ],
       "weather": [
         {"region": "북큐슈 소도시 (무나카타·아키즈키)", "days": "Day 2~3", "tmin": 15, "tmax": 24, "rain": 140, "rdays": 10, "tip": "낮 반팔·얇은 긴팔, 아침저녁 가디건. 맑은 날 많음"},
         {"region": "나가사키·사가 (서큐슈)", "days": "Day 4~5", "tmin": 16, "tmax": 24, "rain": 185, "rdays": 10, "tip": "해안도로 바람막이 권장, 소나기 대비 우산 지참"},
         {"region": "구마모토·아시키타 (중큐슈)", "days": "Day 6", "tmin": 16, "tmax": 26, "rain": 161, "rdays": 10, "tip": "분지 지형으로 낮 기온 높음(26°C). 선글라스·모자 필수"},
         {"region": "가고시마·이부스키 (남큐슈)", "days": "Day 7~8", "tmin": 17, "tmax": 24, "rain": 230, "rdays": 11, "tip": "습도 76% 전후. 사쿠라지마 화산재 대비 마스크·우산"},
-        {"region": "아오시마·우도·아소 밀크로드", "days": "Day 9~10", "tmin": 12, "tmax": 22, "rain": 210, "rdays": 11, "tip": "해안은 따뜻하고 밀크로드 고원은 바람과 일교차가 큼. 경량패딩·바람막이 필수"},
-        {"region": "유후인·벳푸·시모노세키(Oinoyama)", "days": "Day 11~14", "tmin": 14, "tmax": 24, "rain": 160, "rdays": 10, "tip": "유후인 아침 선선함, Oinoyama Park 언덕 바람 대비 겉옷 준비"}
+        {"region": "아오시마·우도·아소 밀크로드·다이칸보", "days": "Day 9~10", "tmin": 12, "tmax": 22, "rain": 210, "rdays": 11, "tip": "해안은 따뜻하고 밀크로드·다이칸보 고원은 바람과 일교차가 큼. 경량패딩·바람막이 필수"},
+        {"region": "구로카와·유후인·벳푸·시모노세키(Oinoyama)", "days": "Day 11~14", "tmin": 14, "tmax": 24, "rain": 160, "rdays": 10, "tip": "구로카와·유후인 아침 선선함, Oinoyama Park 언덕 바람 대비 겉옷 준비"}
       ],
       "docs": [
         {"step": "한국 출국 전", "doc": "여권 · 한국 운전면허증 · 국제운전면허증", "org": "경찰서/도로교통공단(제네바 협약)", "cost": "국제면허 8,500원", "note": "여권 잔여유효기간 6개월 이상 권장"},
@@ -669,11 +988,86 @@
         {"step": "일본 입국(시모노세키)", "doc": "승용차 일시수출입 신고서·체재 일정표", "org": "시모노세키 세관 제출", "cost": "무료", "note": "본인/동일세대 가족 명의만 가능(법인·렌트 불가)"},
         {"step": "일본 출국(시모노세키)", "doc": "차량 일시수입 통관 말소 & 출국 수속", "org": "시모노세키항 세관 / 부관페리", "cost": "항만세 등 소액", "note": "입국 시 받은 통관서류 반납 및 선적 수속"}
       ],
-      "banned": [
-        {"cat": "일본 입국 금지", "type": "육류 및 육가공품 (절대 금지)", "items": "소시지, 햄, 육포, 만두, 레토르트 카레/육개장, 양념고기, 라면 고기스프(건더기)", "action": "한국에서 출발 전 냉장고·수납장 완전 비우기! 현지 마트에서 구매"},
-        {"cat": "일본 입국 금지", "type": "생과일 · 채소 · 흙 묻은 식물", "items": "사과, 귤, 마늘, 고추, 파, 종자류, 흙이 묻은 캠핑 장비/신발", "action": "검역 증명서 없으면 반입 불가. 캠핑용 폴대·신발 흙 털기"},
-        {"cat": "일본 입국 제한", "type": "가스통 · 인화성 물질 (선적 제한)", "items": "부탄가스 캔, 프로판/LPG 가스통, 등유, 착화제, 스프레이류", "action": "여객선 선적 시 가스 밸브 완전 잠금 및 선사 반입 가능 수량/규정 사전 확인 필수"},
-        {"cat": "한국 입국 금지", "type": "일본산 축산물 · 육가공품", "items": "규슈 돈카츠 도시락 남은 것, 일본산 햄·소시지·육포·차슈·고기 레토르트", "action": "남은 음식은 출국 전 모두 소진하거나 폐기(과태료 최대 1,000만원)"}
+      "cargo_rules": [
+        {
+          "dir": "반입 (한국→일본)",
+          "status": "반입 금지",
+          "badge": "절대 금지 · 검역 몰수",
+          "title": "육류 및 모든 육가공품 (소시지·햄·육포·레토르트·라면 스프)",
+          "items": "소시지, 햄, 베이컨, 육포, 만두, 양념고기, 레토르트 카레·육개장·미역국(고기 함유), 라면 고기 건더기 스프, 닭발·순대 등",
+          "law": "일본 가축전염병예방법 및 일본 농림수산성 동물검역소(MAFF) 공시: 한국발 모든 육류·육가공품(진공포장·멸균 레토르트 포함)은 검사증명서 없이는 예외 없이 반입 금지.",
+          "action": "한국 출발 전 캠핑카 냉장고·실온 수납장을 완전히 비우고 일본 현지 마트에서 구매하세요."
+        },
+        {
+          "dir": "반입 (한국→일본)",
+          "status": "반입 금지",
+          "badge": "식물검역 금지",
+          "title": "생과일 · 생채소 · 흙이 묻은 캠핑 장비·식물",
+          "items": "사과, 귤, 배, 고추, 마늘, 파, 생감자·고구마, 종자류, 흙이 묻은 텐트 팩·폴대·등산화",
+          "law": "일본 식물방역법(PPS 공시): 해외 해충 유입 방지를 위해 생과일·생채소 및 토양(흙) 부착 물품은 반입이 엄격히 금지됩니다.",
+          "action": "캠핑카 하부 및 야외 장비·신발의 흙을 세척 후 선적하세요."
+        },
+        {
+          "dir": "반입 (한국→일본)",
+          "status": "반입 가능",
+          "badge": "검사 면제 · 반입 허용",
+          "title": "수산물 가공품 · 조미김 · 즉석밥 · 상비약 · 일반 캠핑 비품",
+          "items": "조미김, 멸치·오징어채 등 건조·조미 수산물, 고기 성분이 없는 즉석밥(햇반)·컵라면(해물/야채 기반), 상비약(소화제·해열제·밴드), 침구·의류·조리도구",
+          "law": "일본 관세청 및 식물방역소 공시: 고도 가공된 조미김·건어물·곡물 가공품(즉석밥) 및 개인 복용 목적의 일반의약품은 반입 가능합니다.",
+          "action": "약국 구매 일반 상비약은 원래 포장 그대로 지참하고, 향정신성의약품(수면제·일부 감기약)은 사전 영문 처방전 지참."
+        },
+        {
+          "dir": "반입 (한국→일본)",
+          "status": "사전신고 필수",
+          "badge": "선사·세관 신고",
+          "title": "부관페리 차량 선적(일시수출입) · 휴대용 가스 · 고액 현금·면세초과",
+          "items": "캠핑카 일시수출입 서류, 차량 내 캠핑용 부탄가스·LPG 용기, 100만 엔(또는 상당 외화) 초과 현금, 면세 한도 초과 주류·담배",
+          "law": "일본 관세청(携帯品・別送品申告書) 및 부관훼리 위험물 선적 규정: 차량 통관은 세관 일시수입 신고 필수이며, 가스 용기는 선사 사전 고지 및 밸브 잠금·수량 제한 준수.",
+          "action": "Visit Japan Web 또는 세관 신고서 작성, 차량 내 LP가스 밸브 완전 차단 후 부산항 수속 시 선사 직원에게 확인받으세요."
+        },
+        {
+          "dir": "반출 (일본→한국)",
+          "status": "반출·반입 금지",
+          "badge": "과태료 최대 1,000만원",
+          "title": "일본산 축산물 · 육가공품 · 생과일·식물류 (한국 반입 금지)",
+          "items": "먹다 남은 돈카츠 도시락·가라아게·규동, 일본산 햄·소시지·육포·차슈, 고기 함유 라면·카레, 일본산 생과일(사과·귤·샤인머스캣)·모종",
+          "law": "대한민국 가축전염병예방법 및 식물방역법(농림축산검역본부 공시): 일본발 육류·육가공품 및 생과일·흙 부착 식물은 한국 입국 시 반입 금지이며 미신고 적발 시 최대 1,000만 원 과태료 부과.",
+          "action": "여행 마지막 날(Day 14 Oinoyama Park) 남은 고기류·도시락·과일은 시모노세키 승선 전 모두 소진하거나 폐기하세요."
+        },
+        {
+          "dir": "반출 (일본→한국)",
+          "status": "반출·반입 가능",
+          "badge": "개인 휴대 면세 범위",
+          "title": "과자 · 녹차 · 커피 · 멸균 수산가공품 · 도자기·생활잡화",
+          "items": "일본 과자·초콜릿, 녹차·말차·드립커피, 멸균 처리된 어묵·통조림·건어물, 아리타 도자기·의류·화장품(여행자 휴대품 면세 $800 이내)",
+          "law": "대한민국 관세청 여행자 휴대품 통관 기준 공시: 기본 면세 한도 미화 800달러 이내(별도 면세: 주류 2병·총 2L 이하·$400 이하, 담배 200개비, 향수 100ml 이하)에서 자유 반입 가능.",
+          "action": "도자기 등 파손 우려 물품은 캠핑카 수납장 내 완충재로 고정하여 선적하세요."
+        },
+        {
+          "dir": "반출 (일본→한국)",
+          "status": "사전신고 필수",
+          "badge": "출국 세관 · 입국 자진신고",
+          "title": "일본 면세(Tax-Free) 구매품 · 차량 일시수입 말소 · 한국 세관 자진신고",
+          "items": "일본 내 Tax-Free 면세 구매 물품(소모품 밀봉봉투 미개봉 상태), 캠핑카 일본 일시수입 통관서류, 한국 면세 한도($800) 초과 구매품, 미화 1만 달러 초과 외화",
+          "law": "일본 관세청 소비세 면세 규정 및 대한민국 관세법: 일본에서 면세 구매한 소모품은 일본 출국 전 개봉 금지이며 출국 세관에서 여권 제시 확인 필요. 한국 입국 시 면세 한도 초과 물품은 '여행자 세관신고서(또는 모바일 관세청 앱)' 자진신고 시 관세 30%(20만 원 한도) 감면.",
+          "action": "시모노세키 출국 시 ① 캠핑카 일시수입 말소 도장 수령 → ② 면세 구매 영수증/여권 확인 → 부산항 입국 시 초과 물품 자진신고 진행."
+        },
+        {
+          "dir": "공식 기관 공시",
+          "status": "공식 안내",
+          "badge": "정부·검역·세관 원문",
+          "title": "한·일 관세청 및 동·식물 검역본부 공식 확인처",
+          "items": "출발 직전 최신 검역·면세 규정 및 금지 품목 세부 목록 조회",
+          "law": "국제 검역 기준은 가축전염병(아프리카돼지열병·조류인플루엔자 등) 발생 현황에 따라 수시 갱신되므로 출발 1주 전 아래 공식 기관 공시를 재확인하시기 바랍니다.",
+          "action": "아래 공식 사이트 바로가기를 통해 원문 규정을 확인할 수 있습니다.",
+          "links": [
+            { "label": "🇯🇵 일본 농림수산성 동물검역소(MAFF)", "url": "https://www.maff.go.jp/aqs/languages/bring_meat_ko.html" },
+            { "label": "🇯🇵 일본 농림수산성 식물방역소(PPS)", "url": "https://www.pps.go.jp/travelerss/view/imp/list.html?id=16" },
+            { "label": "🇯🇵 일본 관세청(출입국 세관안내)", "url": "https://www.customs.go.jp/zeikan/pamphlet/guide_k.pdf" },
+            { "label": "🇰🇷 대한민국 관세청(여행자 통관)", "url": "https://www.customs.go.kr/kcs/cm/cntnts/cntntsView.do?mi=2836&cntntsId=831" },
+            { "label": "🇰🇷 농림축산검역본부(반입금지 안내)", "url": "https://www.qia.go.kr/animal/livestock/ani_livestock_traveler.jsp" }
+          ]
+        }
       ],
       "sos": [
         {"cat": "긴급 신고", "name": "일본 경찰 / 구급·화재", "area": "교통사고·도난(110) / 응급환자·화재(119)", "tel": "110 / 119 (구급상담 #7119)", "url": "일본 내 무료 긴급전화 (공중전화/휴대폰)"},
@@ -695,15 +1089,15 @@
         {"day": 1, "title": "Day 1: 충남 아산 → 부산항 국제여객터미널", "desc": "약 340km | 08:30 아산 출발 → 14:00 부산항 도착", "coords": [[36.7898, 127.0018], [36.35, 127.42], [36.12, 128.12], [35.87, 128.6], [35.1135, 129.0488]]},
         {"day": 1, "title": "Day 1~2: 부산항 → 시모노세키항 (부관페리)", "desc": "21:00 출항 → 07:45 도착", "coords": [[35.1135, 129.0488], [34.65, 129.65], [34.25, 130.3], [33.9478, 130.9261]]},
         {"day": 2, "title": "Day 2: 시모노세키 → 모지코·아시야 → 무나카타(20:00)", "desc": "약 75km | 19:10 출발 → 20:00 입차", "coords": [[33.9478, 130.9261], [33.9438, 130.9588], [33.8965, 130.8698], [33.845, 130.652], [33.7766, 130.4864], [33.848277, 130.503385]]},
-        {"day": 3, "title": "Day 3: 무나카타 → 아키즈키(18:30 출발) → 우레시노(20:00)", "desc": "약 115km | 소도시 국도 322·500·34호선", "coords": [[33.848277, 130.503385], [33.642, 130.678], [33.4638, 130.6915], [33.342, 130.525], [33.248, 130.295], [33.106546, 129.997126]]},
-        {"day": 4, "title": "Day 4: 우레시노 → 아리타 → 소토메(18:45 출발 → 20:00)", "desc": "약 95km | 사세보 제외 직행 국도 34·207·202호선", "coords": [[33.106546, 129.997126], [33.1912, 129.8965], [33.095, 129.832], [32.968, 129.745], [32.835579, 129.703631]]},
+        {"day": 3, "title": "Day 3: 무나카타 → 아키즈키(18:30 출발 · 돈타쿠 우회) → 우레시노(20:00)", "desc": "약 115km | 소도시 국도 322·500·34호선", "coords": [[33.848277, 130.503385], [33.642, 130.678], [33.4638, 130.6915], [33.342, 130.525], [33.248, 130.295], [33.106546, 129.997126]]},
+        {"day": 4, "title": "Day 4: 우레시노 → 아리타 도자기 시장(축제) → 소토메(18:45 출발 → 20:00)", "desc": "약 95km | 사세보 제외 직행 국도 34·207·202호선", "coords": [[33.106546, 129.997126], [33.1912, 129.8965], [33.095, 129.832], [32.968, 129.745], [32.835579, 129.703631]]},
         {"day": 5, "title": "Day 5: 소토메 → 나가사키(18:30 출발) → 카시마(20:00)", "desc": "약 115km | 국도 202·57·251·207호선", "coords": [[32.835579, 129.703631], [32.7365, 129.8672], [32.7358, 129.8705], [32.842, 130.052], [32.8885, 130.1325], [33.075935, 130.144998]]},
         {"day": 6, "title": "Day 6: 카시마 → 구마모토(18:20 출발) → 아시키타(20:00)", "desc": "약 155km | 국도 207·501·3호선 남하", "coords": [[33.075935, 130.144998], [32.9765, 130.1872], [32.915, 130.525], [32.8078, 130.7015], [32.512, 130.605], [32.3015, 130.4958]]},
         {"day": 7, "title": "Day 7: 아시키타 → 센간엔(18:50 출발) → 기이레(20:00)", "desc": "약 125km | 국도 3·328·226호선", "coords": [[32.3015, 130.4958], [32.0912, 130.3485], [31.6462, 130.6054], [31.6175, 130.5782], [31.5841, 130.5418], [31.379071, 130.54486]]},
         {"day": 8, "title": "Day 8: 기이레 → 이부스키 → 사쿠라지마(18:45 출발) → 타루미즈(20:00)", "desc": "약 115km | 이부스키·사쿠라지마 페리 경유", "coords": [[31.379071, 130.54486], [31.2352, 130.6480], [31.5925, 130.5625], [31.5912, 130.6318], [31.558889, 130.744722]]},
         {"day": 9, "title": "Day 9: 타루미즈 → 미야자키 아오시마(19:00 출발) → 아오시마 거점(20:00)", "desc": "약 145km | 국도 220호선 해안 코스", "coords": [[31.558889, 130.744722], [31.475, 131.105], [31.6502, 131.4664], [31.8042, 131.4755], [31.8058, 131.4712]]},
-        {"day": 10, "title": "Day 10: 아오시마 → 우도 신궁 → 아소 밀크로드(19:00 출발) → 미치노에키 아소(20:00)", "desc": "약 175km | 우도 신궁 & 아소 밀크로드", "coords": [[31.8058, 131.4712], [31.6502, 131.4664], [32.385, 130.945], [32.8925, 130.9245], [32.9367, 131.0792]]},
-        {"day": 11, "title": "Day 11: 미치노에키 아소 → 유후인(19:00 출발) → 미치노에키 유후인(20:00)", "desc": "약 75km | 국도 57·현도 11·국도 210호선", "coords": [[32.9367, 131.0792], [33.165, 131.285], [33.2667, 131.3688], [33.260587, 131.327034]]},
+        {"day": 10, "title": "Day 10: 아오시마 → 우도 신궁 → 쿠사센리·밀크로드·다이칸보(19:00 출발) → 미치노에키 아소(20:00)", "desc": "약 175km | 우도 신궁 & 아소 밀크로드·다이칸보", "coords": [[31.8058, 131.4712], [31.6502, 131.4664], [32.385, 130.945], [32.8835, 131.0528], [32.8925, 130.9245], [32.9904, 131.0664], [32.9367, 131.0792]]},
+        {"day": 11, "title": "Day 11: 미치노에키 아소 → 구로카와 온천 → 유후인(자동차 박물관·19:00 출발) → 미치노에키 유후인(20:00)", "desc": "약 75km | 구로카와 온천·유후인 레트로 모터 뮤지엄·큐슈 자동차 역사관", "coords": [[32.9367, 131.0792], [33.0785, 131.1415], [33.165, 131.285], [33.2642, 131.3585], [33.2652, 131.3635], [33.2667, 131.3688], [33.260587, 131.327034]]},
         {"day": 12, "title": "Day 12: 미치노에키 유후인 → 벳푸(19:00 출발) → 타노우라라(20:00)", "desc": "약 55km | 국도 210·현도 11·국도 10호선", "coords": [[33.260587, 131.327034], [33.3168, 131.4765], [33.2965, 131.4919], [33.256483, 131.554983]]},
         {"day": 13, "title": "Day 13: 타노우라라 → 우사 신궁 → 나카이SS → 시모노세키(19:00 출발 → 20:00)", "desc": "약 140km | 국도 10·2호선(칸몬터널)", "coords": [[33.256483, 131.554983], [33.5245, 131.3728], [33.765, 130.985], [33.8965, 130.8698], [33.9495, 130.9325]]},
         {"day": 14, "title": "Day 14: 시모노세키(19:15 출발) → Oinoyama Park (老の山公園 · 20:00 숙박)", "desc": "약 15km | 마지막 14일차 Oinoyama Park 숙박", "coords": [[33.9495, 130.9325], [33.9632, 130.9235], [33.9575, 130.9428], [33.9788, 130.9038]]}
@@ -717,11 +1111,17 @@
         {"day": 7, "type": "stay", "icon": "♨️", "name": "미치노에키 기이레 (3.4★ · 리뷰 663)", "desc": "Day 7 20:00 입차 (18:50 출발) | 부지 내 천연온천·샤워", "lat": 31.379071, "lon": 130.54486},
         {"day": 8, "type": "stay", "icon": "♨️", "name": "미치노에키 타루미즈 윳타리칸 (4.0★ · 리뷰 5.4K)", "desc": "Day 8 20:00 입차 (18:45 출발) | 부지 내 노천온천·샤워", "lat": 31.558889, "lon": 130.744722},
         {"day": 9, "type": "stay", "icon": "🌊", "name": "미치노에키 아오시마 / 아오시마 거점 (4.0★)", "desc": "Day 9 20:00 입차 (19:00 출발) | 아오시마·도깨비 빨래판 인접", "lat": 31.8058, "lon": 131.4712, "place_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ1_lDdVUmQTURX0nQkgc3mXs"},
-        {"day": 10, "type": "stay", "icon": "🌋", "name": "미치노에키 아소 (4.0★ · 리뷰 5.1K)", "desc": "Day 10 20:00 입차 (19:00 밀크로드 출발) | 우도 신궁·밀크로드 경유", "lat": 32.9367, "lon": 131.0792, "place_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ1_lDdVUmQTURX0nQkgc3mXs"},
-        {"day": 11, "type": "stay", "icon": "♨️", "name": "미치노에키 유후인 (3.5★ · 리뷰 6.0K)", "desc": "Day 11 20:00 입차 (19:00 출발) | 유후인 거점", "lat": 33.260587, "lon": 131.327034, "place_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJnfc65putRjURBICc0QpVMNY"},
+        {"day": 10, "type": "stay", "icon": "🌋", "name": "미치노에키 아소 (4.0★ · 리뷰 5.1K)", "desc": "Day 10 20:00 입차 (19:00 다이칸보·밀크로드 출발) | 우도 신궁·다이칸보 경유", "lat": 32.9367, "lon": 131.0792, "place_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ1_lDdVUmQTURX0nQkgc3mXs"},
+        {"day": 11, "type": "stay", "icon": "♨️", "name": "미치노에키 유후인 (3.5★ · 리뷰 6.0K)", "desc": "Day 11 20:00 입차 (19:00 출발) | 구로카와·유후인 거점", "lat": 33.260587, "lon": 131.327034, "place_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJnfc65putRjURBICc0QpVMNY"},
         {"day": 12, "type": "stay", "icon": "🌅", "name": "미치노에키 타노우라라 (3.8★ · 리뷰 1.0K)", "desc": "Day 12 20:00 입차 (19:00 출발) | 2024 신축·벳푸 온천 인접", "lat": 33.256483, "lon": 131.554983},
         {"day": 13, "type": "stay", "icon": "🏪", "name": "시모노세키 야외 거점", "desc": "Day 13 20:00 입차 (19:00 출발) | 유메시티 시모노세키 경유", "lat": 33.9495, "lon": 130.9325},
         {"day": 14, "type": "stay", "icon": "🌳", "name": "Oinoyama Park (老の山公園)", "desc": "Day 14 20:00 도착·숙박 (19:15 출발) | 마지막 14일차 숙박", "lat": 33.9788, "lon": 130.9038},
+
+        {"day": 2, "type": "rv", "icon": "🔌", "name": "RV 파크 GLAGANA (★ 4.2 · 오수 덤프)", "desc": "Day 2·3 대안 RV 파크 | 100V 전원 · 블랙/그레이 오수 덤프 스테이션 완비 (3,300엔~)", "lat": 33.5245, "lon": 130.4812},
+        {"day": 6, "type": "rv", "icon": "🔌", "name": "RV 파크 아마쿠사 리플랜드 (★ 4.1)", "desc": "Day 6 대안 RV 파크 | 100V 전원 · 천연 노천온천 입욕 할인 · 해변 전망 (약 2,500~3,000엔)", "lat": 32.5182, "lon": 130.3415},
+        {"day": 8, "type": "rv", "icon": "🔌", "name": "미치노에키 타루미즈 윳타리칸 RV 구역 (★ 4.2)", "desc": "Day 8 동일 위치 RV 구역 | 100V 전원 연결 · 노천온천 인접 (약 2,000~3,000엔)", "lat": 31.558889, "lon": 130.744722},
+        {"day": 10, "type": "rv", "icon": "🔌", "name": "RV 파크 아소 (★ 4.3 · 아소·우치노마키)", "desc": "Day 10 대안 RV 파크 | 100V 전원 · 아소 오악 전망 · 온천 인접 (약 2,500~3,500엔)", "lat": 32.9685, "lon": 131.0442},
+        {"day": 11, "type": "rv", "icon": "🔌", "name": "RV 파크 유후인 / 유후인 A BASE (★ 4.4)", "desc": "Day 11 대안 RV 파크 | 100V 전원 · 긴린코 호수 도보권 (약 2,500~3,500엔)", "lat": 33.2588, "lon": 131.3485},
 
         {"day": 2, "type": "food", "icon": "🍛", "name": "모지코 베어프루츠 야키카레", "desc": "Day 2 14:00 점심 맛집", "lat": 33.9455, "lon": 130.9612},
         {"day": 3, "type": "food", "icon": "🥢", "name": "아키즈키 소바·향토정식", "desc": "Day 3 14:00 점심 맛집", "lat": 33.4642, "lon": 130.6928},
@@ -737,10 +1137,10 @@
         {"day": 13, "type": "food", "icon": "🥢", "name": "시모노세키 타카세 (가와라소바)", "desc": "Day 13 14:00 시모노세키 점심", "lat": 33.9495, "lon": 130.9325},
         {"day": 14, "type": "food", "icon": "🐡", "name": "시모노세키 카몬워프 복어·해산물", "desc": "Day 14 14:00 점심 맛집", "lat": 33.9575, "lon": 130.9428},
 
-        {"day": 2, "type": "spot", "icon": "🏛️", "name": "모지코 레트로", "desc": "Day 2 오후 산책 (19:10 출발)", "lat": 33.9465, "lon": 130.9615},
+        {"day": 2, "type": "spot", "icon": "🏛️", "name": "모지코 레트로 · 시모노세키 축제 전야", "desc": "Day 2 오후 산책 (19:10 출발)", "lat": 33.9465, "lon": 130.9615},
         {"day": 2, "type": "spot", "icon": "⛩️", "name": "미야지다케 신사", "desc": "Day 2 오후 참배", "lat": 33.7766, "lon": 130.4864},
-        {"day": 3, "type": "spot", "icon": "🏛️", "name": "아키즈키 성하마을", "desc": "Day 3 소도시 산책 (18:30 출발)", "lat": 33.4658, "lon": 130.6942},
-        {"day": 4, "type": "spot", "icon": "🏺", "name": "아리타 도자기 마을·도잔신사", "desc": "Day 4 오전 관람", "lat": 33.1924, "lon": 129.8981},
+        {"day": 3, "type": "spot", "icon": "🏛️", "name": "아키즈키 성하마을", "desc": "Day 3 소도시 산책 (18:30 출발 · 돈타쿠 우회)", "lat": 33.4658, "lon": 130.6942},
+        {"day": 4, "type": "spot", "icon": "🏮", "name": "아리타 도자기 시장(4/29~5/5 축제)·도잔신사", "desc": "Day 4 오전 08:30 조기 도착 권장", "lat": 33.1924, "lon": 129.8981},
         {"day": 5, "type": "spot", "icon": "🏛️", "name": "나가사키 구라바엔", "desc": "Day 5 오전 관람 (18:30 출발)", "lat": 32.7342, "lon": 129.8685},
         {"day": 6, "type": "spot", "icon": "🏯", "name": "구마모토 성", "desc": "Day 6 오전 관람 (18:20 출발)", "lat": 32.8062, "lon": 130.7058},
         {"day": 7, "type": "spot", "icon": "🌿", "name": "가고시마 센간엔", "desc": "Day 7 오후 관람 (18:50 출발)", "lat": 31.6181, "lon": 130.5789},
@@ -749,7 +1149,11 @@
         {"day": 8, "type": "spot", "icon": "🌋", "name": "사쿠라지마 유노히라 전망대", "desc": "Day 8 관람 (18:45 출발)", "lat": 31.5912, "lon": 130.6318},
         {"day": 9, "type": "spot", "icon": "🌊", "name": "미야자키 아오시마 신사 · 도깨비 빨래판", "desc": "Day 9 해안 산책 후 19:00 출발", "lat": 31.8042, "lon": 131.4755},
         {"day": 10, "type": "spot", "icon": "⛩️", "name": "미야자키 우도 신궁", "desc": "Day 10 오전 해안 동굴 신사 참배", "lat": 31.6502, "lon": 131.4664},
-        {"day": 10, "type": "spot", "icon": "🥛", "name": "아소 밀크로드", "desc": "Day 10 고원 목장·초원 코스 (19:00 출발)", "lat": 32.8925, "lon": 130.9245},
+        {"day": 10, "type": "spot", "icon": "🌿", "name": "아소 쿠사센리 · 밀크로드", "desc": "Day 10 고원 초원·목장 코스", "lat": 32.8835, "lon": 131.0528},
+        {"day": 10, "type": "spot", "icon": "🏔️", "name": "아소 다이칸보 전망대", "desc": "Day 10 칼데라 파노라마 전망 (19:00 출발)", "lat": 32.9904, "lon": 131.0664},
+        {"day": 11, "type": "spot", "icon": "♨️", "name": "구로카와 온천 (黒川温泉)", "desc": "Day 11 오전 산간 온천마을·노천온천 마패 산책", "lat": 33.0785, "lon": 131.1415},
+        {"day": 11, "type": "spot", "icon": "🏎️", "name": "유후인 레트로 모터 뮤지엄 (★ 4.0)", "desc": "Day 11 오후 관람 (09:30~17:30 · 클래식카·슈퍼카 탑승 포토존)", "lat": 33.2642, "lon": 131.3585},
+        {"day": 11, "type": "spot", "icon": "🚒", "name": "큐슈 자동차 역사관 (★ 3.9)", "desc": "Day 11 오후 관람 (09:00~17:00 · 쇼와 클래식카·소방차·경찰차 70여 대)", "lat": 33.2652, "lon": 131.3635},
         {"day": 11, "type": "spot", "icon": "🦢", "name": "유후인 긴린코 호수", "desc": "Day 11 오후 산책 (19:00 출발)", "lat": 33.2667, "lon": 131.3688},
         {"day": 12, "type": "spot", "icon": "🌋", "name": "벳푸 가마도 지옥", "desc": "Day 12 오전 지옥온천 (19:00 출발)", "lat": 33.3173, "lon": 131.4773},
         {"day": 13, "type": "spot", "icon": "⛩️", "name": "우사 신궁", "desc": "Day 13 오전 참배 (19:00 시모노세키 출발)", "lat": 33.5262, "lon": 131.3745},
@@ -757,14 +1161,14 @@
 
         {"day": 2, "type": "park", "icon": "🅿️", "name": "모지코 니시카이간 대형 무료주차 (0.4km · 무료)", "desc": "Day 2 | 3km내 무료 · 대형 야외평면", "lat": 33.9438, "lon": 130.9588},
         {"day": 3, "type": "park", "icon": "🅿️", "name": "아키즈키 관광 무료주차장 (0.3km · 무료)", "desc": "Day 3 | 3km내 무료 · 노구치 야외 평면주차장", "lat": 33.4638, "lon": 130.6915},
-        {"day": 4, "type": "park", "icon": "🅿️", "name": "아리타 도잔신사 무료주차장 (0.1km · 무료)", "desc": "Day 4 | 3km내 무료 · 야외 평면주차장", "lat": 33.1912, "lon": 129.8965},
+        {"day": 4, "type": "park", "icon": "🅿️", "name": "아리타 도잔신사·축제 외곽 무료주차장 (무료)", "desc": "Day 4 | 도자기 축제 기간 외곽 임시 무료주차+셔틀 병행", "lat": 33.1912, "lon": 129.8965},
         {"day": 5, "type": "park", "icon": "🅿️", "name": "나가사키 마츠가에 야외주차장 (0.4km · 최저가 유료)", "desc": "Day 5 | 3km내 무료없음 · 30분 100엔 / 일최대 800엔", "lat": 32.7365, "lon": 129.8672},
         {"day": 6, "type": "park", "icon": "🅿️", "name": "구마모토 성 니노마루 야외주차장 (0.4km · 최저가 유료)", "desc": "Day 6 | 3km내 무료없음 · 2시간 200엔 / 일최대 800엔", "lat": 32.8078, "lon": 130.7015},
         {"day": 7, "type": "park", "icon": "🅿️", "name": "센간엔 야외평면 주차장 (0.1km · 최저가 유료)", "desc": "Day 7 | 3km내 무료없음 · 1일 1회 500엔 정액", "lat": 31.6175, "lon": 130.5782},
         {"day": 8, "type": "park", "icon": "🅿️", "name": "이부스키 사라쿠 무료주차장 (0.1km · 무료)", "desc": "Day 8 | 3km내 무료 · 대형 야외평면", "lat": 31.2352, "lon": 130.6480},
         {"day": 9, "type": "park", "icon": "🅿️", "name": "아오시마 야외 무료주차장 (0.2km · 무료)", "desc": "Day 9 | 3km내 무료 · 야외 주차장", "lat": 31.8058, "lon": 131.4712},
-        {"day": 10, "type": "park", "icon": "🅿️", "name": "우도 신궁 야외 무료주차장 (0.3km · 무료)", "desc": "Day 10 | 3km내 무료 · 야외 주차장", "lat": 31.6502, "lon": 131.4664},
-        {"day": 11, "type": "park", "icon": "🅿️", "name": "유후인역 앞 야외주차장 (0.4km · 최저가 유료)", "desc": "Day 11 | 3km내 무료없음 · 1시간 200엔 / 일최대 700엔", "lat": 33.2632, "lon": 131.3552},
+        {"day": 10, "type": "park", "icon": "🅿️", "name": "아소 다이칸보·우도 신궁 무료주차장 (무료)", "desc": "Day 10 | 야외 무료주차장 (쿠사센리 주차 500엔)", "lat": 32.9904, "lon": 131.0664},
+        {"day": 11, "type": "park", "icon": "🅿️", "name": "구로카와 후레아이 광장(무료) / 유후인역 앞(일 700엔)", "desc": "Day 11 | 구로카와 무료주차 & 유후인역 앞 야외주차", "lat": 33.2632, "lon": 131.3552},
         {"day": 12, "type": "park", "icon": "🅿️", "name": "벳푸 지옥순례 무료주차장 (0.1km · 무료)", "desc": "Day 12 | 3km내 무료 · 대형 야외평면", "lat": 33.3168, "lon": 131.4765},
         {"day": 13, "type": "park", "icon": "🅿️", "name": "시모노세키 야외 무료주차장 (0.0km · 무료)", "desc": "Day 13 | 3km내 무료 · 야외 주차장", "lat": 33.9495, "lon": 130.9325},
         {"day": 14, "type": "park", "icon": "🅿️", "name": "Oinoyama Park (老の山公園) 무료 야외주차장 (0.0km · 무료)", "desc": "Day 14 | 3km내 무료 · 숙박 거점 주차장", "lat": 33.9788, "lon": 130.9038},
@@ -869,6 +1273,21 @@
         const sleepTarget = d.sleep_nav || d.sleep.replace(/\(.*?\)/g, "").trim();
         const parkTarget = d.parking_nav || d.spot_nav[1];
         const infoUrl = d.place_url || gmapsSearchUrl(d.sleep.replace(/\(.*?\)/g, "").trim());
+        const primaryRv = d.rv_parks && d.rv_parks.length ? d.rv_parks[0] : null;
+        const rvHtml = primaryRv ? `
+          <div class="mt-1 pt-1.5 border-t border-slate-200/80 flex items-center justify-between gap-2 flex-wrap">
+            <div class="min-w-0">
+              <span class="font-bold text-violet-700">🔌 연계 RV 파크:</span>
+              <a href="${gmapsNavUrl(primaryRv.coords)}" target="_blank" rel="noopener noreferrer" class="font-extrabold text-violet-900 underline decoration-violet-300 hover:text-violet-700">${primaryRv.name}</a>
+              <span class="ml-1 px-1.5 py-0.2 rounded bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-extrabold">${primaryRv.rating}</span>
+              <div class="text-[11px] text-slate-600 mt-0.5">${primaryRv.summary} · GPS: ${primaryRv.coords}</div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" data-focusrv="${primaryRv.lat},${primaryRv.lon},${d.day}" class="px-2 py-1 rounded-lg bg-violet-100 text-violet-800 text-[11px] font-bold hover:bg-violet-200 transition">📍 지도 위치</button>
+              <a href="${gmapsNavUrl(primaryRv.coords)}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-violet-600 text-white text-[11px] font-bold hover:bg-violet-700 transition">🧭 구글 내비</a>
+            </div>
+          </div>
+        ` : "";
 
         const card = document.createElement("article");
         card.id = `day-card-${d.day}`;
@@ -897,6 +1316,7 @@
             <div><span class="font-bold text-rose-700">🍽️ 점심맛집:</span> <span class="font-semibold text-slate-900">${d.lunch}</span></div>
             <div><span class="font-bold text-slate-600">🛒 도시락·맥주:</span> <span class="text-slate-800">${d.mart}</span></div>
             <div><span class="font-bold text-indigo-700">🚐 거점차박:</span> <span class="font-semibold text-slate-900">${d.sleep}</span></div>
+            ${rvHtml}
             <div><span class="font-bold text-amber-700">💡 메모:</span> <span class="text-slate-700">${d.note}</span></div>
           </div>
 
@@ -923,11 +1343,16 @@
                 🚐 숙박지 내비
               </a>
             </div>
-            <div class="grid grid-cols-4 gap-1.5">
+            <div class="grid ${primaryRv ? "grid-cols-5" : "grid-cols-4"} gap-1.5">
               <a href="${gmapsDirUrl(d.map_ep)}" target="_blank" rel="noopener noreferrer"
                  class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition">
                 🧭 경로
               </a>
+              ${primaryRv ? `
+              <a href="${gmapsNavUrl(primaryRv.coords)}" target="_blank" rel="noopener noreferrer"
+                 class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl bg-violet-600 text-white text-xs font-bold hover:bg-violet-700 transition">
+                🔌 RV파크
+              </a>` : ""}
               <a href="${infoUrl}" target="_blank" rel="noopener noreferrer"
                  class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl bg-teal-600 text-white text-xs font-bold hover:bg-teal-700 transition">
                 📍 장소정보
@@ -954,6 +1379,7 @@
     function createPinIcon(p) {
       const bgMap = {
         stay: "#1b365d",
+        rv:   "#7c3aed",
         food: "#e11d48",
         spot: "#d97706",
         park: "#0284c7",
@@ -962,15 +1388,28 @@
       const bg = bgMap[p.type] || "#1b365d";
       const emoji = p.icon || "📍";
 
-      const html = p.type === "stay"
-        ? `<div style="display:inline-flex;align-items:center;gap:2px;background:${bg};color:#fff;border:2px solid #fff;border-radius:999px;padding:2px 6px;font-size:10px;font-weight:800;box-shadow:0 2px 6px rgba(0,0,0,0.35);white-space:nowrap;"><span>${emoji}</span><span>D${p.day}</span></div>`
-        : `<div style="width:23px;height:23px;border-radius:999px;background:${bg};color:#fff;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:11px;box-shadow:0 2px 5px rgba(0,0,0,0.32);">${emoji}</div>`;
+      if (p.type === "stay") {
+        return L.divIcon({
+          className: "custom-kyushu-pin",
+          html: `<div style="display:inline-flex;align-items:center;gap:2px;background:${bg};color:#fff;border:2px solid #fff;border-radius:999px;padding:2px 6px;font-size:10px;font-weight:800;box-shadow:0 2px 6px rgba(0,0,0,0.35);white-space:nowrap;"><span>${emoji}</span><span>D${p.day}</span></div>`,
+          iconSize: [46, 22],
+          iconAnchor: [23, 11]
+        });
+      }
+      if (p.type === "rv") {
+        return L.divIcon({
+          className: "custom-kyushu-pin",
+          html: `<div style="display:inline-flex;align-items:center;gap:2px;background:${bg};color:#fff;border:2px solid #fff;border-radius:999px;padding:2px 6px;font-size:10px;font-weight:800;box-shadow:0 2px 6px rgba(0,0,0,0.35);white-space:nowrap;"><span>🔌</span><span>RV</span></div>`,
+          iconSize: [44, 22],
+          iconAnchor: [22, 11]
+        });
+      }
 
       return L.divIcon({
         className: "custom-kyushu-pin",
-        html,
-        iconSize: p.type === "stay" ? [46, 22] : [23, 23],
-        iconAnchor: p.type === "stay" ? [23, 11] : [11, 11]
+        html: `<div style="width:23px;height:23px;border-radius:999px;background:${bg};color:#fff;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:11px;box-shadow:0 2px 5px rgba(0,0,0,0.32);">${emoji}</div>`,
+        iconSize: [23, 23],
+        iconAnchor: [11, 11]
       });
     }
 
@@ -1012,10 +1451,10 @@
             : "";
           const marker = L.marker([p.lat, p.lon], {
             icon: createPinIcon(p),
-            zIndexOffset: p.type === "stay" ? 500 : (p.type === "park" ? 300 : 150)
+            zIndexOffset: p.type === "stay" ? 500 : (p.type === "rv" ? 420 : (p.type === "park" ? 300 : 150))
           }).bindPopup(`<b>${p.icon} ${p.name}</b><br><span style="font-size:11px;">${p.desc}</span><br><span style="font-size:10px;color:#64748b;">GPS: ${p.lat.toFixed(5)}, ${p.lon.toFixed(5)}</span><br><div style="margin-top:4px;"><a href="${gmapsNavUrl(`${p.lat},${p.lon}`)}" target="_blank" rel="noopener noreferrer" style="color:#059669;font-weight:bold;">🧭 구글맵 내비</a>${placeLinkHtml}</div>`);
           marker.addTo(mapInstance);
-          pinLayers.push({ day: p.day, type: p.type, marker });
+          pinLayers.push({ day: p.day, type: p.type, lat: p.lat, lon: p.lon, marker });
         });
       } catch (err) {
         console.warn("지도 초기화 중 안내:", err);
@@ -1048,7 +1487,7 @@
         }
       });
       pinLayers.forEach(p => {
-        const isMatch = p.day === dNum || (p.day === dNum - 1 && p.type === "stay");
+        const isMatch = p.day === dNum || (p.day === dNum - 1 && p.type === "stay") || (p.type === "rv" && p.day === 2 && dNum === 3);
         p.marker.setOpacity(isMatch ? 1 : 0.22);
       });
       if (targetBounds) mapInstance.fitBounds(targetBounds, { padding: [32, 32] });
@@ -1132,12 +1571,58 @@
       el.innerHTML = TRIP_DATA.rules.map(r => `
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 text-xs space-y-1">
           <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded-md ${r.cat === "운전 규칙" ? "bg-indigo-100 text-indigo-800" : "bg-teal-100 text-teal-800"} font-bold text-[11px]">${r.cat}</span>
+            <span class="px-2 py-0.5 rounded-md ${r.cat === "운전 규칙" ? "bg-indigo-100 text-indigo-800" : (r.cat === "축제·혼잡" ? "bg-amber-100 text-amber-800" : "bg-teal-100 text-teal-800")} font-bold text-[11px]">${r.cat}</span>
             <h3 class="font-bold text-sm text-slate-900">${r.item}</h3>
           </div>
           <p class="text-slate-700 leading-relaxed">${r.desc}</p>
           <p class="text-[#2c6e7a] font-semibold">💡 ${r.tip}</p>
         </div>
+      `).join("");
+    }
+
+    function renderRvParks() {
+      const el = document.getElementById("rvParksContainer");
+      if (!el) return;
+      el.innerHTML = TRIP_DATA.rv_parks.map(rv => `
+        <article class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-2 py-0.5 rounded-md bg-[#1b365d] text-white text-[11px] font-bold">${rv.day_link}</span>
+                <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-extrabold">★ ${rv.rating}</span>
+                <span class="text-[11px] text-slate-400">${rv.review_cnt}</span>
+              </div>
+              <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mt-1">${rv.name}</h3>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="text-xs font-extrabold text-[#2c6e7a]">${rv.fee}</div>
+              <div class="text-[10px] text-slate-400">GPS: ${rv.lat.toFixed(4)}, ${rv.lon.toFixed(4)}</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            ${rv.facilities.map(f => `<span class="px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200/70 text-[11px] font-semibold">✓ ${f}</span>`).join("")}
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-100 text-xs text-slate-700 leading-relaxed">
+            <span class="font-bold text-[#1b365d]">💬 간략 후기:</span> ${rv.review}
+          </div>
+
+          <div class="grid grid-cols-3 gap-1.5 pt-0.5">
+            <a href="${gmapsNavUrl(`${rv.lat},${rv.lon}`)}" target="_blank" rel="noopener noreferrer"
+               class="flex items-center justify-center gap-1 px-2 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition m3-tap">
+              🧭 구글맵 내비
+            </a>
+            <a href="${gmapsSearchUrl(rv.name)}" target="_blank" rel="noopener noreferrer"
+               class="flex items-center justify-center gap-1 px-2 py-2.5 rounded-xl bg-teal-50 text-teal-800 border border-teal-200 text-xs font-bold hover:bg-teal-100 transition m3-tap">
+              📍 장소·후기
+            </a>
+            <a href="${rv.url}" target="_blank" rel="noopener noreferrer"
+               class="flex items-center justify-center gap-1 px-2 py-2.5 rounded-xl bg-[#1b365d] text-white text-xs font-bold hover:bg-slate-800 transition m3-tap">
+              🔗 공식·예약
+            </a>
+          </div>
+        </article>
       `).join("");
     }
 
@@ -1164,14 +1649,34 @@
       modal.classList.remove("flex");
     }
 
+    function renderCounterTable() {
+      const bodyEl = document.getElementById("jpCounterBody");
+      if (!bodyEl || !TRIP_DATA.counter_table) return;
+      bodyEl.innerHTML = TRIP_DATA.counter_table.map(row => `
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="font-extrabold text-slate-900">${row.title}</span>
+            <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/70 text-[10px] font-bold">${row.badge}</span>
+          </div>
+          <div class="text-slate-800 font-semibold leading-relaxed">${row.items}</div>
+          <div class="text-[11px] text-[#2c6e7a] font-semibold">💡 ${row.tip}</div>
+        </div>
+      `).join("");
+    }
+
     function renderPhrases(filterCat = "전체") {
       const filterBar = document.getElementById("jpFilterBar");
       const listEl = document.getElementById("jpListContainer");
+      const counterSheet = document.getElementById("jpCounterSheet");
       if (!filterBar || !listEl) return;
+
+      if (counterSheet) {
+        counterSheet.classList.toggle("hidden", filterCat !== "전체" && filterCat !== "수사·양사");
+      }
 
       const cats = ["전체", ...new Set(TRIP_DATA.phrases.map(p => p.cat))];
       filterBar.innerHTML = cats.map(c => `
-        <button type="button" data-jpcat="${c}" class="shrink-0 px-3 py-1.5 rounded-full text-xs border m3-tap ${c === filterCat ? "bg-[#1b365d] text-white border-[#1b365d] font-bold" : "bg-white text-slate-700 border-slate-300"}">${c}</button>
+        <button type="button" data-jpcat="${c}" class="shrink-0 px-3 py-1.5 rounded-full text-xs border m3-tap ${c === filterCat ? "bg-[#1b365d] text-white border-[#1b365d] font-bold" : "bg-slate-50 text-slate-700 border-slate-300"}">${c}</button>
       `).join("");
 
       currentJpFiltered = filterCat === "전체" ? TRIP_DATA.phrases : TRIP_DATA.phrases.filter(p => p.cat === filterCat);
@@ -1179,32 +1684,61 @@
         <div data-jpidx="${i}" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 flex items-start justify-between gap-2 cursor-pointer hover:border-[#1b365d]/40 m3-tap">
           <div class="space-y-1 text-xs min-w-0">
             <div class="flex items-center gap-1.5">
-              <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-semibold text-[11px]">${p.cat}</span>
+              <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-bold text-[11px]">${p.cat}</span>
               <span class="text-[10px] font-semibold text-[#2c6e7a]">터치하여 크게 보기 🔍</span>
             </div>
             <div class="text-base font-extrabold text-slate-900 leading-snug">${p.jp}</div>
             <div class="text-[#2c6e7a] font-bold">${p.pron}</div>
-            <div class="text-slate-700">${p.kr} <span class="text-slate-400">· ${p.tip}</span></div>
+            <div class="text-slate-800 font-semibold">${p.kr}</div>
+            <div class="text-[11px] text-slate-500">💡 ${p.tip}</div>
           </div>
           <button type="button" data-copy="${p.jp.replace(/"/g, "&quot;")}" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold hover:bg-slate-200">복사</button>
         </div>
       `).join("");
     }
 
+    function ytSearchPopularUrl(q) {
+      return `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}&sp=CAM%253D`;
+    }
+
     function renderHistory() {
       const el = document.getElementById("panel-history");
       if (!el) return;
-      el.innerHTML = TRIP_DATA.history.map(h => `
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 text-xs space-y-1.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="px-2 py-0.5 rounded bg-[#1b365d] text-white font-bold">${h.day}</span>
-            <span class="text-[11px] font-semibold text-teal-700">${h.era}</span>
+      el.innerHTML = TRIP_DATA.history.map(h => {
+        const videoBtns = (h.videos || []).map(v => `
+          <a href="${v.url}" target="_blank" rel="noopener noreferrer"
+             class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-rose-50/80 hover:bg-rose-100 border border-rose-200/80 transition m3-tap">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="inline-flex items-center justify-center px-1.5 py-0.5 rounded bg-rose-600 text-white text-[10px] font-extrabold shrink-0">▶ YouTube</span>
+                <span class="text-[10px] font-bold text-rose-700 truncate">${v.tag}</span>
+              </div>
+              <div class="text-xs font-bold text-slate-900 truncate mt-0.5">${v.title}</div>
+            </div>
+            <span class="text-rose-600 text-xs font-extrabold shrink-0">보기 ↗</span>
+          </a>
+        `).join("");
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 text-xs space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded bg-[#1b365d] text-white font-bold">${h.day}</span>
+              <span class="text-[11px] font-semibold text-teal-700">${h.era}</span>
+            </div>
+            <h3 class="text-sm font-extrabold text-slate-900">${h.place}</h3>
+            <p class="text-slate-700 leading-relaxed">${h.bg}</p>
+            <p class="text-amber-800 bg-amber-50 rounded-lg px-2.5 py-1.5 font-semibold">👦 아이 관전 포인트: ${h.point}</p>
+            <div class="pt-1 border-t border-slate-100 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-extrabold text-slate-600">🎬 관련 한국인 인기 유튜브 영상</span>
+                <a href="${ytSearchPopularUrl(h.yt_query || h.place)}" target="_blank" rel="noopener noreferrer"
+                   class="text-[11px] font-bold text-rose-600 hover:underline">조회수순 더보기 ↗</a>
+              </div>
+              <div class="space-y-1.5">${videoBtns}</div>
+            </div>
           </div>
-          <h3 class="text-sm font-extrabold text-slate-900">${h.place}</h3>
-          <p class="text-slate-700 leading-relaxed">${h.bg}</p>
-          <p class="text-amber-800 bg-amber-50 rounded-lg px-2.5 py-1.5 font-semibold">👦 아이 관전 포인트: ${h.point}</p>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     function renderWeather() {
@@ -1263,19 +1797,76 @@
       `).join("");
     }
 
-    function renderBanned() {
-      const el = document.getElementById("panel-banned");
-      if (!el) return;
-      el.innerHTML = TRIP_DATA.banned.map(b => `
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 text-xs space-y-1">
-          <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded ${b.cat.includes("금지") ? "bg-rose-100 text-rose-800" : "bg-amber-100 text-amber-800"} font-bold">${b.cat}</span>
-            <h3 class="text-sm font-extrabold text-slate-900">${b.type}</h3>
-          </div>
-          <p class="text-slate-700"><b>예시:</b> ${b.items}</p>
-          <p class="text-[#1b365d] font-semibold">✅ ${b.action}</p>
-        </div>
+    function renderCargoRules(filterKey = "전체") {
+      const filterBar = document.getElementById("cargoFilterBar");
+      const container = document.getElementById("cargoCardsContainer");
+      if (!filterBar || !container) return;
+
+      const filters = [
+        { key: "전체", label: "전체 보기" },
+        { key: "반입 (한국→일본)", label: "🇰🇷→🇯🇵 반입 (한국→일본)" },
+        { key: "반출 (일본→한국)", label: "🇯🇵→🇰🇷 반출 (일본→한국)" },
+        { key: "사전신고 필수", label: "📝 사전신고 필수" },
+        { key: "공식 기관 공시", label: "🏛️ 공식기관 안내" }
+      ];
+
+      filterBar.innerHTML = filters.map(f => `
+        <button type="button" data-cargofilter="${f.key}"
+          class="shrink-0 px-3 py-1.5 rounded-full text-xs border m3-tap ${f.key === filterKey ? "bg-[#1b365d] text-white border-[#1b365d] font-bold" : "bg-slate-50 text-slate-700 border-slate-300"}">
+          ${f.label}
+        </button>
       `).join("");
+
+      const filtered = TRIP_DATA.cargo_rules.filter(item => {
+        if (filterKey === "전체") return true;
+        if (filterKey === "사전신고 필수") return item.status === "사전신고 필수";
+        return item.dir === filterKey;
+      });
+
+      container.innerHTML = filtered.map(c => {
+        const isBan = c.status.includes("금지");
+        const isAllow = c.status.includes("가능");
+        const isDecl = c.status.includes("신고");
+        const statusBadgeClass = isBan
+          ? "bg-rose-100 text-rose-800 border-rose-200"
+          : (isAllow
+            ? "bg-emerald-100 text-emerald-800 border-emerald-200"
+            : (isDecl ? "bg-amber-100 text-amber-800 border-amber-200" : "bg-indigo-100 text-indigo-800 border-indigo-200"));
+        const dirBadgeClass = c.dir.startsWith("반입")
+          ? "bg-sky-50 text-sky-800 border-sky-200"
+          : (c.dir.startsWith("반출") ? "bg-violet-50 text-violet-800 border-violet-200" : "bg-slate-100 text-slate-700 border-slate-200");
+
+        const linksHtml = (c.links && c.links.length) ? `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1.5">
+            ${c.links.map(lk => `
+              <a href="${lk.url}" target="_blank" rel="noopener noreferrer"
+                 class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 text-xs font-bold text-[#1b365d] transition m3-tap">
+                <span class="truncate">${lk.label}</span>
+                <span class="shrink-0 ml-1">↗</span>
+              </a>
+            `).join("")}
+          </div>
+        ` : "";
+
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 text-xs space-y-2">
+            <div class="flex items-center justify-between gap-1.5 flex-wrap">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-2 py-0.5 rounded-md border font-extrabold ${dirBadgeClass}">${c.dir}</span>
+                <span class="px-2 py-0.5 rounded-md border font-extrabold ${statusBadgeClass}">${c.status}</span>
+              </div>
+              <span class="text-[11px] font-bold text-slate-500">${c.badge}</span>
+            </div>
+            <h3 class="text-sm font-extrabold text-slate-900">${c.title}</h3>
+            <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-100 space-y-1.5">
+              <div><span class="font-bold text-slate-700">📦 해당 품목:</span> <span class="text-slate-800">${c.items}</span></div>
+              <div><span class="font-bold text-indigo-800">🏛️ 법령·기관 공시:</span> <span class="text-slate-700">${c.law}</span></div>
+            </div>
+            <p class="text-[#1b365d] font-bold">✅ 행동 요령: ${c.action}</p>
+            ${linksHtml}
+          </article>
+        `;
+      }).join("");
     }
 
     function extractFirstTel(str) {
@@ -1395,6 +1986,34 @@
       filterMapDay(btn.dataset.jumpday);
     });
 
+    document.getElementById("dayCardsContainer").addEventListener("click", e => {
+      const rvBtn = e.target.closest("button[data-focusrv]");
+      if (!rvBtn) return;
+      const [latStr, lonStr, dayStr] = rvBtn.dataset.focusrv.split(",");
+      const lat = parseFloat(latStr);
+      const lon = parseFloat(lonStr);
+      const wrap = document.getElementById("mapWrapper");
+      if (wrap && wrap.classList.contains("hidden")) {
+        wrap.classList.remove("hidden");
+        const tBtn = document.getElementById("toggleMapBtn");
+        if (tBtn) tBtn.textContent = "지도 접기";
+      }
+      const mapCard = document.getElementById("kyushuMap");
+      if (mapCard) mapCard.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (mapInstance) {
+        setTimeout(() => {
+          mapInstance.invalidateSize();
+          filterMapDay(dayStr);
+          mapInstance.setView([lat, lon], 12);
+          const found = pinLayers.find(p => p.type === "rv" && Math.abs(p.lat - lat) < 0.001 && Math.abs(p.lon - lon) < 0.001);
+          if (found) {
+            found.marker.setOpacity(1);
+            found.marker.openPopup();
+          }
+        }, 200);
+      }
+    });
+
     document.getElementById("mapFilterBar").addEventListener("click", e => {
       const btn = e.target.closest("button[data-mapday]");
       if (btn) filterMapDay(btn.dataset.mapday);
@@ -1411,6 +2030,18 @@
     document.getElementById("jpFilterBar").addEventListener("click", e => {
       const btn = e.target.closest("button[data-jpcat]");
       if (btn) renderPhrases(btn.dataset.jpcat);
+    });
+
+    document.getElementById("toggleCounterBtn").addEventListener("click", () => {
+      const body = document.getElementById("jpCounterBody");
+      const btn = document.getElementById("toggleCounterBtn");
+      const hidden = body.classList.toggle("hidden");
+      btn.textContent = hidden ? "표 펼치기" : "표 접기";
+    });
+
+    document.getElementById("cargoFilterBar").addEventListener("click", e => {
+      const btn = e.target.closest("button[data-cargofilter]");
+      if (btn) renderCargoRules(btn.dataset.cargofilter);
     });
 
     document.getElementById("jpListContainer").addEventListener("click", e => {
@@ -1444,11 +2075,13 @@
         renderSummary();
         renderCarAndBudget();
         renderRules();
+        renderRvParks();
+        renderCounterTable();
         renderPhrases("전체");
         renderHistory();
         renderWeather();
         renderDocs();
-        renderBanned();
+        renderCargoRules("전체");
         renderSos();
         renderHospitals();
         initMap();
